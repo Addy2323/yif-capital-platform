@@ -98,130 +98,116 @@ STOCK_METADATA = {
 
 
 def scrape_dse_stocks() -> list:
-    """Scrape DSE stock data from stockanalysis.com Screener API."""
-    api_url = "https://stockanalysis.com/api/screener/s/f?m=marketCap&s=desc&c=no,s,n,marketCap,price,change,volume,revenue,peRatio,dividendYield,payoutRatio,netIncome,eps,ch1w,ch1m,ch6m,chYTD,ch1y,ch3y,ch5y,psRatio,pbRatio,roe,roa,debtToEquity,dps,dividendGrowth,payoutFrequency,operatingIncome,fcf,fcfPerShare,sharesOut,averageVolume,beta,rsi&f=exchange-is-Tanzania Stock Exchange"
-    logger.info(f"Fetching DSE stock data from Screener API: {api_url}")
+    """Fetch DSE stock data from Mansa API, falling back to local JSON cache."""
+    mansa_key = os.getenv("MANSA_API_KEY", "mansa_live_sk_p73skzqybpekn5nn")
+    mansa_base = "https://mansaapi.com/api/v1/markets/exchanges/DSE"
+    mansa_headers = {
+        "Authorization": f"Bearer {mansa_key}",
+        "Content-Type": "application/json",
+    }
 
+    # --- Attempt 1: Mansa API ---
+    logger.info(f"Fetching DSE stock data from Mansa API: {mansa_base}/stocks?limit=200")
     try:
-        response = requests.get(api_url, headers=HEADERS, timeout=30)
-        response.raise_for_status()
+        response = requests.get(f"{mansa_base}/stocks?limit=200", headers=mansa_headers, timeout=15)
         data = response.json()
-    except Exception as e:
-        logger.error(f"Failed to fetch API: {e}")
-        return []
 
-    results = data.get("data", {}).get("data", [])
-    logger.info(f"API returned {len(results)} stock rows")
+        if not response.ok or data.get("error", {}).get("code") == "RATE_LIMIT_EXCEEDED":
+            logger.warning(f"Mansa API blocked (HTTP {response.status_code}): {data.get('error', {}).get('message', 'unknown')}")
+            raise Exception("Rate limited or HTTP error")
 
-    stocks = []
-    for row in results:
-        try:
-            # The API returns symbols like 'DAR-NMB' or 'DAR-CRDB'. Let's strip the 'DAR-' prefix.
-            symbol = row.get("s", "")
-            if symbol.startswith("DAR-"):
-                symbol = symbol[4:]
+        if data.get("success") and data.get("data"):
+            results = data["data"] if isinstance(data["data"], list) else []
+            logger.info(f"Mansa API returned {len(results)} stocks")
 
-            name = row.get("n", symbol)
-            price = row.get("price", 0.0)
-            change_pct = row.get("change", 0.0)
-            market_cap = row.get("marketCap", 0.0)
-            volume = row.get("volume", 0)
-            revenue = row.get("revenue", 0.0)
+            stocks = []
+            for row in results:
+                try:
+                    symbol = row.get("ticker", row.get("symbol", ""))
+                    if symbol.startswith("DAR:") or symbol.startswith("DAR-"):
+                        symbol = symbol[4:]
 
-            def get_float(key):
-                val = row.get(key)
-                if val is not None and str(val).strip() != "":
-                    try:
-                        return float(val)
-                    except ValueError:
+                    def get_float(key):
+                        val = row.get(key)
+                        if val is not None and str(val).strip() != "":
+                            try:
+                                return float(val)
+                            except (ValueError, TypeError):
+                                return None
                         return None
-                return None
 
-            pe_ratio = get_float("peRatio")
-            dividend_yield = get_float("dividendYield")
-            payout_ratio = get_float("payoutRatio")
-            net_income = get_float("netIncome")
-            eps = get_float("eps")
-            # Performance columns (correct short names)
-            change_1w = get_float("ch1w")
-            change_1m = get_float("ch1m")
-            change_6m = get_float("ch6m")
-            ytd_change = get_float("chYTD")
-            change_1y = get_float("ch1y")
-            change_3y = get_float("ch3y")
-            change_5y = get_float("ch5y")
-            ps_ratio = get_float("psRatio")
-            pb_ratio = get_float("pbRatio")
-            roe = get_float("roe")
-            roa = get_float("roa")
-            debt_to_equity = get_float("debtToEquity")
-            # Dividend columns
-            dps = get_float("dps")
-            dividend_growth = get_float("dividendGrowth")
-            payout_frequency = row.get("payoutFrequency")  # String, not float
-            # Financial columns
-            operating_income = get_float("operatingIncome")
-            fcf = get_float("fcf")
-            fcf_per_share = get_float("fcfPerShare")
-            # Detail page columns
-            shares_out = get_float("sharesOut")
-            average_volume = get_float("averageVolume")
-            beta_val = get_float("beta")
-            rsi_val = get_float("rsi")
-            
-            # Use metadata for mapping sector/industry if available, else fallback to API's industry
-            api_industry = row.get("industry", "Other")
-            meta = STOCK_METADATA.get(symbol, {"sector": "Other", "industry": api_industry})
+                    price = get_float("price") or get_float("close") or 0
+                    change_pct = get_float("change_pct") or get_float("change") or 0
+                    meta = STOCK_METADATA.get(symbol, {"sector": "Other", "industry": "Other"})
 
-            stock = {
-                "symbol": symbol,
-                "name": name,
-                "price": price,
-                "change_pct": change_pct,
-                # 'change' in the API is actually change percent! Wait no, 'change' in API might be percent. Let's calculate the absolute change anyway.
-                "change": round(price * change_pct / 100, 2) if change_pct else 0,
-                "market_cap": market_cap,
-                "volume": volume,
-                "revenue": revenue,
-                "pe_ratio": pe_ratio,
-                "dividend_yield": dividend_yield,
-                "payout_ratio": payout_ratio,
-                "net_income": net_income,
-                "eps": eps,
-                "ytd_change": ytd_change,
-                "change_1w": change_1w,
-                "change_1m": change_1m,
-                "change_6m": change_6m,
-                "change_1y": change_1y,
-                "change_3y": change_3y,
-                "change_5y": change_5y,
-                "ps_ratio": ps_ratio,
-                "pb_ratio": pb_ratio,
-                "roe": roe,
-                "roa": roa,
-                "debt_to_equity": debt_to_equity,
-                "dps": dps,
-                "dividend_growth": dividend_growth,
-                "payout_frequency": payout_frequency,
-                "operating_income": operating_income,
-                "fcf": fcf,
-                "fcf_per_share": fcf_per_share,
-                "shares_out": shares_out,
-                "average_volume": average_volume,
-                "beta": beta_val,
-                "rsi": rsi_val,
-                "sector": meta.get("sector", "Other"),
-                "industry": meta.get("industry", api_industry),
-            }
-            stocks.append(stock)
-            logger.debug(f"  Parsed: {symbol} — {name} — TZS {price} — PE: {pe_ratio}")
+                    stock = {
+                        "symbol": symbol,
+                        "name": row.get("name", symbol),
+                        "price": price,
+                        "change_pct": change_pct,
+                        "change": round(price * change_pct / 100, 2) if change_pct else 0,
+                        "market_cap": get_float("market_cap") or get_float("marketCap") or 0,
+                        "volume": get_float("volume") or 0,
+                        "revenue": get_float("revenue"),
+                        "pe_ratio": get_float("pe_ratio") or get_float("peRatio"),
+                        "dividend_yield": get_float("dividend_yield") or get_float("dividendYield") or get_float("dividend_yield_ttm"),
+                        "payout_ratio": get_float("payout_ratio") or get_float("payoutRatio"),
+                        "net_income": get_float("net_income") or get_float("netIncome"),
+                        "eps": get_float("eps"),
+                        "ytd_change": get_float("ytd_change") or get_float("chYTD"),
+                        "change_1w": get_float("change_1w") or get_float("ch1w"),
+                        "change_1m": get_float("change_1m") or get_float("ch1m"),
+                        "change_6m": get_float("change_6m") or get_float("ch6m"),
+                        "change_1y": get_float("change_1y") or get_float("ch1y"),
+                        "change_3y": get_float("change_3y") or get_float("ch3y"),
+                        "change_5y": get_float("change_5y") or get_float("ch5y"),
+                        "ps_ratio": get_float("ps_ratio") or get_float("psRatio"),
+                        "pb_ratio": get_float("pb_ratio") or get_float("pbRatio"),
+                        "roe": get_float("roe"),
+                        "roa": get_float("roa"),
+                        "debt_to_equity": get_float("debt_to_equity") or get_float("debtToEquity"),
+                        "dps": get_float("dps") or get_float("ttm_dividend_per_share"),
+                        "dividend_growth": get_float("dividend_growth") or get_float("dividendGrowth"),
+                        "payout_frequency": row.get("payout_frequency") or row.get("payoutFrequency"),
+                        "operating_income": get_float("operating_income") or get_float("operatingIncome"),
+                        "fcf": get_float("fcf"),
+                        "fcf_per_share": get_float("fcf_per_share") or get_float("fcfPerShare"),
+                        "shares_out": get_float("shares_outstanding") or get_float("sharesOut") or get_float("shares_out"),
+                        "average_volume": get_float("average_volume") or get_float("averageVolume") or get_float("latest_volume"),
+                        "beta": get_float("beta"),
+                        "rsi": get_float("rsi"),
+                        "sector": row.get("sector") or meta.get("sector", "Other"),
+                        "industry": row.get("industry") or meta.get("industry", "Other"),
+                    }
+                    stocks.append(stock)
+                    logger.debug(f"  Parsed: {symbol} — {stock['name']} — TZS {price}")
+                except Exception as e:
+                    logger.debug(f"Failed to parse Mansa row: {e}")
+                    continue
 
+            if stocks:
+                logger.info(f"Successfully processed {len(stocks)} stocks from Mansa API")
+                return stocks
+
+    except Exception as e:
+        logger.warning(f"Mansa API failed: {e}")
+
+    # --- Attempt 2: Local JSON fallback (dse_stocks_latest.json) ---
+    latest_file = DATA_DIR / "dse_stocks_latest.json"
+    if latest_file.exists():
+        logger.info(f"Falling back to local cache: {latest_file}")
+        try:
+            with open(latest_file, "r", encoding="utf-8") as f:
+                cached = json.load(f)
+            if cached and len(cached) > 0:
+                logger.info(f"Loaded {len(cached)} stocks from local cache")
+                return cached
         except Exception as e:
-            logger.debug(f"Failed to parse row: {e}")
-            continue
+            logger.error(f"Failed to load local cache: {e}")
 
-    logger.info(f"Successfully processed {len(stocks)} stocks")
-    return stocks
+    logger.error("No stock data available from any source")
+    return []
+
 
 def _init_driver():
     """Create a headless Chrome driver (reuses selenium_scraper pattern)."""
