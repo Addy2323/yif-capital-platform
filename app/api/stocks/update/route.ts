@@ -29,6 +29,8 @@ function num(val: any): number | null {
     return isNaN(n) ? null : n
 }
 
+        const errorsList: string[] = []
+
         for (const stock of stocks) {
             try {
                 const stockData = {
@@ -94,7 +96,9 @@ function num(val: any): number | null {
                 successCount++
             } catch (err: any) {
                 errorCount++
-                console.error(`[STOCKS API] Failed to upsert ${stock.symbol}:`, err.message)
+                const msg = err?.message || String(err)
+                errorsList.push(`${stock.symbol}: ${msg}`)
+                console.error(`[STOCKS API] Failed to upsert ${stock.symbol}:`, msg)
             }
         }
 
@@ -104,6 +108,7 @@ function num(val: any): number | null {
             success: true,
             upserted: successCount,
             errors: errorCount,
+            errorDetails: errorsList.slice(0, 5),
             message: `Updated ${successCount} stocks`,
         })
     } catch (error: any) {

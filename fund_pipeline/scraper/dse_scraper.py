@@ -607,6 +607,8 @@ def push_to_api(stocks: list):
 
         result = response.json()
         logger.info(f"API response: upserted={result.get('upserted', '?')}, errors={result.get('errors', '?')}")
+        if result.get("errorDetails"):
+            logger.warning(f"API error details: {result.get('errorDetails')}")
         return True
 
     except requests.exceptions.ConnectionError as e:
