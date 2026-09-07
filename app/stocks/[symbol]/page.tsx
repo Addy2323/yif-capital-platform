@@ -370,7 +370,19 @@ export default function StockDetailPage() {
                             Delayed Price · Currency is TZS
                         </p>
                         <p className="text-xs text-muted-foreground/50">
-                            Last updated: {new Date(stock.scrapedAt).toLocaleDateString()}
+                            Last updated: {
+                                (() => {
+                                    if (history && history.length > 0) {
+                                        const sorted = [...history].sort((a, b) => new Date(a.trade_date).getTime() - new Date(b.trade_date).getTime())
+                                        const latest = sorted[sorted.length - 1].trade_date
+                                        return new Date(latest).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
+                                    }
+                                    if (stock?.scrapedAt) {
+                                        return new Date(stock.scrapedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
+                                    }
+                                    return new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
+                                })()
+                            }
                         </p>
                     </div>
                 </div>
