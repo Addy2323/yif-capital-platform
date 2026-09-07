@@ -57,7 +57,6 @@ function num(val: any): number | null {
                     pbRatio: num(stock.pb_ratio),
                     roe: num(stock.roe),
                     roa: num(stock.roa),
-                    debtToEquity: num(stock.debt_to_equity),
                     dps: num(stock.dps),
                     dividendGrowth: num(stock.dividend_growth),
                     payoutFrequency: stock.payout_frequency ? String(stock.payout_frequency) : null,
