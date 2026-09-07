@@ -216,10 +216,27 @@ export default function StockDetailPage() {
 
         const filtered = sorted.filter((item: any) => new Date(item.trade_date) >= cutoffDate)
 
-        return filtered.map((item: any) => ({
-            date: new Date(item.trade_date).toLocaleDateString(undefined, { month: "short", day: "numeric" }),
-            price: item.close || item.price || item.close_price || 0
-        }))
+        return filtered.map((item: any) => {
+            const itemDate = new Date(item.trade_date)
+            let dateLabel = ""
+
+            if (selectedRange === "1M" || selectedRange === "3M") {
+                // E.g. "Mar 30", "Apr 15"
+                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", day: "numeric" })
+            } else if (selectedRange === "6M" || selectedRange === "1Y") {
+                // E.g. "Nov '25", "Jan '26"
+                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", year: "2-digit" })
+            } else {
+                // 5Y: E.g. "2022", "2023", "2024", "2025" or "MMM 'YY"
+                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", year: "2-digit" })
+            }
+
+            return {
+                date: dateLabel,
+                fullDate: itemDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+                price: item.close || item.price || item.close_price || 0
+            }
+        })
     }, [history, selectedRange])
 
 
@@ -436,7 +453,7 @@ export default function StockDetailPage() {
                                             axisLine={false}
                                             tickLine={false}
                                             tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-                                            minTickGap={20}
+                                            minTickGap={30}
                                         />
                                         <YAxis
                                             axisLine={false}
@@ -446,6 +463,12 @@ export default function StockDetailPage() {
                                             tickFormatter={(val) => val.toLocaleString()}
                                         />
                                         <RechartsTooltip
+                                            labelFormatter={(label, payload) => {
+                                                if (payload && payload.length > 0 && payload[0].payload.fullDate) {
+                                                    return payload[0].payload.fullDate
+                                                }
+                                                return label
+                                            }}
                                             contentStyle={{
                                                 backgroundColor: "hsl(var(--popover))",
                                                 border: "1px solid hsl(var(--border))",

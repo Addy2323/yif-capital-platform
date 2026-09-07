@@ -56,14 +56,10 @@ export async function GET(
 
         // --- Attempt 2: Database fallback (DseStock scrapes) ---
         console.log(`[STOCK HISTORY API] Falling back to DB for ${upperSymbol}`)
-        const rangeDays = getRangeDays(range)
-        const cutoff = new Date()
-        cutoff.setDate(cutoff.getDate() - rangeDays)
 
         const rows = await prisma.dseStock.findMany({
             where: {
                 symbol: { equals: upperSymbol, mode: "insensitive" },
-                scrapedAt: { gte: cutoff },
             },
             orderBy: { scrapedAt: "asc" },
             select: { scrapedAt: true, price: true },
