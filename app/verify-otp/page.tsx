@@ -171,16 +171,31 @@ export default function VerifyOtpPage() {
 
   return (
     <div className="flex min-h-screen">
-      <div className="hidden w-1/2 bg-navy lg:flex lg:flex-col lg:justify-between p-12">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo.png" alt="YIF Capital" width={64} height={64} className="h-16 w-16 rounded-full object-cover" />
-          <span className="text-2xl font-bold text-white">YIF Capital</span>
-        </Link>
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold text-white text-balance">Verify your phone</h1>
-          <p className="text-white/70">This helps keep your account secure.</p>
+      {/* Left Panel - Branding */}
+      <div className="relative hidden w-1/2 bg-navy lg:flex lg:flex-col lg:justify-between p-16 overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-gold/10 blur-[120px]" />
+          <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-gold/5 blur-[100px]" />
+          <div className="absolute inset-0 bg-[url('/logo%20payment/background/academy.png')] bg-cover bg-center opacity-10 mix-blend-overlay" />
         </div>
-        <p className="text-white/40 text-sm">SMS rates may apply from your carrier.</p>
+
+        <div className="relative z-10">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gold/20 rounded-full blur-md group-hover:blur-lg transition-all" />
+              <Image src="/logo.png" alt="YIF Capital" width={64} height={64} className="relative h-16 w-16 rounded-full object-cover border-2 border-gold/30" />
+            </div>
+            <span className="text-2xl font-bold text-white tracking-tight">YIF Capital</span>
+          </Link>
+        </div>
+        <div className="relative z-10 space-y-4">
+          <h1 className="text-4xl font-bold text-white leading-tight text-balance">Verify your phone</h1>
+          <p className="text-lg text-white/70 font-light">This helps keep your account secure.</p>
+        </div>
+        <div className="relative z-10">
+          <p className="text-white/40 text-sm">SMS rates may apply from your carrier.</p>
+        </div>
       </div>
 
       <div className="flex w-full flex-col justify-center px-8 py-12 lg:w-1/2 lg:px-16">

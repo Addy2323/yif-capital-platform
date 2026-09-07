@@ -95,24 +95,34 @@ function RegisterForm() {
   return (
     <div className="flex min-h-screen">
       {/* Left Panel - Branding */}
-      <div className="hidden w-1/2 bg-navy lg:flex lg:flex-col lg:justify-between p-12">
-        <div>
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo.png" alt="YIF Capital" width={64} height={64} className="h-16 w-16 rounded-full object-cover" />
-            <span className="text-2xl font-bold text-white">YIF Capital</span>
+      <div className="relative hidden w-1/2 bg-navy lg:flex lg:flex-col lg:justify-between p-16 overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-gold/10 blur-[120px]" />
+          <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-gold/5 blur-[100px]" />
+          <div className="absolute inset-0 bg-[url('/logo%20payment/background/academy.png')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+        </div>
+
+        <div className="relative z-10">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gold/20 rounded-full blur-md group-hover:blur-lg transition-all" />
+              <Image src="/logo.png" alt="YIF Capital" width={64} height={64} className="relative h-16 w-16 rounded-full object-cover border-2 border-gold/30" />
+            </div>
+            <span className="text-2xl font-bold text-white tracking-tight">YIF Capital</span>
           </Link>
         </div>
 
-        <div className="space-y-6">
+        <div className="relative z-10 space-y-6">
           <h1 className="text-4xl font-bold text-white leading-tight text-balance">
             Start Your Investment Journey Today
           </h1>
-          <p className="text-lg text-white/70 leading-relaxed">
+          <p className="text-lg text-white/70 leading-relaxed font-light">
             Create your account and get instant access to market data, analytics, and educational resources.
           </p>
 
           {plan === "pro" && (
-            <div className="rounded-xl border border-gold/30 bg-gold/10 p-6">
+            <div className="rounded-xl border border-gold/30 bg-gold/10 p-6 backdrop-blur-xs">
               <p className="text-gold font-semibold">Pro Plan Selected</p>
               <p className="mt-2 text-white/70 text-sm">
                 You'll get a 14-day free trial with full access to all Pro features.
@@ -121,23 +131,23 @@ function RegisterForm() {
           )}
         </div>
 
-        <div className="space-y-4">
-          <p className="text-white/50 text-sm">What you'll get:</p>
-          <ul className="space-y-2 text-white/70 text-sm">
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-gold" />
+        <div className="relative z-10 space-y-4">
+          <p className="text-white/50 text-sm font-medium">What you'll get:</p>
+          <ul className="space-y-2.5 text-white/70 text-sm">
+            <li className="flex items-center gap-2.5">
+              <Check className="h-4 w-4 text-gold shrink-0" />
               Real-time market data
             </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-gold" />
+            <li className="flex items-center gap-2.5">
+              <Check className="h-4 w-4 text-gold shrink-0" />
               Professional charting tools
             </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-gold" />
+            <li className="flex items-center gap-2.5">
+              <Check className="h-4 w-4 text-gold shrink-0" />
               Investment courses
             </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-gold" />
+            <li className="flex items-center gap-2.5">
+              <Check className="h-4 w-4 text-gold shrink-0" />
               Portfolio tracking
             </li>
           </ul>
