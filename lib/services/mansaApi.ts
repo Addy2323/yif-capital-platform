@@ -1,5 +1,5 @@
 const MANSA_BASE = 'https://mansaapi.com/api/v1/markets/exchanges/DSE';
-const MANSA_KEY = process.env.MANSA_API_KEY || 'mansa_live_sk_yzja0dnxqfaamtu3';
+const MANSA_KEY = process.env.MANSA_API_KEY || 'mansa_live_sk_p73skzqybpekn5nn';
 
 const headers = {
   Authorization: `Bearer ${MANSA_KEY}`,
