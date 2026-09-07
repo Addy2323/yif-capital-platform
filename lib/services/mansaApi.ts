@@ -98,9 +98,20 @@ export async function getDSEHistory(ticker: string, range = '1Y') {
   const upperTicker = ticker.toUpperCase();
   return getCached(`history:${upperTicker}:${range}`, async () => {
     try {
-      const res = await fetchWithTimeout(`${MANSA_BASE}/stocks/${upperTicker}/history?range=${range}`, { headers });
-      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+      const url = `${MANSA_BASE}/stocks/${upperTicker}/history?range=${range}`;
+      console.log(`[MANSA API] Fetching history: ${url}`);
+      const res = await fetchWithTimeout(url, { headers });
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        console.error(`[MANSA API] History HTTP ${res.status} for ${upperTicker}: ${body}`);
+        throw new Error(`HTTP error ${res.status}`);
+      }
       const data = await res.json();
+      console.log(`[MANSA API] History response keys for ${upperTicker}:`, data ? Object.keys(data) : 'null');
+      if (data?.data) {
+        const d = data.data;
+        console.log(`[MANSA API] data.data type=${typeof d}, isArray=${Array.isArray(d)}, keys=${typeof d === 'object' && !Array.isArray(d) ? Object.keys(d) : 'n/a'}`);
+      }
       return data;
     } catch (err) {
       console.error(`[MANSA API] Error in getDSEHistory for ${upperTicker} (${range}):`, err);

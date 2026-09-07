@@ -401,7 +401,7 @@ export default function StockDetailPage() {
                                 <Info className="w-8 h-8 text-muted-foreground/50 mb-2" />
                                 <p className="text-sm font-semibold text-foreground">Chart data temporarily unavailable</p>
                                 <p className="text-xs text-muted-foreground max-w-md mt-1">
-                                    Historical DSE data requires a Professional tier key. Your current standard API access is restricted.
+                                    Historical price data could not be loaded. Please try refreshing the page.
                                 </p>
                             </div>
                         ) : history.length === 0 ? (
