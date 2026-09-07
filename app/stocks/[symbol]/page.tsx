@@ -216,24 +216,27 @@ export default function StockDetailPage() {
 
         const filtered = sorted.filter((item: any) => new Date(item.trade_date) >= cutoffDate)
 
+        if (filtered.length === 0) return []
+
+        const firstTime = new Date(filtered[0].trade_date).getTime()
+        const lastTime = new Date(filtered[filtered.length - 1].trade_date).getTime()
+        const daysDiff = (lastTime - firstTime) / (1000 * 60 * 60 * 24)
+
         return filtered.map((item: any) => {
             const itemDate = new Date(item.trade_date)
             let dateLabel = ""
 
-            if (selectedRange === "1M" || selectedRange === "3M") {
-                // E.g. "Mar 30", "Apr 15"
-                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", day: "numeric" })
-            } else if (selectedRange === "6M" || selectedRange === "1Y") {
-                // E.g. "Nov '25", "Jan '26"
-                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", year: "2-digit" })
+            // If selected range is 1M/3M or the dataset's date span is short (<= 120 days),
+            // include day + month (e.g. "Mar 15", "Apr 29") to prevent duplicate "Mar 26", "Apr 26" tick labels
+            if (selectedRange === "1M" || selectedRange === "3M" || daysDiff <= 120) {
+                dateLabel = itemDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })
             } else {
-                // 5Y: E.g. "2022", "2023", "2024", "2025" or "MMM 'YY"
-                dateLabel = itemDate.toLocaleDateString(undefined, { month: "short", year: "2-digit" })
+                dateLabel = itemDate.toLocaleDateString("en-US", { month: "short", year: "2-digit" })
             }
 
             return {
                 date: dateLabel,
-                fullDate: itemDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+                fullDate: itemDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
                 price: item.close || item.price || item.close_price || 0
             }
         })
