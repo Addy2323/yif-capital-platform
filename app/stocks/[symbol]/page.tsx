@@ -183,31 +183,38 @@ export default function StockDetailPage() {
 
     const filteredHistory = useMemo(() => {
         if (!history || history.length === 0) return []
-        const now = new Date()
-        let cutoffDate = new Date()
+
+        // Sort all data chronologically first
+        const sorted = [...history].sort((a, b) =>
+            new Date(a.trade_date).getTime() - new Date(b.trade_date).getTime()
+        )
+
+        // Use the LATEST data point as the reference date (not today),
+        // so 1M/3M work even when data doesn't extend to the current date
+        const latestDate = new Date(sorted[sorted.length - 1].trade_date)
+        let cutoffDate = new Date(latestDate)
 
         switch (selectedRange) {
             case "1M":
-                cutoffDate.setMonth(now.getMonth() - 1)
+                cutoffDate.setMonth(cutoffDate.getMonth() - 1)
                 break
             case "3M":
-                cutoffDate.setMonth(now.getMonth() - 3)
+                cutoffDate.setMonth(cutoffDate.getMonth() - 3)
                 break
             case "6M":
-                cutoffDate.setMonth(now.getMonth() - 6)
+                cutoffDate.setMonth(cutoffDate.getMonth() - 6)
                 break
             case "1Y":
-                cutoffDate.setFullYear(now.getFullYear() - 1)
+                cutoffDate.setFullYear(cutoffDate.getFullYear() - 1)
                 break
             case "5Y":
-                cutoffDate.setFullYear(now.getFullYear() - 5)
+                cutoffDate.setFullYear(cutoffDate.getFullYear() - 5)
                 break
             default:
-                cutoffDate.setFullYear(now.getFullYear() - 1)
+                cutoffDate.setFullYear(cutoffDate.getFullYear() - 1)
         }
 
-        const filtered = history.filter((item: any) => new Date(item.trade_date) >= cutoffDate)
-        filtered.sort((a, b) => new Date(a.trade_date).getTime() - new Date(b.trade_date).getTime())
+        const filtered = sorted.filter((item: any) => new Date(item.trade_date) >= cutoffDate)
 
         return filtered.map((item: any) => ({
             date: new Date(item.trade_date).toLocaleDateString(undefined, { month: "short", day: "numeric" }),
