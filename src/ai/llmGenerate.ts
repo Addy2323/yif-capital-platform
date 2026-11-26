@@ -9,12 +9,17 @@ import {
   getGeminiApiKey,
   geminiGenerateContent,
   resolveGeminiModelChain,
+  type ChatHistoryTurn,
 } from "./geminiGenerate"
+
+export type { ChatHistoryTurn }
 
 export type LlmGenerateOptions = {
   userText: string
+  history?: ChatHistoryTurn[]
   systemInstruction?: string
   maxOutputTokens?: number
+  temperature?: number
   signal?: AbortSignal
 }
 
@@ -78,8 +83,10 @@ export async function generateLlmContent(
       apiKey,
       model,
       userText: opts.userText,
+      history: opts.history,
       systemInstruction: opts.systemInstruction,
       maxOutputTokens: opts.maxOutputTokens,
+      temperature: opts.temperature,
       signal: opts.signal,
     })
     if (result.ok) {

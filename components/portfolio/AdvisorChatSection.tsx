@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
 import {
@@ -36,6 +36,7 @@ import {
   Lock,
 } from "lucide-react"
 import { toast } from "sonner"
+import { AdvisorMarkdown } from "./AdvisorMarkdown"
 
 export interface AdvisorChatSectionProps {
   holdingsSummary?: string
@@ -51,7 +52,14 @@ export interface AdvisorChatSectionProps {
   launcherClassName?: string
 }
 
-type ChatTurn = { role: "user" | "assistant"; content: string }
+type ChatTurn = {
+  role: "user" | "assistant"
+  content: string
+  isError?: boolean
+}
+
+const CHAT_SESSION_PREFIX = "yif_advisor_chat_v1_"
+const MAX_SENT_HISTORY = 16
 
 export function AdvisorChatSection({
   holdingsSummary,
@@ -70,6 +78,61 @@ export function AdvisorChatSection({
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
   const [turns, setTurns] = useState<ChatTurn[]>([])
+  const bottomRef = useRef<HTMLDivElement | null>(null)
+  const hydratedUserIdRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (!user?.id || typeof window === "undefined") {
+      hydratedUserIdRef.current = null
+      return
+    }
+    if (hydratedUserIdRef.current === user.id) return
+    hydratedUserIdRef.current = user.id
+    try {
+      const saved = sessionStorage.getItem(`${CHAT_SESSION_PREFIX}${user.id}`)
+      if (saved) {
+        const parsed = JSON.parse(saved) as unknown
+        if (Array.isArray(parsed)) {
+          const restored = parsed.filter(
+            (item): item is ChatTurn =>
+              Boolean(item) &&
+              typeof item === "object" &&
+              ((item as ChatTurn).role === "user" ||
+                (item as ChatTurn).role === "assistant") &&
+              typeof (item as ChatTurn).content === "string"
+          )
+          setTurns(restored)
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [user?.id])
+
+  useEffect(() => {
+    if (!user?.id || typeof window === "undefined") return
+    if (hydratedUserIdRef.current !== user.id) return
+    try {
+      if (turns.length === 0) {
+        sessionStorage.removeItem(`${CHAT_SESSION_PREFIX}${user.id}`)
+      } else {
+        sessionStorage.setItem(
+          `${CHAT_SESSION_PREFIX}${user.id}`,
+          JSON.stringify(turns.slice(-30))
+        )
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [turns, user?.id])
+
+  useEffect(() => {
+    if (!open) return
+    const timer = setTimeout(() => {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
+    }, 40)
+    return () => clearTimeout(timer)
+  }, [turns, loading, open])
 
   const openChatIfAllowed = useCallback(() => {
     if (authLoading) return
@@ -92,6 +155,11 @@ export function AdvisorChatSection({
         return
       }
       if (loading) return
+      const historyForApi = turns
+        .filter((t) => !t.isError && t.content.trim().length > 0)
+        .slice(-MAX_SENT_HISTORY)
+        .map(({ role, content }) => ({ role, content }))
+
       setLoading(true)
       setTurns((t) => [...t, { role: "user", content: q }])
       setInput("")
@@ -103,6 +171,7 @@ export function AdvisorChatSection({
             message: q,
             userRisk,
             holdingsSummary: holdingsSummary || undefined,
+            history: historyForApi,
           }),
         })
         const json = (await res.json()) as {
@@ -110,7 +179,7 @@ export function AdvisorChatSection({
           error?: string
           code?: string
           subscribeUrl?: string
-          data?: { reply?: string }
+          data?: { reply?: string; apiError?: boolean }
         }
         if (res.status === 401 || res.status === 403) {
           if (json.code === "SUBSCRIPTION_REQUIRED" && json.subscribeUrl) {
@@ -130,7 +199,14 @@ export function AdvisorChatSection({
           throw new Error(json.error || "Request failed")
         }
         const reply = String(json.data?.reply ?? "")
-        setTurns((t) => [...t, { role: "assistant", content: reply }])
+        setTurns((t) => [
+          ...t,
+          {
+            role: "assistant",
+            content: reply,
+            isError: Boolean(json.data?.apiError),
+          },
+        ])
       } catch (e) {
         const msg = e instanceof Error ? e.message : "Could not get a reply"
         toast.error(msg)
@@ -139,14 +215,15 @@ export function AdvisorChatSection({
           {
             role: "assistant",
             content:
-              "Sorry — something went wrong. Please try again in a moment.",
+              "Sorry — something went wrong on my end. Please try again in a moment.",
+            isError: true,
           },
         ])
       } finally {
         setLoading(false)
       }
     },
-    [userRisk, holdingsSummary, loading, router]
+    [userRisk, holdingsSummary, loading, router, turns]
   )
 
   const launcher = (
@@ -328,8 +405,11 @@ export function AdvisorChatSection({
                 {turns.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-border/70 bg-muted/20 px-4 py-8 text-center">
                     <Sparkles className="mx-auto mb-2 h-8 w-8 text-amber-500/60" />
-                    <p className="text-sm text-muted-foreground">
-                      Type your question below to get started.
+                    <p className="text-sm font-medium text-foreground/90">
+                      Hey! Ask me anything about the DSE or investing.
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Say hello, check today&apos;s top movers, compare stocks, or ask me to explain any financial term in simple English.
                     </p>
                   </div>
                 ) : (
@@ -339,21 +419,25 @@ export function AdvisorChatSection({
                       className={cn(
                         "rounded-xl px-3.5 py-3 text-sm leading-relaxed",
                         turn.role === "user"
-                          ? "ml-4 border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-transparent"
-                          : "mr-2 border border-border/60 bg-muted/25 whitespace-pre-wrap"
+                          ? "ml-4 border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-transparent whitespace-pre-wrap"
+                          : "mr-2 border border-border/60 bg-muted/25"
                       )}
                     >
-                      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         {turn.role === "user" ? (
                           "You"
                         ) : (
                           <>
                             <Sparkles className="h-3 w-3 text-amber-500" />
-                            Advisor
+                            YIF Capital AI Advisor
                           </>
                         )}
                       </div>
-                      {turn.content}
+                      {turn.role === "user" ? (
+                        turn.content
+                      ) : (
+                        <AdvisorMarkdown content={turn.content} />
+                      )}
                     </div>
                   ))
                 )}
@@ -363,6 +447,7 @@ export function AdvisorChatSection({
                     Thinking…
                   </div>
                 ) : null}
+                <div ref={bottomRef} />
               </div>
             </ScrollArea>
 

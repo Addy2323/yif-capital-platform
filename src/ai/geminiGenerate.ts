@@ -40,12 +40,19 @@ function maxRetries(): number {
   return Math.min(5, Math.max(1, n))
 }
 
+export type ChatHistoryTurn = {
+  role: "user" | "assistant"
+  content: string
+}
+
 export type GeminiGenerateOptions = {
   apiKey: string
   model: string
   userText: string
+  history?: ChatHistoryTurn[]
   systemInstruction?: string
   maxOutputTokens?: number
+  temperature?: number
   signal?: AbortSignal
 }
 
@@ -77,20 +84,62 @@ function parseErrorBody(body: string): string {
   }
 }
 
+function buildGeminiContents(
+  userText: string,
+  history?: ChatHistoryTurn[]
+): Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> {
+  const contents: Array<{
+    role: "user" | "model"
+    parts: Array<{ text: string }>
+  }> = []
+
+  if (Array.isArray(history)) {
+    for (const turn of history) {
+      const text = typeof turn?.content === "string" ? turn.content.trim() : ""
+      if (!text) continue
+      const role: "user" | "model" =
+        turn.role === "assistant" ? "model" : "user"
+      // Gemini multi-turn contents must begin with a "user" turn
+      if (contents.length === 0 && role === "model") continue
+
+      const prev = contents[contents.length - 1]
+      if (prev && prev.role === role) {
+        prev.parts[0].text = `${prev.parts[0].text}\n\n${text}`
+      } else {
+        contents.push({ role, parts: [{ text }] })
+      }
+    }
+  }
+
+  const finalUserText = userText.trim()
+  const last = contents[contents.length - 1]
+  if (last && last.role === "user") {
+    last.parts[0].text = `${last.parts[0].text}\n\n${finalUserText}`
+  } else {
+    contents.push({ role: "user", parts: [{ text: finalUserText }] })
+  }
+
+  return contents
+}
+
 export async function geminiGenerateContent(
   opts: GeminiGenerateOptions
 ): Promise<GeminiGenerateResult> {
   const model = opts.model.trim()
   const url = `${GEMINI_API_BASE}/${model}:generateContent?key=${opts.apiKey}`
 
-  const contents: Array<{ role: string; parts: Array<{ text: string }> }> = []
-  contents.push({ role: "user", parts: [{ text: opts.userText }] })
+  const contents = buildGeminiContents(opts.userText, opts.history)
+
+  const generationConfig: Record<string, unknown> = {
+    maxOutputTokens: opts.maxOutputTokens ?? 2048,
+  }
+  if (typeof opts.temperature === "number" && Number.isFinite(opts.temperature)) {
+    generationConfig.temperature = opts.temperature
+  }
 
   const body: Record<string, unknown> = {
     contents,
-    generationConfig: {
-      maxOutputTokens: opts.maxOutputTokens ?? 2048,
-    },
+    generationConfig,
   }
 
   const sys = opts.systemInstruction?.trim()
