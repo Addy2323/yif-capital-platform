@@ -1,9 +1,57 @@
 /**
- * OTP SMS delivery:
+ * Transactional & OTP SMS delivery:
  * 1) Beem Africa — BEEM_API_KEY + BEEM_SECRET_KEY (recommended for TZ/Africa)
  * 2) Twilio — TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN + TWILIO_PHONE_NUMBER
  * If neither is configured in development, logs to console only.
  */
+
+import { maskPhoneE164 } from "./phone"
+
+export interface SmsSendResult {
+  provider: "beem" | "twilio" | "dev"
+  providerReference: string | null
+}
+
+export class SmsDeliveryError extends Error {
+  readonly retryable: boolean
+  readonly uncertainDelivery: boolean
+  readonly statusCode?: number
+  readonly provider?: string
+
+  constructor(
+    message: string,
+    opts: {
+      retryable: boolean
+      uncertainDelivery?: boolean
+      statusCode?: number
+      provider?: string
+    }
+  ) {
+    super(message)
+    this.name = "SmsDeliveryError"
+    this.retryable = opts.retryable
+    this.uncertainDelivery = Boolean(opts.uncertainDelivery)
+    this.statusCode = opts.statusCode
+    this.provider = opts.provider
+  }
+}
+
+export type SmsTransportOverrideFn = (
+  phoneE164: string,
+  message: string
+) => Promise<SmsSendResult>
+
+let smsTransportOverride: SmsTransportOverrideFn | null = null
+
+/**
+ * Allows automated server-side tests to intercept outbound SMS calls
+ * without sending live messages or spending SMS provider balance.
+ */
+export function setSmsTransportOverrideForTests(
+  fn: SmsTransportOverrideFn | null
+): void {
+  smsTransportOverride = fn
+}
 
 const OTP_MESSAGE = (code: string) =>
   `Your YIF Capital verification code is: ${code}. Valid for 5 minutes. Do not share this code.`
@@ -12,19 +60,35 @@ function destAddrFromE164(e164: string): string {
   return e164.replace(/^\+/, "").replace(/\s/g, "")
 }
 
-async function sendViaBeem(phoneE164: string, message: string): Promise<void> {
+function isRetryableHttpStatus(status: number): boolean {
+  return (
+    status === 408 ||
+    status === 425 ||
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  )
+}
+
+async function sendViaBeem(phoneE164: string, message: string): Promise<SmsSendResult> {
   const apiKey = process.env.BEEM_API_KEY
   const secret = process.env.BEEM_SECRET_KEY
   const sourceAddr = process.env.BEEM_SENDER_ID || "INFO"
   const url = process.env.BEEM_SMS_URL || "https://apisms.beem.africa/v1/send"
 
   if (!apiKey || !secret) {
-    throw new Error("BEEM_NOT_CONFIGURED")
+    throw new SmsDeliveryError("BEEM_NOT_CONFIGURED", {
+      retryable: false,
+      provider: "beem",
+    })
   }
 
   const destAddr = destAddrFromE164(phoneE164)
+  const maskedPhone = maskPhoneE164(phoneE164)
 
-  console.info(`[SMS] Sending via Beem to ${destAddr.slice(0, 6)}*** (source: ${sourceAddr})`)
+  console.info(`[SMS] Sending via Beem to ${maskedPhone} (source: ${sourceAddr})`)
 
   // Beem dashboard may provide the secret as a base64-encoded string.
   // Determine the actual secret to use: try the raw value first;
@@ -46,7 +110,6 @@ async function sendViaBeem(phoneE164: string, message: string): Promise<void> {
   // Try with the raw secret first
   const secretsToTry = [secret, ...(decodedSecret && decodedSecret !== secret ? [decodedSecret] : [])]
 
-  let lastRes: Response | null = null
   let lastData: Record<string, unknown> = {}
   let lastRawBody = ""
 
@@ -62,50 +125,100 @@ async function sendViaBeem(phoneE164: string, message: string): Promise<void> {
           Authorization: `Basic ${auth}`,
         },
         body,
+        signal: AbortSignal.timeout(20_000),
       })
     } catch (networkErr) {
-      console.error("[SMS] Beem network/fetch error:", networkErr)
-      throw new Error(`Beem SMS network error: ${(networkErr as Error).message}`)
+      const errName = (networkErr as Error)?.name || ""
+      const errMsg = (networkErr as Error)?.message || String(networkErr)
+      // If request timed out after transmission, delivery may be uncertain; avoid blind duplicate sends
+      const isTimeoutAfterSend = errName === "TimeoutError" || errName === "AbortError"
+      console.error(`[SMS] Beem network/fetch error for ${maskedPhone}:`, errMsg)
+      throw new SmsDeliveryError(`Beem SMS network error: ${errMsg}`, {
+        retryable: !isTimeoutAfterSend,
+        uncertainDelivery: isTimeoutAfterSend,
+        provider: "beem",
+      })
     }
 
     let data: Record<string, unknown> = {}
     let rawBody = ""
+    let bodyReadFailed = false
     try {
       rawBody = await res.text()
-      data = JSON.parse(rawBody) as Record<string, unknown>
-    } catch {
-      console.error("[SMS] Beem non-JSON response:", res.status, rawBody.slice(0, 500))
+    } catch (readErr) {
+      bodyReadFailed = true
+      console.error(`[SMS] Beem response stream error (${res.status}) for ${maskedPhone}:`, readErr)
+    }
+
+    if (!bodyReadFailed && rawBody) {
+      try {
+        data = JSON.parse(rawBody) as Record<string, unknown>
+      } catch {
+        console.error("[SMS] Beem non-JSON response:", res.status, rawBody.slice(0, 500))
+      }
     }
 
     // If auth succeeded (not 401), process the response
     if (res.status !== 401) {
       if (!res.ok) {
         const detail = data.message || data.error || rawBody.slice(0, 200) || "(no body)"
-        console.error(`[SMS] Beem HTTP ${res.status}:`, detail, data)
-        throw new Error(`Beem SMS failed (HTTP ${res.status}): ${detail}`)
+        console.error(`[SMS] Beem HTTP ${res.status} for ${maskedPhone}:`, detail)
+        throw new SmsDeliveryError(`Beem SMS failed (HTTP ${res.status}): ${detail}`, {
+          retryable: isRetryableHttpStatus(res.status),
+          statusCode: res.status,
+          provider: "beem",
+        })
+      }
+
+      if (bodyReadFailed) {
+        throw new SmsDeliveryError(
+          "Beem returned HTTP 2xx but response body could not be read; delivery uncertain",
+          {
+            retryable: false,
+            uncertainDelivery: true,
+            statusCode: res.status,
+            provider: "beem",
+          }
+        )
       }
 
       if (data.successful === false) {
-        const detail = data.message || data.error || JSON.stringify(data)
-        console.error("[SMS] Beem API rejected:", detail, data)
-        throw new Error(`Beem SMS rejected: ${detail}`)
+        const detail = String(data.message || data.error || JSON.stringify(data))
+        console.error(`[SMS] Beem API rejected for ${maskedPhone}:`, detail)
+        throw new SmsDeliveryError(`Beem SMS rejected: ${detail}`, {
+          retryable: false,
+          statusCode: res.status,
+          provider: "beem",
+        })
       }
 
-      console.info("[SMS] Beem send OK:", data.request_id || data.code || "success")
-      return
+      const refCandidate =
+        data.request_id ??
+        (data.data as Record<string, unknown> | undefined)?.request_id ??
+        data.code
+      const providerReference = refCandidate != null ? String(refCandidate) : null
+
+      console.info(`[SMS] Beem send OK for ${maskedPhone}:`, providerReference || "accepted")
+      return {
+        provider: "beem",
+        providerReference,
+      }
     }
 
     // 401 — save for potential retry with decoded secret
     console.warn(`[SMS] Beem 401 with secret variant (len=${s.length}), trying next...`)
-    lastRes = res
     lastData = data
     lastRawBody = rawBody
   }
 
   // All variants failed with 401
   const detail = lastData.message || lastData.error || lastRawBody.slice(0, 200) || "(no body)"
-  console.error("[SMS] Beem 401 with all secret variants:", detail, lastData)
-  throw new Error(`Beem SMS failed (HTTP 401): ${detail}`)
+  console.error(`[SMS] Beem 401 with all secret variants for ${maskedPhone}:`, detail)
+  throw new SmsDeliveryError(`Beem SMS failed (HTTP 401): ${detail}`, {
+    retryable: false,
+    statusCode: 401,
+    provider: "beem",
+  })
 }
 
 export async function requestBeemOtp(phoneE164: string): Promise<string> {
@@ -267,13 +380,17 @@ export async function verifyBeemOtp(pinId: string, pin: string): Promise<boolean
   return false
 }
 
-async function sendViaTwilio(phoneE164: string, message: string): Promise<void> {
+async function sendViaTwilio(phoneE164: string, message: string): Promise<SmsSendResult> {
   const sid = process.env.TWILIO_ACCOUNT_SID
   const token = process.env.TWILIO_AUTH_TOKEN
   const from = process.env.TWILIO_PHONE_NUMBER
+  const maskedPhone = maskPhoneE164(phoneE164)
 
   if (!sid || !token || !from) {
-    throw new Error("TWILIO_NOT_CONFIGURED")
+    throw new SmsDeliveryError("TWILIO_NOT_CONFIGURED", {
+      retryable: false,
+      provider: "twilio",
+    })
   }
 
   const auth = Buffer.from(`${sid}:${token}`).toString("base64")
@@ -283,19 +400,50 @@ async function sendViaTwilio(phoneE164: string, message: string): Promise<void> 
     Body: message,
   })
 
-  const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${auth}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: params.toString(),
-  })
+  let res: Response
+  try {
+    res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${auth}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: params.toString(),
+      signal: AbortSignal.timeout(20_000),
+    })
+  } catch (networkErr) {
+    const errName = (networkErr as Error)?.name || ""
+    const errMsg = (networkErr as Error)?.message || String(networkErr)
+    const isTimeoutAfterSend = errName === "TimeoutError" || errName === "AbortError"
+    console.error(`[SMS] Twilio network error for ${maskedPhone}:`, errMsg)
+    throw new SmsDeliveryError(`Twilio SMS network error: ${errMsg}`, {
+      retryable: !isTimeoutAfterSend,
+      uncertainDelivery: isTimeoutAfterSend,
+      provider: "twilio",
+    })
+  }
 
+  const text = await res.text().catch(() => "")
   if (!res.ok) {
-    const text = await res.text()
-    console.error("[SMS] Twilio error:", res.status, text)
-    throw new Error("Failed to send verification SMS")
+    console.error(`[SMS] Twilio HTTP ${res.status} for ${maskedPhone}:`, text.slice(0, 300))
+    throw new SmsDeliveryError(`Twilio SMS failed (HTTP ${res.status})`, {
+      retryable: isRetryableHttpStatus(res.status),
+      statusCode: res.status,
+      provider: "twilio",
+    })
+  }
+
+  let providerReference: string | null = null
+  try {
+    const parsed = JSON.parse(text) as Record<string, unknown>
+    if (parsed.sid) providerReference = String(parsed.sid)
+  } catch {
+    // Non-JSON 2xx; accepted by Twilio
+  }
+
+  return {
+    provider: "twilio",
+    providerReference,
   }
 }
 
@@ -315,23 +463,43 @@ export function isSmsProviderConfigured(): boolean {
   return hasBeem() || hasTwilio()
 }
 
-export async function sendGeneralSms(phoneE164: string, message: string): Promise<void> {
+/**
+ * Sends a transactional SMS and returns provider metadata (provider name + reference ID).
+ * Reuses the platform's configured Beem Africa or Twilio integration.
+ */
+export async function sendTransactionalSms(
+  phoneE164: string,
+  message: string
+): Promise<SmsSendResult> {
+  if (smsTransportOverride) {
+    return smsTransportOverride(phoneE164, message)
+  }
+
   if (hasBeem()) {
-    await sendViaBeem(phoneE164, message)
-    return
+    return sendViaBeem(phoneE164, message)
   }
 
   if (hasTwilio()) {
-    await sendViaTwilio(phoneE164, message)
-    return
+    return sendViaTwilio(phoneE164, message)
   }
 
+  const maskedPhone = maskPhoneE164(phoneE164)
   if (process.env.NODE_ENV === "production") {
-    console.error(`[SMS] No Beem or Twilio credentials; cannot send SMS to ${phoneE164} in production`)
-    throw new Error("SMS service is not configured")
+    console.error(`[SMS] No Beem or Twilio credentials; cannot send SMS to ${maskedPhone} in production`)
+    throw new SmsDeliveryError("SMS service is not configured", {
+      retryable: false,
+    })
   }
 
-  console.info(`[DEV SMS] → ${phoneE164}: ${message}`)
+  console.info(`[DEV SMS] → ${maskedPhone}: ${message}`)
+  return {
+    provider: "dev",
+    providerReference: `dev-${Date.now()}`,
+  }
+}
+
+export async function sendGeneralSms(phoneE164: string, message: string): Promise<void> {
+  await sendTransactionalSms(phoneE164, message)
 }
 
 export async function sendOtpSms(phoneE164: string, plainCode: string): Promise<void> {

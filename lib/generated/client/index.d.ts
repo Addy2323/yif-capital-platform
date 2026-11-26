@@ -268,6 +268,21 @@ export type ReadinessResult = $Result.DefaultSelection<Prisma.$ReadinessResultPa
  * 
  */
 export type InstructorApplication = $Result.DefaultSelection<Prisma.$InstructorApplicationPayload>
+/**
+ * Model SmsNotificationLog
+ * 
+ */
+export type SmsNotificationLog = $Result.DefaultSelection<Prisma.$SmsNotificationLogPayload>
+/**
+ * Model SmsTemplate
+ * 
+ */
+export type SmsTemplate = $Result.DefaultSelection<Prisma.$SmsTemplatePayload>
+/**
+ * Model TeachYifSmsConfig
+ * 
+ */
+export type TeachYifSmsConfig = $Result.DefaultSelection<Prisma.$TeachYifSmsConfigPayload>
 
 /**
  * Enums
@@ -428,6 +443,31 @@ export const InstructorApplicationStatus: {
 
 export type InstructorApplicationStatus = (typeof InstructorApplicationStatus)[keyof typeof InstructorApplicationStatus]
 
+
+export const SmsNotificationStatus: {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
+  DELIVERED: 'DELIVERED',
+  FAILED: 'FAILED'
+};
+
+export type SmsNotificationStatus = (typeof SmsNotificationStatus)[keyof typeof SmsNotificationStatus]
+
+
+export const SmsNotificationType: {
+  EXPERT_BOOKING_NEW: 'EXPERT_BOOKING_NEW',
+  COURSE_ENROLLMENT_NEW: 'COURSE_ENROLLMENT_NEW',
+  TEACH_APPLICATION_SUBMITTED_APPLICANT: 'TEACH_APPLICATION_SUBMITTED_APPLICANT',
+  TEACH_APPLICATION_SUBMITTED_ADMIN: 'TEACH_APPLICATION_SUBMITTED_ADMIN',
+  TEACH_APPLICATION_APPROVED: 'TEACH_APPLICATION_APPROVED',
+  TEACH_APPLICATION_MORE_INFO: 'TEACH_APPLICATION_MORE_INFO',
+  TEACH_APPLICATION_REJECTED: 'TEACH_APPLICATION_REJECTED',
+  TEACH_APPLICATION_RESUBMITTED_ADMIN: 'TEACH_APPLICATION_RESUBMITTED_ADMIN'
+};
+
+export type SmsNotificationType = (typeof SmsNotificationType)[keyof typeof SmsNotificationType]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -489,6 +529,14 @@ export const NotificationType: typeof $Enums.NotificationType
 export type InstructorApplicationStatus = $Enums.InstructorApplicationStatus
 
 export const InstructorApplicationStatus: typeof $Enums.InstructorApplicationStatus
+
+export type SmsNotificationStatus = $Enums.SmsNotificationStatus
+
+export const SmsNotificationStatus: typeof $Enums.SmsNotificationStatus
+
+export type SmsNotificationType = $Enums.SmsNotificationType
+
+export const SmsNotificationType: typeof $Enums.SmsNotificationType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1117,6 +1165,36 @@ export class PrismaClient<
     * ```
     */
   get instructorApplication(): Prisma.InstructorApplicationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.smsNotificationLog`: Exposes CRUD operations for the **SmsNotificationLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SmsNotificationLogs
+    * const smsNotificationLogs = await prisma.smsNotificationLog.findMany()
+    * ```
+    */
+  get smsNotificationLog(): Prisma.SmsNotificationLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.smsTemplate`: Exposes CRUD operations for the **SmsTemplate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SmsTemplates
+    * const smsTemplates = await prisma.smsTemplate.findMany()
+    * ```
+    */
+  get smsTemplate(): Prisma.SmsTemplateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.teachYifSmsConfig`: Exposes CRUD operations for the **TeachYifSmsConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TeachYifSmsConfigs
+    * const teachYifSmsConfigs = await prisma.teachYifSmsConfig.findMany()
+    * ```
+    */
+  get teachYifSmsConfig(): Prisma.TeachYifSmsConfigDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1608,7 +1686,10 @@ export namespace Prisma {
     ReadinessQuiz: 'ReadinessQuiz',
     ReadinessQuestion: 'ReadinessQuestion',
     ReadinessResult: 'ReadinessResult',
-    InstructorApplication: 'InstructorApplication'
+    InstructorApplication: 'InstructorApplication',
+    SmsNotificationLog: 'SmsNotificationLog',
+    SmsTemplate: 'SmsTemplate',
+    TeachYifSmsConfig: 'TeachYifSmsConfig'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1627,7 +1708,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication"
+      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication" | "smsNotificationLog" | "smsTemplate" | "teachYifSmsConfig"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5405,6 +5486,228 @@ export namespace Prisma {
           }
         }
       }
+      SmsNotificationLog: {
+        payload: Prisma.$SmsNotificationLogPayload<ExtArgs>
+        fields: Prisma.SmsNotificationLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SmsNotificationLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SmsNotificationLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SmsNotificationLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SmsNotificationLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          findMany: {
+            args: Prisma.SmsNotificationLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>[]
+          }
+          create: {
+            args: Prisma.SmsNotificationLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          createMany: {
+            args: Prisma.SmsNotificationLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SmsNotificationLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SmsNotificationLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          update: {
+            args: Prisma.SmsNotificationLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SmsNotificationLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SmsNotificationLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SmsNotificationLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SmsNotificationLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsNotificationLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SmsNotificationLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSmsNotificationLog>
+          }
+          groupBy: {
+            args: Prisma.SmsNotificationLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SmsNotificationLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SmsNotificationLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SmsNotificationLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      SmsTemplate: {
+        payload: Prisma.$SmsTemplatePayload<ExtArgs>
+        fields: Prisma.SmsTemplateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SmsTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SmsTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          findFirst: {
+            args: Prisma.SmsTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SmsTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          findMany: {
+            args: Prisma.SmsTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>[]
+          }
+          create: {
+            args: Prisma.SmsTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          createMany: {
+            args: Prisma.SmsTemplateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SmsTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>[]
+          }
+          delete: {
+            args: Prisma.SmsTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          update: {
+            args: Prisma.SmsTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          deleteMany: {
+            args: Prisma.SmsTemplateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SmsTemplateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SmsTemplateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>[]
+          }
+          upsert: {
+            args: Prisma.SmsTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmsTemplatePayload>
+          }
+          aggregate: {
+            args: Prisma.SmsTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSmsTemplate>
+          }
+          groupBy: {
+            args: Prisma.SmsTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SmsTemplateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SmsTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<SmsTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      TeachYifSmsConfig: {
+        payload: Prisma.$TeachYifSmsConfigPayload<ExtArgs>
+        fields: Prisma.TeachYifSmsConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TeachYifSmsConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TeachYifSmsConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.TeachYifSmsConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TeachYifSmsConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          findMany: {
+            args: Prisma.TeachYifSmsConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>[]
+          }
+          create: {
+            args: Prisma.TeachYifSmsConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          createMany: {
+            args: Prisma.TeachYifSmsConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TeachYifSmsConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.TeachYifSmsConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          update: {
+            args: Prisma.TeachYifSmsConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.TeachYifSmsConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TeachYifSmsConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TeachYifSmsConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.TeachYifSmsConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TeachYifSmsConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.TeachYifSmsConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTeachYifSmsConfig>
+          }
+          groupBy: {
+            args: Prisma.TeachYifSmsConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TeachYifSmsConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TeachYifSmsConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<TeachYifSmsConfigCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5552,6 +5855,9 @@ export namespace Prisma {
     readinessQuestion?: ReadinessQuestionOmit
     readinessResult?: ReadinessResultOmit
     instructorApplication?: InstructorApplicationOmit
+    smsNotificationLog?: SmsNotificationLogOmit
+    smsTemplate?: SmsTemplateOmit
+    teachYifSmsConfig?: TeachYifSmsConfigOmit
   }
 
   /* Types for Logging */
@@ -5648,6 +5954,7 @@ export namespace Prisma {
     sessions: number
     instructorApplications: number
     reviewedApplications: number
+    smsNotificationLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5667,6 +5974,7 @@ export namespace Prisma {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     instructorApplications?: boolean | UserCountOutputTypeCountInstructorApplicationsArgs
     reviewedApplications?: boolean | UserCountOutputTypeCountReviewedApplicationsArgs
+    smsNotificationLogs?: boolean | UserCountOutputTypeCountSmsNotificationLogsArgs
   }
 
   // Custom InputTypes
@@ -5790,6 +6098,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountReviewedApplicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InstructorApplicationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSmsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsNotificationLogWhereInput
   }
 
 
@@ -6262,6 +6577,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type LmsCourseEnrollmentCountOutputType
+   */
+
+  export type LmsCourseEnrollmentCountOutputType = {
+    smsNotificationLogs: number
+  }
+
+  export type LmsCourseEnrollmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smsNotificationLogs?: boolean | LmsCourseEnrollmentCountOutputTypeCountSmsNotificationLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LmsCourseEnrollmentCountOutputType without action
+   */
+  export type LmsCourseEnrollmentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LmsCourseEnrollmentCountOutputType
+     */
+    select?: LmsCourseEnrollmentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LmsCourseEnrollmentCountOutputType without action
+   */
+  export type LmsCourseEnrollmentCountOutputTypeCountSmsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsNotificationLogWhereInput
+  }
+
+
+  /**
    * Count Type QuizCountOutputType
    */
 
@@ -6302,6 +6648,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ExpertBookingCountOutputType
+   */
+
+  export type ExpertBookingCountOutputType = {
+    smsNotificationLogs: number
+  }
+
+  export type ExpertBookingCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smsNotificationLogs?: boolean | ExpertBookingCountOutputTypeCountSmsNotificationLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ExpertBookingCountOutputType without action
+   */
+  export type ExpertBookingCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpertBookingCountOutputType
+     */
+    select?: ExpertBookingCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ExpertBookingCountOutputType without action
+   */
+  export type ExpertBookingCountOutputTypeCountSmsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsNotificationLogWhereInput
+  }
+
+
+  /**
    * Count Type ReadinessQuizCountOutputType
    */
 
@@ -6338,6 +6715,37 @@ export namespace Prisma {
    */
   export type ReadinessQuizCountOutputTypeCountResultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReadinessResultWhereInput
+  }
+
+
+  /**
+   * Count Type InstructorApplicationCountOutputType
+   */
+
+  export type InstructorApplicationCountOutputType = {
+    smsNotificationLogs: number
+  }
+
+  export type InstructorApplicationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smsNotificationLogs?: boolean | InstructorApplicationCountOutputTypeCountSmsNotificationLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InstructorApplicationCountOutputType without action
+   */
+  export type InstructorApplicationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InstructorApplicationCountOutputType
+     */
+    select?: InstructorApplicationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InstructorApplicationCountOutputType without action
+   */
+  export type InstructorApplicationCountOutputTypeCountSmsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsNotificationLogWhereInput
   }
 
 
@@ -6624,6 +7032,7 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     instructorApplications?: boolean | User$instructorApplicationsArgs<ExtArgs>
     reviewedApplications?: boolean | User$reviewedApplicationsArgs<ExtArgs>
+    smsNotificationLogs?: boolean | User$smsNotificationLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6694,6 +7103,7 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     instructorApplications?: boolean | User$instructorApplicationsArgs<ExtArgs>
     reviewedApplications?: boolean | User$reviewedApplicationsArgs<ExtArgs>
+    smsNotificationLogs?: boolean | User$smsNotificationLogsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6719,6 +7129,7 @@ export namespace Prisma {
       sessions: Prisma.$UserSessionPayload<ExtArgs>[]
       instructorApplications: Prisma.$InstructorApplicationPayload<ExtArgs>[]
       reviewedApplications: Prisma.$InstructorApplicationPayload<ExtArgs>[]
+      smsNotificationLogs: Prisma.$SmsNotificationLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7148,6 +7559,7 @@ export namespace Prisma {
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     instructorApplications<T extends User$instructorApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, User$instructorApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InstructorApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviewedApplications<T extends User$reviewedApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InstructorApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    smsNotificationLogs<T extends User$smsNotificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$smsNotificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7978,6 +8390,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InstructorApplicationScalarFieldEnum | InstructorApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * User.smsNotificationLogs
+   */
+  export type User$smsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    where?: SmsNotificationLogWhereInput
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    cursor?: SmsNotificationLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
   }
 
   /**
@@ -50978,6 +51414,8 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     course?: boolean | LmsCourseDefaultArgs<ExtArgs>
     payment?: boolean | LmsCourseEnrollment$paymentArgs<ExtArgs>
+    smsNotificationLogs?: boolean | LmsCourseEnrollment$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | LmsCourseEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["lmsCourseEnrollment"]>
 
   export type LmsCourseEnrollmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -51030,6 +51468,8 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     course?: boolean | LmsCourseDefaultArgs<ExtArgs>
     payment?: boolean | LmsCourseEnrollment$paymentArgs<ExtArgs>
+    smsNotificationLogs?: boolean | LmsCourseEnrollment$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | LmsCourseEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LmsCourseEnrollmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -51048,6 +51488,7 @@ export namespace Prisma {
       user: Prisma.$UserPayload<ExtArgs>
       course: Prisma.$LmsCoursePayload<ExtArgs>
       payment: Prisma.$LmsPaymentPayload<ExtArgs> | null
+      smsNotificationLogs: Prisma.$SmsNotificationLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -51457,6 +51898,7 @@ export namespace Prisma {
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     course<T extends LmsCourseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LmsCourseDefaultArgs<ExtArgs>>): Prisma__LmsCourseClient<$Result.GetResult<Prisma.$LmsCoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     payment<T extends LmsCourseEnrollment$paymentArgs<ExtArgs> = {}>(args?: Subset<T, LmsCourseEnrollment$paymentArgs<ExtArgs>>): Prisma__LmsPaymentClient<$Result.GetResult<Prisma.$LmsPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    smsNotificationLogs<T extends LmsCourseEnrollment$smsNotificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, LmsCourseEnrollment$smsNotificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -51908,6 +52350,30 @@ export namespace Prisma {
      */
     include?: LmsPaymentInclude<ExtArgs> | null
     where?: LmsPaymentWhereInput
+  }
+
+  /**
+   * LmsCourseEnrollment.smsNotificationLogs
+   */
+  export type LmsCourseEnrollment$smsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    where?: SmsNotificationLogWhereInput
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    cursor?: SmsNotificationLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
   }
 
   /**
@@ -57889,6 +58355,8 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     expert?: boolean | ExpertProfileDefaultArgs<ExtArgs>
     payment?: boolean | ExpertBooking$paymentArgs<ExtArgs>
+    smsNotificationLogs?: boolean | ExpertBooking$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | ExpertBookingCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["expertBooking"]>
 
   export type ExpertBookingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -57968,6 +58436,8 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
     expert?: boolean | ExpertProfileDefaultArgs<ExtArgs>
     payment?: boolean | ExpertBooking$paymentArgs<ExtArgs>
+    smsNotificationLogs?: boolean | ExpertBooking$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | ExpertBookingCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ExpertBookingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -57986,6 +58456,7 @@ export namespace Prisma {
       user: Prisma.$UserPayload<ExtArgs>
       expert: Prisma.$ExpertProfilePayload<ExtArgs>
       payment: Prisma.$LmsPaymentPayload<ExtArgs> | null
+      smsNotificationLogs: Prisma.$SmsNotificationLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -58404,6 +58875,7 @@ export namespace Prisma {
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     expert<T extends ExpertProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExpertProfileDefaultArgs<ExtArgs>>): Prisma__ExpertProfileClient<$Result.GetResult<Prisma.$ExpertProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     payment<T extends ExpertBooking$paymentArgs<ExtArgs> = {}>(args?: Subset<T, ExpertBooking$paymentArgs<ExtArgs>>): Prisma__LmsPaymentClient<$Result.GetResult<Prisma.$LmsPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    smsNotificationLogs<T extends ExpertBooking$smsNotificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, ExpertBooking$smsNotificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -58864,6 +59336,30 @@ export namespace Prisma {
      */
     include?: LmsPaymentInclude<ExtArgs> | null
     where?: LmsPaymentWhereInput
+  }
+
+  /**
+   * ExpertBooking.smsNotificationLogs
+   */
+  export type ExpertBooking$smsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    where?: SmsNotificationLogWhereInput
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    cursor?: SmsNotificationLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
   }
 
   /**
@@ -66895,10 +67391,12 @@ export namespace Prisma {
 
   export type InstructorApplicationAvgAggregateOutputType = {
     experienceYears: number | null
+    reviewCycle: number | null
   }
 
   export type InstructorApplicationSumAggregateOutputType = {
     experienceYears: number | null
+    reviewCycle: number | null
   }
 
   export type InstructorApplicationMinAggregateOutputType = {
@@ -66920,6 +67418,9 @@ export namespace Prisma {
     motivation: string | null
     status: $Enums.InstructorApplicationStatus | null
     adminNote: string | null
+    internalNote: string | null
+    reviewCycle: number | null
+    resubmittedAt: Date | null
     reviewedBy: string | null
     reviewedAt: Date | null
     createdAt: Date | null
@@ -66945,6 +67446,9 @@ export namespace Prisma {
     motivation: string | null
     status: $Enums.InstructorApplicationStatus | null
     adminNote: string | null
+    internalNote: string | null
+    reviewCycle: number | null
+    resubmittedAt: Date | null
     reviewedBy: string | null
     reviewedAt: Date | null
     createdAt: Date | null
@@ -66970,6 +67474,10 @@ export namespace Prisma {
     motivation: number
     status: number
     adminNote: number
+    internalNote: number
+    reviewCycle: number
+    resubmittedAt: number
+    reviewHistory: number
     reviewedBy: number
     reviewedAt: number
     createdAt: number
@@ -66980,10 +67488,12 @@ export namespace Prisma {
 
   export type InstructorApplicationAvgAggregateInputType = {
     experienceYears?: true
+    reviewCycle?: true
   }
 
   export type InstructorApplicationSumAggregateInputType = {
     experienceYears?: true
+    reviewCycle?: true
   }
 
   export type InstructorApplicationMinAggregateInputType = {
@@ -67005,6 +67515,9 @@ export namespace Prisma {
     motivation?: true
     status?: true
     adminNote?: true
+    internalNote?: true
+    reviewCycle?: true
+    resubmittedAt?: true
     reviewedBy?: true
     reviewedAt?: true
     createdAt?: true
@@ -67030,6 +67543,9 @@ export namespace Prisma {
     motivation?: true
     status?: true
     adminNote?: true
+    internalNote?: true
+    reviewCycle?: true
+    resubmittedAt?: true
     reviewedBy?: true
     reviewedAt?: true
     createdAt?: true
@@ -67055,6 +67571,10 @@ export namespace Prisma {
     motivation?: true
     status?: true
     adminNote?: true
+    internalNote?: true
+    reviewCycle?: true
+    resubmittedAt?: true
+    reviewHistory?: true
     reviewedBy?: true
     reviewedAt?: true
     createdAt?: true
@@ -67167,6 +67687,10 @@ export namespace Prisma {
     motivation: string
     status: $Enums.InstructorApplicationStatus
     adminNote: string | null
+    internalNote: string | null
+    reviewCycle: number
+    resubmittedAt: Date | null
+    reviewHistory: JsonValue | null
     reviewedBy: string | null
     reviewedAt: Date | null
     createdAt: Date
@@ -67211,12 +67735,18 @@ export namespace Prisma {
     motivation?: boolean
     status?: boolean
     adminNote?: boolean
+    internalNote?: boolean
+    reviewCycle?: boolean
+    resubmittedAt?: boolean
+    reviewHistory?: boolean
     reviewedBy?: boolean
     reviewedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     reviewer?: boolean | InstructorApplication$reviewerArgs<ExtArgs>
+    smsNotificationLogs?: boolean | InstructorApplication$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | InstructorApplicationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["instructorApplication"]>
 
   export type InstructorApplicationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -67238,6 +67768,10 @@ export namespace Prisma {
     motivation?: boolean
     status?: boolean
     adminNote?: boolean
+    internalNote?: boolean
+    reviewCycle?: boolean
+    resubmittedAt?: boolean
+    reviewHistory?: boolean
     reviewedBy?: boolean
     reviewedAt?: boolean
     createdAt?: boolean
@@ -67265,6 +67799,10 @@ export namespace Prisma {
     motivation?: boolean
     status?: boolean
     adminNote?: boolean
+    internalNote?: boolean
+    reviewCycle?: boolean
+    resubmittedAt?: boolean
+    reviewHistory?: boolean
     reviewedBy?: boolean
     reviewedAt?: boolean
     createdAt?: boolean
@@ -67292,16 +67830,22 @@ export namespace Prisma {
     motivation?: boolean
     status?: boolean
     adminNote?: boolean
+    internalNote?: boolean
+    reviewCycle?: boolean
+    resubmittedAt?: boolean
+    reviewHistory?: boolean
     reviewedBy?: boolean
     reviewedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type InstructorApplicationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "occupation" | "company" | "experienceYears" | "expertise" | "courseTitle" | "courseCategory" | "courseDescription" | "education" | "certifications" | "linkedin" | "website" | "cvUrl" | "certificatesUrl" | "motivation" | "status" | "adminNote" | "reviewedBy" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["instructorApplication"]>
+  export type InstructorApplicationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "occupation" | "company" | "experienceYears" | "expertise" | "courseTitle" | "courseCategory" | "courseDescription" | "education" | "certifications" | "linkedin" | "website" | "cvUrl" | "certificatesUrl" | "motivation" | "status" | "adminNote" | "internalNote" | "reviewCycle" | "resubmittedAt" | "reviewHistory" | "reviewedBy" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["instructorApplication"]>
   export type InstructorApplicationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     reviewer?: boolean | InstructorApplication$reviewerArgs<ExtArgs>
+    smsNotificationLogs?: boolean | InstructorApplication$smsNotificationLogsArgs<ExtArgs>
+    _count?: boolean | InstructorApplicationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type InstructorApplicationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -67317,6 +67861,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       reviewer: Prisma.$UserPayload<ExtArgs> | null
+      smsNotificationLogs: Prisma.$SmsNotificationLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -67337,6 +67882,10 @@ export namespace Prisma {
       motivation: string
       status: $Enums.InstructorApplicationStatus
       adminNote: string | null
+      internalNote: string | null
+      reviewCycle: number
+      resubmittedAt: Date | null
+      reviewHistory: Prisma.JsonValue | null
       reviewedBy: string | null
       reviewedAt: Date | null
       createdAt: Date
@@ -67737,6 +68286,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reviewer<T extends InstructorApplication$reviewerArgs<ExtArgs> = {}>(args?: Subset<T, InstructorApplication$reviewerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    smsNotificationLogs<T extends InstructorApplication$smsNotificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, InstructorApplication$smsNotificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -67784,6 +68334,10 @@ export namespace Prisma {
     readonly motivation: FieldRef<"InstructorApplication", 'String'>
     readonly status: FieldRef<"InstructorApplication", 'InstructorApplicationStatus'>
     readonly adminNote: FieldRef<"InstructorApplication", 'String'>
+    readonly internalNote: FieldRef<"InstructorApplication", 'String'>
+    readonly reviewCycle: FieldRef<"InstructorApplication", 'Int'>
+    readonly resubmittedAt: FieldRef<"InstructorApplication", 'DateTime'>
+    readonly reviewHistory: FieldRef<"InstructorApplication", 'Json'>
     readonly reviewedBy: FieldRef<"InstructorApplication", 'String'>
     readonly reviewedAt: FieldRef<"InstructorApplication", 'DateTime'>
     readonly createdAt: FieldRef<"InstructorApplication", 'DateTime'>
@@ -68203,6 +68757,30 @@ export namespace Prisma {
   }
 
   /**
+   * InstructorApplication.smsNotificationLogs
+   */
+  export type InstructorApplication$smsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    where?: SmsNotificationLogWhereInput
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    cursor?: SmsNotificationLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
+  }
+
+  /**
    * InstructorApplication without action
    */
   export type InstructorApplicationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -68218,6 +68796,3565 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: InstructorApplicationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SmsNotificationLog
+   */
+
+  export type AggregateSmsNotificationLog = {
+    _count: SmsNotificationLogCountAggregateOutputType | null
+    _avg: SmsNotificationLogAvgAggregateOutputType | null
+    _sum: SmsNotificationLogSumAggregateOutputType | null
+    _min: SmsNotificationLogMinAggregateOutputType | null
+    _max: SmsNotificationLogMaxAggregateOutputType | null
+  }
+
+  export type SmsNotificationLogAvgAggregateOutputType = {
+    retryCount: number | null
+    maxRetries: number | null
+  }
+
+  export type SmsNotificationLogSumAggregateOutputType = {
+    retryCount: number | null
+    maxRetries: number | null
+  }
+
+  export type SmsNotificationLogMinAggregateOutputType = {
+    id: string | null
+    idempotencyKey: string | null
+    notificationType: $Enums.SmsNotificationType | null
+    eventName: string | null
+    recipientUserId: string | null
+    recipientPhone: string | null
+    bookingId: string | null
+    enrollmentId: string | null
+    courseId: string | null
+    instructorApplicationId: string | null
+    referenceCode: string | null
+    templateKey: string | null
+    message: string | null
+    provider: string | null
+    providerReference: string | null
+    status: $Enums.SmsNotificationStatus | null
+    retryCount: number | null
+    maxRetries: number | null
+    nextRetryAt: Date | null
+    errorMessage: string | null
+    createdAt: Date | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SmsNotificationLogMaxAggregateOutputType = {
+    id: string | null
+    idempotencyKey: string | null
+    notificationType: $Enums.SmsNotificationType | null
+    eventName: string | null
+    recipientUserId: string | null
+    recipientPhone: string | null
+    bookingId: string | null
+    enrollmentId: string | null
+    courseId: string | null
+    instructorApplicationId: string | null
+    referenceCode: string | null
+    templateKey: string | null
+    message: string | null
+    provider: string | null
+    providerReference: string | null
+    status: $Enums.SmsNotificationStatus | null
+    retryCount: number | null
+    maxRetries: number | null
+    nextRetryAt: Date | null
+    errorMessage: string | null
+    createdAt: Date | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SmsNotificationLogCountAggregateOutputType = {
+    id: number
+    idempotencyKey: number
+    notificationType: number
+    eventName: number
+    recipientUserId: number
+    recipientPhone: number
+    bookingId: number
+    enrollmentId: number
+    courseId: number
+    instructorApplicationId: number
+    referenceCode: number
+    templateKey: number
+    message: number
+    provider: number
+    providerReference: number
+    status: number
+    retryCount: number
+    maxRetries: number
+    nextRetryAt: number
+    errorMessage: number
+    createdAt: number
+    sentAt: number
+    deliveredAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SmsNotificationLogAvgAggregateInputType = {
+    retryCount?: true
+    maxRetries?: true
+  }
+
+  export type SmsNotificationLogSumAggregateInputType = {
+    retryCount?: true
+    maxRetries?: true
+  }
+
+  export type SmsNotificationLogMinAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    notificationType?: true
+    eventName?: true
+    recipientUserId?: true
+    recipientPhone?: true
+    bookingId?: true
+    enrollmentId?: true
+    courseId?: true
+    instructorApplicationId?: true
+    referenceCode?: true
+    templateKey?: true
+    message?: true
+    provider?: true
+    providerReference?: true
+    status?: true
+    retryCount?: true
+    maxRetries?: true
+    nextRetryAt?: true
+    errorMessage?: true
+    createdAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    updatedAt?: true
+  }
+
+  export type SmsNotificationLogMaxAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    notificationType?: true
+    eventName?: true
+    recipientUserId?: true
+    recipientPhone?: true
+    bookingId?: true
+    enrollmentId?: true
+    courseId?: true
+    instructorApplicationId?: true
+    referenceCode?: true
+    templateKey?: true
+    message?: true
+    provider?: true
+    providerReference?: true
+    status?: true
+    retryCount?: true
+    maxRetries?: true
+    nextRetryAt?: true
+    errorMessage?: true
+    createdAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    updatedAt?: true
+  }
+
+  export type SmsNotificationLogCountAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    notificationType?: true
+    eventName?: true
+    recipientUserId?: true
+    recipientPhone?: true
+    bookingId?: true
+    enrollmentId?: true
+    courseId?: true
+    instructorApplicationId?: true
+    referenceCode?: true
+    templateKey?: true
+    message?: true
+    provider?: true
+    providerReference?: true
+    status?: true
+    retryCount?: true
+    maxRetries?: true
+    nextRetryAt?: true
+    errorMessage?: true
+    createdAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SmsNotificationLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmsNotificationLog to aggregate.
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsNotificationLogs to fetch.
+     */
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SmsNotificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsNotificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsNotificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SmsNotificationLogs
+    **/
+    _count?: true | SmsNotificationLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SmsNotificationLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SmsNotificationLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SmsNotificationLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SmsNotificationLogMaxAggregateInputType
+  }
+
+  export type GetSmsNotificationLogAggregateType<T extends SmsNotificationLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSmsNotificationLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSmsNotificationLog[P]>
+      : GetScalarType<T[P], AggregateSmsNotificationLog[P]>
+  }
+
+
+
+
+  export type SmsNotificationLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsNotificationLogWhereInput
+    orderBy?: SmsNotificationLogOrderByWithAggregationInput | SmsNotificationLogOrderByWithAggregationInput[]
+    by: SmsNotificationLogScalarFieldEnum[] | SmsNotificationLogScalarFieldEnum
+    having?: SmsNotificationLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SmsNotificationLogCountAggregateInputType | true
+    _avg?: SmsNotificationLogAvgAggregateInputType
+    _sum?: SmsNotificationLogSumAggregateInputType
+    _min?: SmsNotificationLogMinAggregateInputType
+    _max?: SmsNotificationLogMaxAggregateInputType
+  }
+
+  export type SmsNotificationLogGroupByOutputType = {
+    id: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId: string | null
+    recipientPhone: string | null
+    bookingId: string | null
+    enrollmentId: string | null
+    courseId: string | null
+    instructorApplicationId: string | null
+    referenceCode: string | null
+    templateKey: string
+    message: string | null
+    provider: string | null
+    providerReference: string | null
+    status: $Enums.SmsNotificationStatus
+    retryCount: number
+    maxRetries: number
+    nextRetryAt: Date | null
+    errorMessage: string | null
+    createdAt: Date
+    sentAt: Date | null
+    deliveredAt: Date | null
+    updatedAt: Date
+    _count: SmsNotificationLogCountAggregateOutputType | null
+    _avg: SmsNotificationLogAvgAggregateOutputType | null
+    _sum: SmsNotificationLogSumAggregateOutputType | null
+    _min: SmsNotificationLogMinAggregateOutputType | null
+    _max: SmsNotificationLogMaxAggregateOutputType | null
+  }
+
+  type GetSmsNotificationLogGroupByPayload<T extends SmsNotificationLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SmsNotificationLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SmsNotificationLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SmsNotificationLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SmsNotificationLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SmsNotificationLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    notificationType?: boolean
+    eventName?: boolean
+    recipientUserId?: boolean
+    recipientPhone?: boolean
+    bookingId?: boolean
+    enrollmentId?: boolean
+    courseId?: boolean
+    instructorApplicationId?: boolean
+    referenceCode?: boolean
+    templateKey?: boolean
+    message?: boolean
+    provider?: boolean
+    providerReference?: boolean
+    status?: boolean
+    retryCount?: boolean
+    maxRetries?: boolean
+    nextRetryAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    updatedAt?: boolean
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }, ExtArgs["result"]["smsNotificationLog"]>
+
+  export type SmsNotificationLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    notificationType?: boolean
+    eventName?: boolean
+    recipientUserId?: boolean
+    recipientPhone?: boolean
+    bookingId?: boolean
+    enrollmentId?: boolean
+    courseId?: boolean
+    instructorApplicationId?: boolean
+    referenceCode?: boolean
+    templateKey?: boolean
+    message?: boolean
+    provider?: boolean
+    providerReference?: boolean
+    status?: boolean
+    retryCount?: boolean
+    maxRetries?: boolean
+    nextRetryAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    updatedAt?: boolean
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }, ExtArgs["result"]["smsNotificationLog"]>
+
+  export type SmsNotificationLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    notificationType?: boolean
+    eventName?: boolean
+    recipientUserId?: boolean
+    recipientPhone?: boolean
+    bookingId?: boolean
+    enrollmentId?: boolean
+    courseId?: boolean
+    instructorApplicationId?: boolean
+    referenceCode?: boolean
+    templateKey?: boolean
+    message?: boolean
+    provider?: boolean
+    providerReference?: boolean
+    status?: boolean
+    retryCount?: boolean
+    maxRetries?: boolean
+    nextRetryAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    updatedAt?: boolean
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }, ExtArgs["result"]["smsNotificationLog"]>
+
+  export type SmsNotificationLogSelectScalar = {
+    id?: boolean
+    idempotencyKey?: boolean
+    notificationType?: boolean
+    eventName?: boolean
+    recipientUserId?: boolean
+    recipientPhone?: boolean
+    bookingId?: boolean
+    enrollmentId?: boolean
+    courseId?: boolean
+    instructorApplicationId?: boolean
+    referenceCode?: boolean
+    templateKey?: boolean
+    message?: boolean
+    provider?: boolean
+    providerReference?: boolean
+    status?: boolean
+    retryCount?: boolean
+    maxRetries?: boolean
+    nextRetryAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SmsNotificationLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idempotencyKey" | "notificationType" | "eventName" | "recipientUserId" | "recipientPhone" | "bookingId" | "enrollmentId" | "courseId" | "instructorApplicationId" | "referenceCode" | "templateKey" | "message" | "provider" | "providerReference" | "status" | "retryCount" | "maxRetries" | "nextRetryAt" | "errorMessage" | "createdAt" | "sentAt" | "deliveredAt" | "updatedAt", ExtArgs["result"]["smsNotificationLog"]>
+  export type SmsNotificationLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }
+  export type SmsNotificationLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }
+  export type SmsNotificationLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipientUser?: boolean | SmsNotificationLog$recipientUserArgs<ExtArgs>
+    booking?: boolean | SmsNotificationLog$bookingArgs<ExtArgs>
+    enrollment?: boolean | SmsNotificationLog$enrollmentArgs<ExtArgs>
+    instructorApplication?: boolean | SmsNotificationLog$instructorApplicationArgs<ExtArgs>
+  }
+
+  export type $SmsNotificationLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SmsNotificationLog"
+    objects: {
+      recipientUser: Prisma.$UserPayload<ExtArgs> | null
+      booking: Prisma.$ExpertBookingPayload<ExtArgs> | null
+      enrollment: Prisma.$LmsCourseEnrollmentPayload<ExtArgs> | null
+      instructorApplication: Prisma.$InstructorApplicationPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      idempotencyKey: string
+      notificationType: $Enums.SmsNotificationType
+      eventName: string
+      recipientUserId: string | null
+      recipientPhone: string | null
+      bookingId: string | null
+      enrollmentId: string | null
+      courseId: string | null
+      instructorApplicationId: string | null
+      referenceCode: string | null
+      templateKey: string
+      message: string | null
+      provider: string | null
+      providerReference: string | null
+      status: $Enums.SmsNotificationStatus
+      retryCount: number
+      maxRetries: number
+      nextRetryAt: Date | null
+      errorMessage: string | null
+      createdAt: Date
+      sentAt: Date | null
+      deliveredAt: Date | null
+      updatedAt: Date
+    }, ExtArgs["result"]["smsNotificationLog"]>
+    composites: {}
+  }
+
+  type SmsNotificationLogGetPayload<S extends boolean | null | undefined | SmsNotificationLogDefaultArgs> = $Result.GetResult<Prisma.$SmsNotificationLogPayload, S>
+
+  type SmsNotificationLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SmsNotificationLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SmsNotificationLogCountAggregateInputType | true
+    }
+
+  export interface SmsNotificationLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SmsNotificationLog'], meta: { name: 'SmsNotificationLog' } }
+    /**
+     * Find zero or one SmsNotificationLog that matches the filter.
+     * @param {SmsNotificationLogFindUniqueArgs} args - Arguments to find a SmsNotificationLog
+     * @example
+     * // Get one SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SmsNotificationLogFindUniqueArgs>(args: SelectSubset<T, SmsNotificationLogFindUniqueArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SmsNotificationLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SmsNotificationLogFindUniqueOrThrowArgs} args - Arguments to find a SmsNotificationLog
+     * @example
+     * // Get one SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SmsNotificationLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SmsNotificationLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SmsNotificationLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogFindFirstArgs} args - Arguments to find a SmsNotificationLog
+     * @example
+     * // Get one SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SmsNotificationLogFindFirstArgs>(args?: SelectSubset<T, SmsNotificationLogFindFirstArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SmsNotificationLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogFindFirstOrThrowArgs} args - Arguments to find a SmsNotificationLog
+     * @example
+     * // Get one SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SmsNotificationLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SmsNotificationLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SmsNotificationLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SmsNotificationLogs
+     * const smsNotificationLogs = await prisma.smsNotificationLog.findMany()
+     * 
+     * // Get first 10 SmsNotificationLogs
+     * const smsNotificationLogs = await prisma.smsNotificationLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const smsNotificationLogWithIdOnly = await prisma.smsNotificationLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SmsNotificationLogFindManyArgs>(args?: SelectSubset<T, SmsNotificationLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SmsNotificationLog.
+     * @param {SmsNotificationLogCreateArgs} args - Arguments to create a SmsNotificationLog.
+     * @example
+     * // Create one SmsNotificationLog
+     * const SmsNotificationLog = await prisma.smsNotificationLog.create({
+     *   data: {
+     *     // ... data to create a SmsNotificationLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SmsNotificationLogCreateArgs>(args: SelectSubset<T, SmsNotificationLogCreateArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SmsNotificationLogs.
+     * @param {SmsNotificationLogCreateManyArgs} args - Arguments to create many SmsNotificationLogs.
+     * @example
+     * // Create many SmsNotificationLogs
+     * const smsNotificationLog = await prisma.smsNotificationLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SmsNotificationLogCreateManyArgs>(args?: SelectSubset<T, SmsNotificationLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SmsNotificationLogs and returns the data saved in the database.
+     * @param {SmsNotificationLogCreateManyAndReturnArgs} args - Arguments to create many SmsNotificationLogs.
+     * @example
+     * // Create many SmsNotificationLogs
+     * const smsNotificationLog = await prisma.smsNotificationLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SmsNotificationLogs and only return the `id`
+     * const smsNotificationLogWithIdOnly = await prisma.smsNotificationLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SmsNotificationLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SmsNotificationLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SmsNotificationLog.
+     * @param {SmsNotificationLogDeleteArgs} args - Arguments to delete one SmsNotificationLog.
+     * @example
+     * // Delete one SmsNotificationLog
+     * const SmsNotificationLog = await prisma.smsNotificationLog.delete({
+     *   where: {
+     *     // ... filter to delete one SmsNotificationLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SmsNotificationLogDeleteArgs>(args: SelectSubset<T, SmsNotificationLogDeleteArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SmsNotificationLog.
+     * @param {SmsNotificationLogUpdateArgs} args - Arguments to update one SmsNotificationLog.
+     * @example
+     * // Update one SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SmsNotificationLogUpdateArgs>(args: SelectSubset<T, SmsNotificationLogUpdateArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SmsNotificationLogs.
+     * @param {SmsNotificationLogDeleteManyArgs} args - Arguments to filter SmsNotificationLogs to delete.
+     * @example
+     * // Delete a few SmsNotificationLogs
+     * const { count } = await prisma.smsNotificationLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SmsNotificationLogDeleteManyArgs>(args?: SelectSubset<T, SmsNotificationLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SmsNotificationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SmsNotificationLogs
+     * const smsNotificationLog = await prisma.smsNotificationLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SmsNotificationLogUpdateManyArgs>(args: SelectSubset<T, SmsNotificationLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SmsNotificationLogs and returns the data updated in the database.
+     * @param {SmsNotificationLogUpdateManyAndReturnArgs} args - Arguments to update many SmsNotificationLogs.
+     * @example
+     * // Update many SmsNotificationLogs
+     * const smsNotificationLog = await prisma.smsNotificationLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SmsNotificationLogs and only return the `id`
+     * const smsNotificationLogWithIdOnly = await prisma.smsNotificationLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SmsNotificationLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SmsNotificationLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SmsNotificationLog.
+     * @param {SmsNotificationLogUpsertArgs} args - Arguments to update or create a SmsNotificationLog.
+     * @example
+     * // Update or create a SmsNotificationLog
+     * const smsNotificationLog = await prisma.smsNotificationLog.upsert({
+     *   create: {
+     *     // ... data to create a SmsNotificationLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SmsNotificationLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SmsNotificationLogUpsertArgs>(args: SelectSubset<T, SmsNotificationLogUpsertArgs<ExtArgs>>): Prisma__SmsNotificationLogClient<$Result.GetResult<Prisma.$SmsNotificationLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SmsNotificationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogCountArgs} args - Arguments to filter SmsNotificationLogs to count.
+     * @example
+     * // Count the number of SmsNotificationLogs
+     * const count = await prisma.smsNotificationLog.count({
+     *   where: {
+     *     // ... the filter for the SmsNotificationLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SmsNotificationLogCountArgs>(
+      args?: Subset<T, SmsNotificationLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SmsNotificationLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SmsNotificationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SmsNotificationLogAggregateArgs>(args: Subset<T, SmsNotificationLogAggregateArgs>): Prisma.PrismaPromise<GetSmsNotificationLogAggregateType<T>>
+
+    /**
+     * Group by SmsNotificationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsNotificationLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SmsNotificationLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SmsNotificationLogGroupByArgs['orderBy'] }
+        : { orderBy?: SmsNotificationLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SmsNotificationLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSmsNotificationLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SmsNotificationLog model
+   */
+  readonly fields: SmsNotificationLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SmsNotificationLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SmsNotificationLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    recipientUser<T extends SmsNotificationLog$recipientUserArgs<ExtArgs> = {}>(args?: Subset<T, SmsNotificationLog$recipientUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    booking<T extends SmsNotificationLog$bookingArgs<ExtArgs> = {}>(args?: Subset<T, SmsNotificationLog$bookingArgs<ExtArgs>>): Prisma__ExpertBookingClient<$Result.GetResult<Prisma.$ExpertBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    enrollment<T extends SmsNotificationLog$enrollmentArgs<ExtArgs> = {}>(args?: Subset<T, SmsNotificationLog$enrollmentArgs<ExtArgs>>): Prisma__LmsCourseEnrollmentClient<$Result.GetResult<Prisma.$LmsCourseEnrollmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    instructorApplication<T extends SmsNotificationLog$instructorApplicationArgs<ExtArgs> = {}>(args?: Subset<T, SmsNotificationLog$instructorApplicationArgs<ExtArgs>>): Prisma__InstructorApplicationClient<$Result.GetResult<Prisma.$InstructorApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SmsNotificationLog model
+   */
+  interface SmsNotificationLogFieldRefs {
+    readonly id: FieldRef<"SmsNotificationLog", 'String'>
+    readonly idempotencyKey: FieldRef<"SmsNotificationLog", 'String'>
+    readonly notificationType: FieldRef<"SmsNotificationLog", 'SmsNotificationType'>
+    readonly eventName: FieldRef<"SmsNotificationLog", 'String'>
+    readonly recipientUserId: FieldRef<"SmsNotificationLog", 'String'>
+    readonly recipientPhone: FieldRef<"SmsNotificationLog", 'String'>
+    readonly bookingId: FieldRef<"SmsNotificationLog", 'String'>
+    readonly enrollmentId: FieldRef<"SmsNotificationLog", 'String'>
+    readonly courseId: FieldRef<"SmsNotificationLog", 'String'>
+    readonly instructorApplicationId: FieldRef<"SmsNotificationLog", 'String'>
+    readonly referenceCode: FieldRef<"SmsNotificationLog", 'String'>
+    readonly templateKey: FieldRef<"SmsNotificationLog", 'String'>
+    readonly message: FieldRef<"SmsNotificationLog", 'String'>
+    readonly provider: FieldRef<"SmsNotificationLog", 'String'>
+    readonly providerReference: FieldRef<"SmsNotificationLog", 'String'>
+    readonly status: FieldRef<"SmsNotificationLog", 'SmsNotificationStatus'>
+    readonly retryCount: FieldRef<"SmsNotificationLog", 'Int'>
+    readonly maxRetries: FieldRef<"SmsNotificationLog", 'Int'>
+    readonly nextRetryAt: FieldRef<"SmsNotificationLog", 'DateTime'>
+    readonly errorMessage: FieldRef<"SmsNotificationLog", 'String'>
+    readonly createdAt: FieldRef<"SmsNotificationLog", 'DateTime'>
+    readonly sentAt: FieldRef<"SmsNotificationLog", 'DateTime'>
+    readonly deliveredAt: FieldRef<"SmsNotificationLog", 'DateTime'>
+    readonly updatedAt: FieldRef<"SmsNotificationLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SmsNotificationLog findUnique
+   */
+  export type SmsNotificationLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SmsNotificationLog to fetch.
+     */
+    where: SmsNotificationLogWhereUniqueInput
+  }
+
+  /**
+   * SmsNotificationLog findUniqueOrThrow
+   */
+  export type SmsNotificationLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SmsNotificationLog to fetch.
+     */
+    where: SmsNotificationLogWhereUniqueInput
+  }
+
+  /**
+   * SmsNotificationLog findFirst
+   */
+  export type SmsNotificationLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SmsNotificationLog to fetch.
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsNotificationLogs to fetch.
+     */
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmsNotificationLogs.
+     */
+    cursor?: SmsNotificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsNotificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsNotificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmsNotificationLogs.
+     */
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * SmsNotificationLog findFirstOrThrow
+   */
+  export type SmsNotificationLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SmsNotificationLog to fetch.
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsNotificationLogs to fetch.
+     */
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmsNotificationLogs.
+     */
+    cursor?: SmsNotificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsNotificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsNotificationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmsNotificationLogs.
+     */
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * SmsNotificationLog findMany
+   */
+  export type SmsNotificationLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SmsNotificationLogs to fetch.
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsNotificationLogs to fetch.
+     */
+    orderBy?: SmsNotificationLogOrderByWithRelationInput | SmsNotificationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SmsNotificationLogs.
+     */
+    cursor?: SmsNotificationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsNotificationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsNotificationLogs.
+     */
+    skip?: number
+    distinct?: SmsNotificationLogScalarFieldEnum | SmsNotificationLogScalarFieldEnum[]
+  }
+
+  /**
+   * SmsNotificationLog create
+   */
+  export type SmsNotificationLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SmsNotificationLog.
+     */
+    data: XOR<SmsNotificationLogCreateInput, SmsNotificationLogUncheckedCreateInput>
+  }
+
+  /**
+   * SmsNotificationLog createMany
+   */
+  export type SmsNotificationLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SmsNotificationLogs.
+     */
+    data: SmsNotificationLogCreateManyInput | SmsNotificationLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SmsNotificationLog createManyAndReturn
+   */
+  export type SmsNotificationLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SmsNotificationLogs.
+     */
+    data: SmsNotificationLogCreateManyInput | SmsNotificationLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SmsNotificationLog update
+   */
+  export type SmsNotificationLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SmsNotificationLog.
+     */
+    data: XOR<SmsNotificationLogUpdateInput, SmsNotificationLogUncheckedUpdateInput>
+    /**
+     * Choose, which SmsNotificationLog to update.
+     */
+    where: SmsNotificationLogWhereUniqueInput
+  }
+
+  /**
+   * SmsNotificationLog updateMany
+   */
+  export type SmsNotificationLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SmsNotificationLogs.
+     */
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SmsNotificationLogs to update
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * Limit how many SmsNotificationLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmsNotificationLog updateManyAndReturn
+   */
+  export type SmsNotificationLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SmsNotificationLogs.
+     */
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SmsNotificationLogs to update
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * Limit how many SmsNotificationLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SmsNotificationLog upsert
+   */
+  export type SmsNotificationLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SmsNotificationLog to update in case it exists.
+     */
+    where: SmsNotificationLogWhereUniqueInput
+    /**
+     * In case the SmsNotificationLog found by the `where` argument doesn't exist, create a new SmsNotificationLog with this data.
+     */
+    create: XOR<SmsNotificationLogCreateInput, SmsNotificationLogUncheckedCreateInput>
+    /**
+     * In case the SmsNotificationLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SmsNotificationLogUpdateInput, SmsNotificationLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SmsNotificationLog delete
+   */
+  export type SmsNotificationLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+    /**
+     * Filter which SmsNotificationLog to delete.
+     */
+    where: SmsNotificationLogWhereUniqueInput
+  }
+
+  /**
+   * SmsNotificationLog deleteMany
+   */
+  export type SmsNotificationLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmsNotificationLogs to delete
+     */
+    where?: SmsNotificationLogWhereInput
+    /**
+     * Limit how many SmsNotificationLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmsNotificationLog.recipientUser
+   */
+  export type SmsNotificationLog$recipientUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * SmsNotificationLog.booking
+   */
+  export type SmsNotificationLog$bookingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpertBooking
+     */
+    select?: ExpertBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpertBooking
+     */
+    omit?: ExpertBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpertBookingInclude<ExtArgs> | null
+    where?: ExpertBookingWhereInput
+  }
+
+  /**
+   * SmsNotificationLog.enrollment
+   */
+  export type SmsNotificationLog$enrollmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LmsCourseEnrollment
+     */
+    select?: LmsCourseEnrollmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LmsCourseEnrollment
+     */
+    omit?: LmsCourseEnrollmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LmsCourseEnrollmentInclude<ExtArgs> | null
+    where?: LmsCourseEnrollmentWhereInput
+  }
+
+  /**
+   * SmsNotificationLog.instructorApplication
+   */
+  export type SmsNotificationLog$instructorApplicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InstructorApplication
+     */
+    select?: InstructorApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InstructorApplication
+     */
+    omit?: InstructorApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InstructorApplicationInclude<ExtArgs> | null
+    where?: InstructorApplicationWhereInput
+  }
+
+  /**
+   * SmsNotificationLog without action
+   */
+  export type SmsNotificationLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsNotificationLog
+     */
+    select?: SmsNotificationLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsNotificationLog
+     */
+    omit?: SmsNotificationLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmsNotificationLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SmsTemplate
+   */
+
+  export type AggregateSmsTemplate = {
+    _count: SmsTemplateCountAggregateOutputType | null
+    _min: SmsTemplateMinAggregateOutputType | null
+    _max: SmsTemplateMaxAggregateOutputType | null
+  }
+
+  export type SmsTemplateMinAggregateOutputType = {
+    id: string | null
+    key: string | null
+    name: string | null
+    description: string | null
+    body: string | null
+    isActive: boolean | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SmsTemplateMaxAggregateOutputType = {
+    id: string | null
+    key: string | null
+    name: string | null
+    description: string | null
+    body: string | null
+    isActive: boolean | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SmsTemplateCountAggregateOutputType = {
+    id: number
+    key: number
+    name: number
+    description: number
+    body: number
+    isActive: number
+    updatedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SmsTemplateMinAggregateInputType = {
+    id?: true
+    key?: true
+    name?: true
+    description?: true
+    body?: true
+    isActive?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SmsTemplateMaxAggregateInputType = {
+    id?: true
+    key?: true
+    name?: true
+    description?: true
+    body?: true
+    isActive?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SmsTemplateCountAggregateInputType = {
+    id?: true
+    key?: true
+    name?: true
+    description?: true
+    body?: true
+    isActive?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SmsTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmsTemplate to aggregate.
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsTemplates to fetch.
+     */
+    orderBy?: SmsTemplateOrderByWithRelationInput | SmsTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SmsTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SmsTemplates
+    **/
+    _count?: true | SmsTemplateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SmsTemplateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SmsTemplateMaxAggregateInputType
+  }
+
+  export type GetSmsTemplateAggregateType<T extends SmsTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateSmsTemplate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSmsTemplate[P]>
+      : GetScalarType<T[P], AggregateSmsTemplate[P]>
+  }
+
+
+
+
+  export type SmsTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmsTemplateWhereInput
+    orderBy?: SmsTemplateOrderByWithAggregationInput | SmsTemplateOrderByWithAggregationInput[]
+    by: SmsTemplateScalarFieldEnum[] | SmsTemplateScalarFieldEnum
+    having?: SmsTemplateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SmsTemplateCountAggregateInputType | true
+    _min?: SmsTemplateMinAggregateInputType
+    _max?: SmsTemplateMaxAggregateInputType
+  }
+
+  export type SmsTemplateGroupByOutputType = {
+    id: string
+    key: string
+    name: string
+    description: string | null
+    body: string
+    isActive: boolean
+    updatedBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SmsTemplateCountAggregateOutputType | null
+    _min: SmsTemplateMinAggregateOutputType | null
+    _max: SmsTemplateMaxAggregateOutputType | null
+  }
+
+  type GetSmsTemplateGroupByPayload<T extends SmsTemplateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SmsTemplateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SmsTemplateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SmsTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], SmsTemplateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SmsTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    name?: boolean
+    description?: boolean
+    body?: boolean
+    isActive?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["smsTemplate"]>
+
+  export type SmsTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    name?: boolean
+    description?: boolean
+    body?: boolean
+    isActive?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["smsTemplate"]>
+
+  export type SmsTemplateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    name?: boolean
+    description?: boolean
+    body?: boolean
+    isActive?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["smsTemplate"]>
+
+  export type SmsTemplateSelectScalar = {
+    id?: boolean
+    key?: boolean
+    name?: boolean
+    description?: boolean
+    body?: boolean
+    isActive?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SmsTemplateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "name" | "description" | "body" | "isActive" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["smsTemplate"]>
+
+  export type $SmsTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SmsTemplate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      key: string
+      name: string
+      description: string | null
+      body: string
+      isActive: boolean
+      updatedBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["smsTemplate"]>
+    composites: {}
+  }
+
+  type SmsTemplateGetPayload<S extends boolean | null | undefined | SmsTemplateDefaultArgs> = $Result.GetResult<Prisma.$SmsTemplatePayload, S>
+
+  type SmsTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SmsTemplateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SmsTemplateCountAggregateInputType | true
+    }
+
+  export interface SmsTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SmsTemplate'], meta: { name: 'SmsTemplate' } }
+    /**
+     * Find zero or one SmsTemplate that matches the filter.
+     * @param {SmsTemplateFindUniqueArgs} args - Arguments to find a SmsTemplate
+     * @example
+     * // Get one SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SmsTemplateFindUniqueArgs>(args: SelectSubset<T, SmsTemplateFindUniqueArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SmsTemplate that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SmsTemplateFindUniqueOrThrowArgs} args - Arguments to find a SmsTemplate
+     * @example
+     * // Get one SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SmsTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, SmsTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SmsTemplate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateFindFirstArgs} args - Arguments to find a SmsTemplate
+     * @example
+     * // Get one SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SmsTemplateFindFirstArgs>(args?: SelectSubset<T, SmsTemplateFindFirstArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SmsTemplate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateFindFirstOrThrowArgs} args - Arguments to find a SmsTemplate
+     * @example
+     * // Get one SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SmsTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, SmsTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SmsTemplates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SmsTemplates
+     * const smsTemplates = await prisma.smsTemplate.findMany()
+     * 
+     * // Get first 10 SmsTemplates
+     * const smsTemplates = await prisma.smsTemplate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const smsTemplateWithIdOnly = await prisma.smsTemplate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SmsTemplateFindManyArgs>(args?: SelectSubset<T, SmsTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SmsTemplate.
+     * @param {SmsTemplateCreateArgs} args - Arguments to create a SmsTemplate.
+     * @example
+     * // Create one SmsTemplate
+     * const SmsTemplate = await prisma.smsTemplate.create({
+     *   data: {
+     *     // ... data to create a SmsTemplate
+     *   }
+     * })
+     * 
+     */
+    create<T extends SmsTemplateCreateArgs>(args: SelectSubset<T, SmsTemplateCreateArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SmsTemplates.
+     * @param {SmsTemplateCreateManyArgs} args - Arguments to create many SmsTemplates.
+     * @example
+     * // Create many SmsTemplates
+     * const smsTemplate = await prisma.smsTemplate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SmsTemplateCreateManyArgs>(args?: SelectSubset<T, SmsTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SmsTemplates and returns the data saved in the database.
+     * @param {SmsTemplateCreateManyAndReturnArgs} args - Arguments to create many SmsTemplates.
+     * @example
+     * // Create many SmsTemplates
+     * const smsTemplate = await prisma.smsTemplate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SmsTemplates and only return the `id`
+     * const smsTemplateWithIdOnly = await prisma.smsTemplate.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SmsTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, SmsTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SmsTemplate.
+     * @param {SmsTemplateDeleteArgs} args - Arguments to delete one SmsTemplate.
+     * @example
+     * // Delete one SmsTemplate
+     * const SmsTemplate = await prisma.smsTemplate.delete({
+     *   where: {
+     *     // ... filter to delete one SmsTemplate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SmsTemplateDeleteArgs>(args: SelectSubset<T, SmsTemplateDeleteArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SmsTemplate.
+     * @param {SmsTemplateUpdateArgs} args - Arguments to update one SmsTemplate.
+     * @example
+     * // Update one SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SmsTemplateUpdateArgs>(args: SelectSubset<T, SmsTemplateUpdateArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SmsTemplates.
+     * @param {SmsTemplateDeleteManyArgs} args - Arguments to filter SmsTemplates to delete.
+     * @example
+     * // Delete a few SmsTemplates
+     * const { count } = await prisma.smsTemplate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SmsTemplateDeleteManyArgs>(args?: SelectSubset<T, SmsTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SmsTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SmsTemplates
+     * const smsTemplate = await prisma.smsTemplate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SmsTemplateUpdateManyArgs>(args: SelectSubset<T, SmsTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SmsTemplates and returns the data updated in the database.
+     * @param {SmsTemplateUpdateManyAndReturnArgs} args - Arguments to update many SmsTemplates.
+     * @example
+     * // Update many SmsTemplates
+     * const smsTemplate = await prisma.smsTemplate.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SmsTemplates and only return the `id`
+     * const smsTemplateWithIdOnly = await prisma.smsTemplate.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SmsTemplateUpdateManyAndReturnArgs>(args: SelectSubset<T, SmsTemplateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SmsTemplate.
+     * @param {SmsTemplateUpsertArgs} args - Arguments to update or create a SmsTemplate.
+     * @example
+     * // Update or create a SmsTemplate
+     * const smsTemplate = await prisma.smsTemplate.upsert({
+     *   create: {
+     *     // ... data to create a SmsTemplate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SmsTemplate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SmsTemplateUpsertArgs>(args: SelectSubset<T, SmsTemplateUpsertArgs<ExtArgs>>): Prisma__SmsTemplateClient<$Result.GetResult<Prisma.$SmsTemplatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SmsTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateCountArgs} args - Arguments to filter SmsTemplates to count.
+     * @example
+     * // Count the number of SmsTemplates
+     * const count = await prisma.smsTemplate.count({
+     *   where: {
+     *     // ... the filter for the SmsTemplates we want to count
+     *   }
+     * })
+    **/
+    count<T extends SmsTemplateCountArgs>(
+      args?: Subset<T, SmsTemplateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SmsTemplateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SmsTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SmsTemplateAggregateArgs>(args: Subset<T, SmsTemplateAggregateArgs>): Prisma.PrismaPromise<GetSmsTemplateAggregateType<T>>
+
+    /**
+     * Group by SmsTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmsTemplateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SmsTemplateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SmsTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: SmsTemplateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SmsTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSmsTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SmsTemplate model
+   */
+  readonly fields: SmsTemplateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SmsTemplate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SmsTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SmsTemplate model
+   */
+  interface SmsTemplateFieldRefs {
+    readonly id: FieldRef<"SmsTemplate", 'String'>
+    readonly key: FieldRef<"SmsTemplate", 'String'>
+    readonly name: FieldRef<"SmsTemplate", 'String'>
+    readonly description: FieldRef<"SmsTemplate", 'String'>
+    readonly body: FieldRef<"SmsTemplate", 'String'>
+    readonly isActive: FieldRef<"SmsTemplate", 'Boolean'>
+    readonly updatedBy: FieldRef<"SmsTemplate", 'String'>
+    readonly createdAt: FieldRef<"SmsTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"SmsTemplate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SmsTemplate findUnique
+   */
+  export type SmsTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which SmsTemplate to fetch.
+     */
+    where: SmsTemplateWhereUniqueInput
+  }
+
+  /**
+   * SmsTemplate findUniqueOrThrow
+   */
+  export type SmsTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which SmsTemplate to fetch.
+     */
+    where: SmsTemplateWhereUniqueInput
+  }
+
+  /**
+   * SmsTemplate findFirst
+   */
+  export type SmsTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which SmsTemplate to fetch.
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsTemplates to fetch.
+     */
+    orderBy?: SmsTemplateOrderByWithRelationInput | SmsTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmsTemplates.
+     */
+    cursor?: SmsTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmsTemplates.
+     */
+    distinct?: SmsTemplateScalarFieldEnum | SmsTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * SmsTemplate findFirstOrThrow
+   */
+  export type SmsTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which SmsTemplate to fetch.
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsTemplates to fetch.
+     */
+    orderBy?: SmsTemplateOrderByWithRelationInput | SmsTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmsTemplates.
+     */
+    cursor?: SmsTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmsTemplates.
+     */
+    distinct?: SmsTemplateScalarFieldEnum | SmsTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * SmsTemplate findMany
+   */
+  export type SmsTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter, which SmsTemplates to fetch.
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmsTemplates to fetch.
+     */
+    orderBy?: SmsTemplateOrderByWithRelationInput | SmsTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SmsTemplates.
+     */
+    cursor?: SmsTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmsTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmsTemplates.
+     */
+    skip?: number
+    distinct?: SmsTemplateScalarFieldEnum | SmsTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * SmsTemplate create
+   */
+  export type SmsTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SmsTemplate.
+     */
+    data: XOR<SmsTemplateCreateInput, SmsTemplateUncheckedCreateInput>
+  }
+
+  /**
+   * SmsTemplate createMany
+   */
+  export type SmsTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SmsTemplates.
+     */
+    data: SmsTemplateCreateManyInput | SmsTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SmsTemplate createManyAndReturn
+   */
+  export type SmsTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * The data used to create many SmsTemplates.
+     */
+    data: SmsTemplateCreateManyInput | SmsTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SmsTemplate update
+   */
+  export type SmsTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SmsTemplate.
+     */
+    data: XOR<SmsTemplateUpdateInput, SmsTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which SmsTemplate to update.
+     */
+    where: SmsTemplateWhereUniqueInput
+  }
+
+  /**
+   * SmsTemplate updateMany
+   */
+  export type SmsTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SmsTemplates.
+     */
+    data: XOR<SmsTemplateUpdateManyMutationInput, SmsTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which SmsTemplates to update
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * Limit how many SmsTemplates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmsTemplate updateManyAndReturn
+   */
+  export type SmsTemplateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * The data used to update SmsTemplates.
+     */
+    data: XOR<SmsTemplateUpdateManyMutationInput, SmsTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which SmsTemplates to update
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * Limit how many SmsTemplates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmsTemplate upsert
+   */
+  export type SmsTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SmsTemplate to update in case it exists.
+     */
+    where: SmsTemplateWhereUniqueInput
+    /**
+     * In case the SmsTemplate found by the `where` argument doesn't exist, create a new SmsTemplate with this data.
+     */
+    create: XOR<SmsTemplateCreateInput, SmsTemplateUncheckedCreateInput>
+    /**
+     * In case the SmsTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SmsTemplateUpdateInput, SmsTemplateUncheckedUpdateInput>
+  }
+
+  /**
+   * SmsTemplate delete
+   */
+  export type SmsTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+    /**
+     * Filter which SmsTemplate to delete.
+     */
+    where: SmsTemplateWhereUniqueInput
+  }
+
+  /**
+   * SmsTemplate deleteMany
+   */
+  export type SmsTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmsTemplates to delete
+     */
+    where?: SmsTemplateWhereInput
+    /**
+     * Limit how many SmsTemplates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmsTemplate without action
+   */
+  export type SmsTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmsTemplate
+     */
+    select?: SmsTemplateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmsTemplate
+     */
+    omit?: SmsTemplateOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TeachYifSmsConfig
+   */
+
+  export type AggregateTeachYifSmsConfig = {
+    _count: TeachYifSmsConfigCountAggregateOutputType | null
+    _min: TeachYifSmsConfigMinAggregateOutputType | null
+    _max: TeachYifSmsConfigMaxAggregateOutputType | null
+  }
+
+  export type TeachYifSmsConfigMinAggregateOutputType = {
+    id: string | null
+    enabled: boolean | null
+    sendApplicantSubmission: boolean | null
+    sendAdminSubmission: boolean | null
+    sendApproval: boolean | null
+    sendMoreInfo: boolean | null
+    sendRejection: boolean | null
+    sendAdminResubmission: boolean | null
+    updatedBy: string | null
+    updatedAt: Date | null
+  }
+
+  export type TeachYifSmsConfigMaxAggregateOutputType = {
+    id: string | null
+    enabled: boolean | null
+    sendApplicantSubmission: boolean | null
+    sendAdminSubmission: boolean | null
+    sendApproval: boolean | null
+    sendMoreInfo: boolean | null
+    sendRejection: boolean | null
+    sendAdminResubmission: boolean | null
+    updatedBy: string | null
+    updatedAt: Date | null
+  }
+
+  export type TeachYifSmsConfigCountAggregateOutputType = {
+    id: number
+    enabled: number
+    sendApplicantSubmission: number
+    sendAdminSubmission: number
+    sendApproval: number
+    sendMoreInfo: number
+    sendRejection: number
+    sendAdminResubmission: number
+    designatedAdminUserIds: number
+    updatedBy: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TeachYifSmsConfigMinAggregateInputType = {
+    id?: true
+    enabled?: true
+    sendApplicantSubmission?: true
+    sendAdminSubmission?: true
+    sendApproval?: true
+    sendMoreInfo?: true
+    sendRejection?: true
+    sendAdminResubmission?: true
+    updatedBy?: true
+    updatedAt?: true
+  }
+
+  export type TeachYifSmsConfigMaxAggregateInputType = {
+    id?: true
+    enabled?: true
+    sendApplicantSubmission?: true
+    sendAdminSubmission?: true
+    sendApproval?: true
+    sendMoreInfo?: true
+    sendRejection?: true
+    sendAdminResubmission?: true
+    updatedBy?: true
+    updatedAt?: true
+  }
+
+  export type TeachYifSmsConfigCountAggregateInputType = {
+    id?: true
+    enabled?: true
+    sendApplicantSubmission?: true
+    sendAdminSubmission?: true
+    sendApproval?: true
+    sendMoreInfo?: true
+    sendRejection?: true
+    sendAdminResubmission?: true
+    designatedAdminUserIds?: true
+    updatedBy?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TeachYifSmsConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TeachYifSmsConfig to aggregate.
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TeachYifSmsConfigs to fetch.
+     */
+    orderBy?: TeachYifSmsConfigOrderByWithRelationInput | TeachYifSmsConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TeachYifSmsConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TeachYifSmsConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TeachYifSmsConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TeachYifSmsConfigs
+    **/
+    _count?: true | TeachYifSmsConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TeachYifSmsConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TeachYifSmsConfigMaxAggregateInputType
+  }
+
+  export type GetTeachYifSmsConfigAggregateType<T extends TeachYifSmsConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateTeachYifSmsConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTeachYifSmsConfig[P]>
+      : GetScalarType<T[P], AggregateTeachYifSmsConfig[P]>
+  }
+
+
+
+
+  export type TeachYifSmsConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TeachYifSmsConfigWhereInput
+    orderBy?: TeachYifSmsConfigOrderByWithAggregationInput | TeachYifSmsConfigOrderByWithAggregationInput[]
+    by: TeachYifSmsConfigScalarFieldEnum[] | TeachYifSmsConfigScalarFieldEnum
+    having?: TeachYifSmsConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TeachYifSmsConfigCountAggregateInputType | true
+    _min?: TeachYifSmsConfigMinAggregateInputType
+    _max?: TeachYifSmsConfigMaxAggregateInputType
+  }
+
+  export type TeachYifSmsConfigGroupByOutputType = {
+    id: string
+    enabled: boolean
+    sendApplicantSubmission: boolean
+    sendAdminSubmission: boolean
+    sendApproval: boolean
+    sendMoreInfo: boolean
+    sendRejection: boolean
+    sendAdminResubmission: boolean
+    designatedAdminUserIds: string[]
+    updatedBy: string | null
+    updatedAt: Date
+    _count: TeachYifSmsConfigCountAggregateOutputType | null
+    _min: TeachYifSmsConfigMinAggregateOutputType | null
+    _max: TeachYifSmsConfigMaxAggregateOutputType | null
+  }
+
+  type GetTeachYifSmsConfigGroupByPayload<T extends TeachYifSmsConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TeachYifSmsConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TeachYifSmsConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TeachYifSmsConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], TeachYifSmsConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TeachYifSmsConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: boolean
+    updatedBy?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["teachYifSmsConfig"]>
+
+  export type TeachYifSmsConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: boolean
+    updatedBy?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["teachYifSmsConfig"]>
+
+  export type TeachYifSmsConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: boolean
+    updatedBy?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["teachYifSmsConfig"]>
+
+  export type TeachYifSmsConfigSelectScalar = {
+    id?: boolean
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: boolean
+    updatedBy?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TeachYifSmsConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "enabled" | "sendApplicantSubmission" | "sendAdminSubmission" | "sendApproval" | "sendMoreInfo" | "sendRejection" | "sendAdminResubmission" | "designatedAdminUserIds" | "updatedBy" | "updatedAt", ExtArgs["result"]["teachYifSmsConfig"]>
+
+  export type $TeachYifSmsConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TeachYifSmsConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      enabled: boolean
+      sendApplicantSubmission: boolean
+      sendAdminSubmission: boolean
+      sendApproval: boolean
+      sendMoreInfo: boolean
+      sendRejection: boolean
+      sendAdminResubmission: boolean
+      designatedAdminUserIds: string[]
+      updatedBy: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["teachYifSmsConfig"]>
+    composites: {}
+  }
+
+  type TeachYifSmsConfigGetPayload<S extends boolean | null | undefined | TeachYifSmsConfigDefaultArgs> = $Result.GetResult<Prisma.$TeachYifSmsConfigPayload, S>
+
+  type TeachYifSmsConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TeachYifSmsConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TeachYifSmsConfigCountAggregateInputType | true
+    }
+
+  export interface TeachYifSmsConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TeachYifSmsConfig'], meta: { name: 'TeachYifSmsConfig' } }
+    /**
+     * Find zero or one TeachYifSmsConfig that matches the filter.
+     * @param {TeachYifSmsConfigFindUniqueArgs} args - Arguments to find a TeachYifSmsConfig
+     * @example
+     * // Get one TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TeachYifSmsConfigFindUniqueArgs>(args: SelectSubset<T, TeachYifSmsConfigFindUniqueArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TeachYifSmsConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TeachYifSmsConfigFindUniqueOrThrowArgs} args - Arguments to find a TeachYifSmsConfig
+     * @example
+     * // Get one TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TeachYifSmsConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, TeachYifSmsConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TeachYifSmsConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigFindFirstArgs} args - Arguments to find a TeachYifSmsConfig
+     * @example
+     * // Get one TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TeachYifSmsConfigFindFirstArgs>(args?: SelectSubset<T, TeachYifSmsConfigFindFirstArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TeachYifSmsConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigFindFirstOrThrowArgs} args - Arguments to find a TeachYifSmsConfig
+     * @example
+     * // Get one TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TeachYifSmsConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, TeachYifSmsConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TeachYifSmsConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TeachYifSmsConfigs
+     * const teachYifSmsConfigs = await prisma.teachYifSmsConfig.findMany()
+     * 
+     * // Get first 10 TeachYifSmsConfigs
+     * const teachYifSmsConfigs = await prisma.teachYifSmsConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const teachYifSmsConfigWithIdOnly = await prisma.teachYifSmsConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TeachYifSmsConfigFindManyArgs>(args?: SelectSubset<T, TeachYifSmsConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TeachYifSmsConfig.
+     * @param {TeachYifSmsConfigCreateArgs} args - Arguments to create a TeachYifSmsConfig.
+     * @example
+     * // Create one TeachYifSmsConfig
+     * const TeachYifSmsConfig = await prisma.teachYifSmsConfig.create({
+     *   data: {
+     *     // ... data to create a TeachYifSmsConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends TeachYifSmsConfigCreateArgs>(args: SelectSubset<T, TeachYifSmsConfigCreateArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TeachYifSmsConfigs.
+     * @param {TeachYifSmsConfigCreateManyArgs} args - Arguments to create many TeachYifSmsConfigs.
+     * @example
+     * // Create many TeachYifSmsConfigs
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TeachYifSmsConfigCreateManyArgs>(args?: SelectSubset<T, TeachYifSmsConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TeachYifSmsConfigs and returns the data saved in the database.
+     * @param {TeachYifSmsConfigCreateManyAndReturnArgs} args - Arguments to create many TeachYifSmsConfigs.
+     * @example
+     * // Create many TeachYifSmsConfigs
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TeachYifSmsConfigs and only return the `id`
+     * const teachYifSmsConfigWithIdOnly = await prisma.teachYifSmsConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TeachYifSmsConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, TeachYifSmsConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TeachYifSmsConfig.
+     * @param {TeachYifSmsConfigDeleteArgs} args - Arguments to delete one TeachYifSmsConfig.
+     * @example
+     * // Delete one TeachYifSmsConfig
+     * const TeachYifSmsConfig = await prisma.teachYifSmsConfig.delete({
+     *   where: {
+     *     // ... filter to delete one TeachYifSmsConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TeachYifSmsConfigDeleteArgs>(args: SelectSubset<T, TeachYifSmsConfigDeleteArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TeachYifSmsConfig.
+     * @param {TeachYifSmsConfigUpdateArgs} args - Arguments to update one TeachYifSmsConfig.
+     * @example
+     * // Update one TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TeachYifSmsConfigUpdateArgs>(args: SelectSubset<T, TeachYifSmsConfigUpdateArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TeachYifSmsConfigs.
+     * @param {TeachYifSmsConfigDeleteManyArgs} args - Arguments to filter TeachYifSmsConfigs to delete.
+     * @example
+     * // Delete a few TeachYifSmsConfigs
+     * const { count } = await prisma.teachYifSmsConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TeachYifSmsConfigDeleteManyArgs>(args?: SelectSubset<T, TeachYifSmsConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TeachYifSmsConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TeachYifSmsConfigs
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TeachYifSmsConfigUpdateManyArgs>(args: SelectSubset<T, TeachYifSmsConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TeachYifSmsConfigs and returns the data updated in the database.
+     * @param {TeachYifSmsConfigUpdateManyAndReturnArgs} args - Arguments to update many TeachYifSmsConfigs.
+     * @example
+     * // Update many TeachYifSmsConfigs
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TeachYifSmsConfigs and only return the `id`
+     * const teachYifSmsConfigWithIdOnly = await prisma.teachYifSmsConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TeachYifSmsConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, TeachYifSmsConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TeachYifSmsConfig.
+     * @param {TeachYifSmsConfigUpsertArgs} args - Arguments to update or create a TeachYifSmsConfig.
+     * @example
+     * // Update or create a TeachYifSmsConfig
+     * const teachYifSmsConfig = await prisma.teachYifSmsConfig.upsert({
+     *   create: {
+     *     // ... data to create a TeachYifSmsConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TeachYifSmsConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TeachYifSmsConfigUpsertArgs>(args: SelectSubset<T, TeachYifSmsConfigUpsertArgs<ExtArgs>>): Prisma__TeachYifSmsConfigClient<$Result.GetResult<Prisma.$TeachYifSmsConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TeachYifSmsConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigCountArgs} args - Arguments to filter TeachYifSmsConfigs to count.
+     * @example
+     * // Count the number of TeachYifSmsConfigs
+     * const count = await prisma.teachYifSmsConfig.count({
+     *   where: {
+     *     // ... the filter for the TeachYifSmsConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends TeachYifSmsConfigCountArgs>(
+      args?: Subset<T, TeachYifSmsConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TeachYifSmsConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TeachYifSmsConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TeachYifSmsConfigAggregateArgs>(args: Subset<T, TeachYifSmsConfigAggregateArgs>): Prisma.PrismaPromise<GetTeachYifSmsConfigAggregateType<T>>
+
+    /**
+     * Group by TeachYifSmsConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TeachYifSmsConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TeachYifSmsConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TeachYifSmsConfigGroupByArgs['orderBy'] }
+        : { orderBy?: TeachYifSmsConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TeachYifSmsConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTeachYifSmsConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TeachYifSmsConfig model
+   */
+  readonly fields: TeachYifSmsConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TeachYifSmsConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TeachYifSmsConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TeachYifSmsConfig model
+   */
+  interface TeachYifSmsConfigFieldRefs {
+    readonly id: FieldRef<"TeachYifSmsConfig", 'String'>
+    readonly enabled: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendApplicantSubmission: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendAdminSubmission: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendApproval: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendMoreInfo: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendRejection: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly sendAdminResubmission: FieldRef<"TeachYifSmsConfig", 'Boolean'>
+    readonly designatedAdminUserIds: FieldRef<"TeachYifSmsConfig", 'String[]'>
+    readonly updatedBy: FieldRef<"TeachYifSmsConfig", 'String'>
+    readonly updatedAt: FieldRef<"TeachYifSmsConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TeachYifSmsConfig findUnique
+   */
+  export type TeachYifSmsConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which TeachYifSmsConfig to fetch.
+     */
+    where: TeachYifSmsConfigWhereUniqueInput
+  }
+
+  /**
+   * TeachYifSmsConfig findUniqueOrThrow
+   */
+  export type TeachYifSmsConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which TeachYifSmsConfig to fetch.
+     */
+    where: TeachYifSmsConfigWhereUniqueInput
+  }
+
+  /**
+   * TeachYifSmsConfig findFirst
+   */
+  export type TeachYifSmsConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which TeachYifSmsConfig to fetch.
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TeachYifSmsConfigs to fetch.
+     */
+    orderBy?: TeachYifSmsConfigOrderByWithRelationInput | TeachYifSmsConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TeachYifSmsConfigs.
+     */
+    cursor?: TeachYifSmsConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TeachYifSmsConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TeachYifSmsConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TeachYifSmsConfigs.
+     */
+    distinct?: TeachYifSmsConfigScalarFieldEnum | TeachYifSmsConfigScalarFieldEnum[]
+  }
+
+  /**
+   * TeachYifSmsConfig findFirstOrThrow
+   */
+  export type TeachYifSmsConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which TeachYifSmsConfig to fetch.
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TeachYifSmsConfigs to fetch.
+     */
+    orderBy?: TeachYifSmsConfigOrderByWithRelationInput | TeachYifSmsConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TeachYifSmsConfigs.
+     */
+    cursor?: TeachYifSmsConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TeachYifSmsConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TeachYifSmsConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TeachYifSmsConfigs.
+     */
+    distinct?: TeachYifSmsConfigScalarFieldEnum | TeachYifSmsConfigScalarFieldEnum[]
+  }
+
+  /**
+   * TeachYifSmsConfig findMany
+   */
+  export type TeachYifSmsConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which TeachYifSmsConfigs to fetch.
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TeachYifSmsConfigs to fetch.
+     */
+    orderBy?: TeachYifSmsConfigOrderByWithRelationInput | TeachYifSmsConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TeachYifSmsConfigs.
+     */
+    cursor?: TeachYifSmsConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TeachYifSmsConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TeachYifSmsConfigs.
+     */
+    skip?: number
+    distinct?: TeachYifSmsConfigScalarFieldEnum | TeachYifSmsConfigScalarFieldEnum[]
+  }
+
+  /**
+   * TeachYifSmsConfig create
+   */
+  export type TeachYifSmsConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to create a TeachYifSmsConfig.
+     */
+    data: XOR<TeachYifSmsConfigCreateInput, TeachYifSmsConfigUncheckedCreateInput>
+  }
+
+  /**
+   * TeachYifSmsConfig createMany
+   */
+  export type TeachYifSmsConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TeachYifSmsConfigs.
+     */
+    data: TeachYifSmsConfigCreateManyInput | TeachYifSmsConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TeachYifSmsConfig createManyAndReturn
+   */
+  export type TeachYifSmsConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many TeachYifSmsConfigs.
+     */
+    data: TeachYifSmsConfigCreateManyInput | TeachYifSmsConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TeachYifSmsConfig update
+   */
+  export type TeachYifSmsConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to update a TeachYifSmsConfig.
+     */
+    data: XOR<TeachYifSmsConfigUpdateInput, TeachYifSmsConfigUncheckedUpdateInput>
+    /**
+     * Choose, which TeachYifSmsConfig to update.
+     */
+    where: TeachYifSmsConfigWhereUniqueInput
+  }
+
+  /**
+   * TeachYifSmsConfig updateMany
+   */
+  export type TeachYifSmsConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TeachYifSmsConfigs.
+     */
+    data: XOR<TeachYifSmsConfigUpdateManyMutationInput, TeachYifSmsConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which TeachYifSmsConfigs to update
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * Limit how many TeachYifSmsConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TeachYifSmsConfig updateManyAndReturn
+   */
+  export type TeachYifSmsConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update TeachYifSmsConfigs.
+     */
+    data: XOR<TeachYifSmsConfigUpdateManyMutationInput, TeachYifSmsConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which TeachYifSmsConfigs to update
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * Limit how many TeachYifSmsConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TeachYifSmsConfig upsert
+   */
+  export type TeachYifSmsConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * The filter to search for the TeachYifSmsConfig to update in case it exists.
+     */
+    where: TeachYifSmsConfigWhereUniqueInput
+    /**
+     * In case the TeachYifSmsConfig found by the `where` argument doesn't exist, create a new TeachYifSmsConfig with this data.
+     */
+    create: XOR<TeachYifSmsConfigCreateInput, TeachYifSmsConfigUncheckedCreateInput>
+    /**
+     * In case the TeachYifSmsConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TeachYifSmsConfigUpdateInput, TeachYifSmsConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * TeachYifSmsConfig delete
+   */
+  export type TeachYifSmsConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
+    /**
+     * Filter which TeachYifSmsConfig to delete.
+     */
+    where: TeachYifSmsConfigWhereUniqueInput
+  }
+
+  /**
+   * TeachYifSmsConfig deleteMany
+   */
+  export type TeachYifSmsConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TeachYifSmsConfigs to delete
+     */
+    where?: TeachYifSmsConfigWhereInput
+    /**
+     * Limit how many TeachYifSmsConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TeachYifSmsConfig without action
+   */
+  export type TeachYifSmsConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeachYifSmsConfig
+     */
+    select?: TeachYifSmsConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TeachYifSmsConfig
+     */
+    omit?: TeachYifSmsConfigOmit<ExtArgs> | null
   }
 
 
@@ -69159,6 +73296,10 @@ export namespace Prisma {
     motivation: 'motivation',
     status: 'status',
     adminNote: 'adminNote',
+    internalNote: 'internalNote',
+    reviewCycle: 'reviewCycle',
+    resubmittedAt: 'resubmittedAt',
+    reviewHistory: 'reviewHistory',
     reviewedBy: 'reviewedBy',
     reviewedAt: 'reviewedAt',
     createdAt: 'createdAt',
@@ -69166,6 +73307,68 @@ export namespace Prisma {
   };
 
   export type InstructorApplicationScalarFieldEnum = (typeof InstructorApplicationScalarFieldEnum)[keyof typeof InstructorApplicationScalarFieldEnum]
+
+
+  export const SmsNotificationLogScalarFieldEnum: {
+    id: 'id',
+    idempotencyKey: 'idempotencyKey',
+    notificationType: 'notificationType',
+    eventName: 'eventName',
+    recipientUserId: 'recipientUserId',
+    recipientPhone: 'recipientPhone',
+    bookingId: 'bookingId',
+    enrollmentId: 'enrollmentId',
+    courseId: 'courseId',
+    instructorApplicationId: 'instructorApplicationId',
+    referenceCode: 'referenceCode',
+    templateKey: 'templateKey',
+    message: 'message',
+    provider: 'provider',
+    providerReference: 'providerReference',
+    status: 'status',
+    retryCount: 'retryCount',
+    maxRetries: 'maxRetries',
+    nextRetryAt: 'nextRetryAt',
+    errorMessage: 'errorMessage',
+    createdAt: 'createdAt',
+    sentAt: 'sentAt',
+    deliveredAt: 'deliveredAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SmsNotificationLogScalarFieldEnum = (typeof SmsNotificationLogScalarFieldEnum)[keyof typeof SmsNotificationLogScalarFieldEnum]
+
+
+  export const SmsTemplateScalarFieldEnum: {
+    id: 'id',
+    key: 'key',
+    name: 'name',
+    description: 'description',
+    body: 'body',
+    isActive: 'isActive',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SmsTemplateScalarFieldEnum = (typeof SmsTemplateScalarFieldEnum)[keyof typeof SmsTemplateScalarFieldEnum]
+
+
+  export const TeachYifSmsConfigScalarFieldEnum: {
+    id: 'id',
+    enabled: 'enabled',
+    sendApplicantSubmission: 'sendApplicantSubmission',
+    sendAdminSubmission: 'sendAdminSubmission',
+    sendApproval: 'sendApproval',
+    sendMoreInfo: 'sendMoreInfo',
+    sendRejection: 'sendRejection',
+    sendAdminResubmission: 'sendAdminResubmission',
+    designatedAdminUserIds: 'designatedAdminUserIds',
+    updatedBy: 'updatedBy',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TeachYifSmsConfigScalarFieldEnum = (typeof TeachYifSmsConfigScalarFieldEnum)[keyof typeof TeachYifSmsConfigScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -69506,6 +73709,34 @@ export namespace Prisma {
    */
   export type ListEnumInstructorApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InstructorApplicationStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'SmsNotificationType'
+   */
+  export type EnumSmsNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SmsNotificationType'>
+    
+
+
+  /**
+   * Reference to a field of type 'SmsNotificationType[]'
+   */
+  export type ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SmsNotificationType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SmsNotificationStatus'
+   */
+  export type EnumSmsNotificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SmsNotificationStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SmsNotificationStatus[]'
+   */
+  export type ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SmsNotificationStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -69545,6 +73776,7 @@ export namespace Prisma {
     sessions?: UserSessionListRelationFilter
     instructorApplications?: InstructorApplicationListRelationFilter
     reviewedApplications?: InstructorApplicationListRelationFilter
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -69578,6 +73810,7 @@ export namespace Prisma {
     sessions?: UserSessionOrderByRelationAggregateInput
     instructorApplications?: InstructorApplicationOrderByRelationAggregateInput
     reviewedApplications?: InstructorApplicationOrderByRelationAggregateInput
+    smsNotificationLogs?: SmsNotificationLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -69614,6 +73847,7 @@ export namespace Prisma {
     sessions?: UserSessionListRelationFilter
     instructorApplications?: InstructorApplicationListRelationFilter
     reviewedApplications?: InstructorApplicationListRelationFilter
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }, "id" | "email" | "phoneNumber">
 
   export type UserOrderByWithAggregationInput = {
@@ -73207,6 +77441,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     course?: XOR<LmsCourseScalarRelationFilter, LmsCourseWhereInput>
     payment?: XOR<LmsPaymentNullableScalarRelationFilter, LmsPaymentWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }
 
   export type LmsCourseEnrollmentOrderByWithRelationInput = {
@@ -73223,6 +77458,7 @@ export namespace Prisma {
     user?: UserOrderByWithRelationInput
     course?: LmsCourseOrderByWithRelationInput
     payment?: LmsPaymentOrderByWithRelationInput
+    smsNotificationLogs?: SmsNotificationLogOrderByRelationAggregateInput
   }
 
   export type LmsCourseEnrollmentWhereUniqueInput = Prisma.AtLeast<{
@@ -73243,6 +77479,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     course?: XOR<LmsCourseScalarRelationFilter, LmsCourseWhereInput>
     payment?: XOR<LmsPaymentNullableScalarRelationFilter, LmsPaymentWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }, "id" | "paymentId" | "userId_courseId">
 
   export type LmsCourseEnrollmentOrderByWithAggregationInput = {
@@ -73648,6 +77885,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     expert?: XOR<ExpertProfileScalarRelationFilter, ExpertProfileWhereInput>
     payment?: XOR<LmsPaymentNullableScalarRelationFilter, LmsPaymentWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }
 
   export type ExpertBookingOrderByWithRelationInput = {
@@ -73673,6 +77911,7 @@ export namespace Prisma {
     user?: UserOrderByWithRelationInput
     expert?: ExpertProfileOrderByWithRelationInput
     payment?: LmsPaymentOrderByWithRelationInput
+    smsNotificationLogs?: SmsNotificationLogOrderByRelationAggregateInput
   }
 
   export type ExpertBookingWhereUniqueInput = Prisma.AtLeast<{
@@ -73701,6 +77940,7 @@ export namespace Prisma {
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     expert?: XOR<ExpertProfileScalarRelationFilter, ExpertProfileWhereInput>
     payment?: XOR<LmsPaymentNullableScalarRelationFilter, LmsPaymentWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }, "id" | "paymentId">
 
   export type ExpertBookingOrderByWithAggregationInput = {
@@ -74314,12 +78554,17 @@ export namespace Prisma {
     motivation?: StringFilter<"InstructorApplication"> | string
     status?: EnumInstructorApplicationStatusFilter<"InstructorApplication"> | $Enums.InstructorApplicationStatus
     adminNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    internalNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    reviewCycle?: IntFilter<"InstructorApplication"> | number
+    resubmittedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
+    reviewHistory?: JsonNullableFilter<"InstructorApplication">
     reviewedBy?: StringNullableFilter<"InstructorApplication"> | string | null
     reviewedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
     createdAt?: DateTimeFilter<"InstructorApplication"> | Date | string
     updatedAt?: DateTimeFilter<"InstructorApplication"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     reviewer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }
 
   export type InstructorApplicationOrderByWithRelationInput = {
@@ -74341,12 +78586,17 @@ export namespace Prisma {
     motivation?: SortOrder
     status?: SortOrder
     adminNote?: SortOrderInput | SortOrder
+    internalNote?: SortOrderInput | SortOrder
+    reviewCycle?: SortOrder
+    resubmittedAt?: SortOrderInput | SortOrder
+    reviewHistory?: SortOrderInput | SortOrder
     reviewedBy?: SortOrderInput | SortOrder
     reviewedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     reviewer?: UserOrderByWithRelationInput
+    smsNotificationLogs?: SmsNotificationLogOrderByRelationAggregateInput
   }
 
   export type InstructorApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -74371,12 +78621,17 @@ export namespace Prisma {
     motivation?: StringFilter<"InstructorApplication"> | string
     status?: EnumInstructorApplicationStatusFilter<"InstructorApplication"> | $Enums.InstructorApplicationStatus
     adminNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    internalNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    reviewCycle?: IntFilter<"InstructorApplication"> | number
+    resubmittedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
+    reviewHistory?: JsonNullableFilter<"InstructorApplication">
     reviewedBy?: StringNullableFilter<"InstructorApplication"> | string | null
     reviewedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
     createdAt?: DateTimeFilter<"InstructorApplication"> | Date | string
     updatedAt?: DateTimeFilter<"InstructorApplication"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     reviewer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    smsNotificationLogs?: SmsNotificationLogListRelationFilter
   }, "id">
 
   export type InstructorApplicationOrderByWithAggregationInput = {
@@ -74398,6 +78653,10 @@ export namespace Prisma {
     motivation?: SortOrder
     status?: SortOrder
     adminNote?: SortOrderInput | SortOrder
+    internalNote?: SortOrderInput | SortOrder
+    reviewCycle?: SortOrder
+    resubmittedAt?: SortOrderInput | SortOrder
+    reviewHistory?: SortOrderInput | SortOrder
     reviewedBy?: SortOrderInput | SortOrder
     reviewedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -74431,10 +78690,329 @@ export namespace Prisma {
     motivation?: StringWithAggregatesFilter<"InstructorApplication"> | string
     status?: EnumInstructorApplicationStatusWithAggregatesFilter<"InstructorApplication"> | $Enums.InstructorApplicationStatus
     adminNote?: StringNullableWithAggregatesFilter<"InstructorApplication"> | string | null
+    internalNote?: StringNullableWithAggregatesFilter<"InstructorApplication"> | string | null
+    reviewCycle?: IntWithAggregatesFilter<"InstructorApplication"> | number
+    resubmittedAt?: DateTimeNullableWithAggregatesFilter<"InstructorApplication"> | Date | string | null
+    reviewHistory?: JsonNullableWithAggregatesFilter<"InstructorApplication">
     reviewedBy?: StringNullableWithAggregatesFilter<"InstructorApplication"> | string | null
     reviewedAt?: DateTimeNullableWithAggregatesFilter<"InstructorApplication"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"InstructorApplication"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"InstructorApplication"> | Date | string
+  }
+
+  export type SmsNotificationLogWhereInput = {
+    AND?: SmsNotificationLogWhereInput | SmsNotificationLogWhereInput[]
+    OR?: SmsNotificationLogWhereInput[]
+    NOT?: SmsNotificationLogWhereInput | SmsNotificationLogWhereInput[]
+    id?: StringFilter<"SmsNotificationLog"> | string
+    idempotencyKey?: StringFilter<"SmsNotificationLog"> | string
+    notificationType?: EnumSmsNotificationTypeFilter<"SmsNotificationLog"> | $Enums.SmsNotificationType
+    eventName?: StringFilter<"SmsNotificationLog"> | string
+    recipientUserId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    recipientPhone?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    bookingId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    enrollmentId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    courseId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    instructorApplicationId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    referenceCode?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    templateKey?: StringFilter<"SmsNotificationLog"> | string
+    message?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    provider?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    providerReference?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    status?: EnumSmsNotificationStatusFilter<"SmsNotificationLog"> | $Enums.SmsNotificationStatus
+    retryCount?: IntFilter<"SmsNotificationLog"> | number
+    maxRetries?: IntFilter<"SmsNotificationLog"> | number
+    nextRetryAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    errorMessage?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    createdAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
+    sentAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    updatedAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
+    recipientUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    booking?: XOR<ExpertBookingNullableScalarRelationFilter, ExpertBookingWhereInput> | null
+    enrollment?: XOR<LmsCourseEnrollmentNullableScalarRelationFilter, LmsCourseEnrollmentWhereInput> | null
+    instructorApplication?: XOR<InstructorApplicationNullableScalarRelationFilter, InstructorApplicationWhereInput> | null
+  }
+
+  export type SmsNotificationLogOrderByWithRelationInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    notificationType?: SortOrder
+    eventName?: SortOrder
+    recipientUserId?: SortOrderInput | SortOrder
+    recipientPhone?: SortOrderInput | SortOrder
+    bookingId?: SortOrderInput | SortOrder
+    enrollmentId?: SortOrderInput | SortOrder
+    courseId?: SortOrderInput | SortOrder
+    instructorApplicationId?: SortOrderInput | SortOrder
+    referenceCode?: SortOrderInput | SortOrder
+    templateKey?: SortOrder
+    message?: SortOrderInput | SortOrder
+    provider?: SortOrderInput | SortOrder
+    providerReference?: SortOrderInput | SortOrder
+    status?: SortOrder
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+    nextRetryAt?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    recipientUser?: UserOrderByWithRelationInput
+    booking?: ExpertBookingOrderByWithRelationInput
+    enrollment?: LmsCourseEnrollmentOrderByWithRelationInput
+    instructorApplication?: InstructorApplicationOrderByWithRelationInput
+  }
+
+  export type SmsNotificationLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    idempotencyKey?: string
+    AND?: SmsNotificationLogWhereInput | SmsNotificationLogWhereInput[]
+    OR?: SmsNotificationLogWhereInput[]
+    NOT?: SmsNotificationLogWhereInput | SmsNotificationLogWhereInput[]
+    notificationType?: EnumSmsNotificationTypeFilter<"SmsNotificationLog"> | $Enums.SmsNotificationType
+    eventName?: StringFilter<"SmsNotificationLog"> | string
+    recipientUserId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    recipientPhone?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    bookingId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    enrollmentId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    courseId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    instructorApplicationId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    referenceCode?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    templateKey?: StringFilter<"SmsNotificationLog"> | string
+    message?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    provider?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    providerReference?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    status?: EnumSmsNotificationStatusFilter<"SmsNotificationLog"> | $Enums.SmsNotificationStatus
+    retryCount?: IntFilter<"SmsNotificationLog"> | number
+    maxRetries?: IntFilter<"SmsNotificationLog"> | number
+    nextRetryAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    errorMessage?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    createdAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
+    sentAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    updatedAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
+    recipientUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    booking?: XOR<ExpertBookingNullableScalarRelationFilter, ExpertBookingWhereInput> | null
+    enrollment?: XOR<LmsCourseEnrollmentNullableScalarRelationFilter, LmsCourseEnrollmentWhereInput> | null
+    instructorApplication?: XOR<InstructorApplicationNullableScalarRelationFilter, InstructorApplicationWhereInput> | null
+  }, "id" | "idempotencyKey">
+
+  export type SmsNotificationLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    notificationType?: SortOrder
+    eventName?: SortOrder
+    recipientUserId?: SortOrderInput | SortOrder
+    recipientPhone?: SortOrderInput | SortOrder
+    bookingId?: SortOrderInput | SortOrder
+    enrollmentId?: SortOrderInput | SortOrder
+    courseId?: SortOrderInput | SortOrder
+    instructorApplicationId?: SortOrderInput | SortOrder
+    referenceCode?: SortOrderInput | SortOrder
+    templateKey?: SortOrder
+    message?: SortOrderInput | SortOrder
+    provider?: SortOrderInput | SortOrder
+    providerReference?: SortOrderInput | SortOrder
+    status?: SortOrder
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+    nextRetryAt?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: SmsNotificationLogCountOrderByAggregateInput
+    _avg?: SmsNotificationLogAvgOrderByAggregateInput
+    _max?: SmsNotificationLogMaxOrderByAggregateInput
+    _min?: SmsNotificationLogMinOrderByAggregateInput
+    _sum?: SmsNotificationLogSumOrderByAggregateInput
+  }
+
+  export type SmsNotificationLogScalarWhereWithAggregatesInput = {
+    AND?: SmsNotificationLogScalarWhereWithAggregatesInput | SmsNotificationLogScalarWhereWithAggregatesInput[]
+    OR?: SmsNotificationLogScalarWhereWithAggregatesInput[]
+    NOT?: SmsNotificationLogScalarWhereWithAggregatesInput | SmsNotificationLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SmsNotificationLog"> | string
+    idempotencyKey?: StringWithAggregatesFilter<"SmsNotificationLog"> | string
+    notificationType?: EnumSmsNotificationTypeWithAggregatesFilter<"SmsNotificationLog"> | $Enums.SmsNotificationType
+    eventName?: StringWithAggregatesFilter<"SmsNotificationLog"> | string
+    recipientUserId?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    recipientPhone?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    bookingId?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    enrollmentId?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    courseId?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    instructorApplicationId?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    referenceCode?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    templateKey?: StringWithAggregatesFilter<"SmsNotificationLog"> | string
+    message?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    provider?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    providerReference?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    status?: EnumSmsNotificationStatusWithAggregatesFilter<"SmsNotificationLog"> | $Enums.SmsNotificationStatus
+    retryCount?: IntWithAggregatesFilter<"SmsNotificationLog"> | number
+    maxRetries?: IntWithAggregatesFilter<"SmsNotificationLog"> | number
+    nextRetryAt?: DateTimeNullableWithAggregatesFilter<"SmsNotificationLog"> | Date | string | null
+    errorMessage?: StringNullableWithAggregatesFilter<"SmsNotificationLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SmsNotificationLog"> | Date | string
+    sentAt?: DateTimeNullableWithAggregatesFilter<"SmsNotificationLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableWithAggregatesFilter<"SmsNotificationLog"> | Date | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"SmsNotificationLog"> | Date | string
+  }
+
+  export type SmsTemplateWhereInput = {
+    AND?: SmsTemplateWhereInput | SmsTemplateWhereInput[]
+    OR?: SmsTemplateWhereInput[]
+    NOT?: SmsTemplateWhereInput | SmsTemplateWhereInput[]
+    id?: StringFilter<"SmsTemplate"> | string
+    key?: StringFilter<"SmsTemplate"> | string
+    name?: StringFilter<"SmsTemplate"> | string
+    description?: StringNullableFilter<"SmsTemplate"> | string | null
+    body?: StringFilter<"SmsTemplate"> | string
+    isActive?: BoolFilter<"SmsTemplate"> | boolean
+    updatedBy?: StringNullableFilter<"SmsTemplate"> | string | null
+    createdAt?: DateTimeFilter<"SmsTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"SmsTemplate"> | Date | string
+  }
+
+  export type SmsTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    body?: SortOrder
+    isActive?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: SmsTemplateWhereInput | SmsTemplateWhereInput[]
+    OR?: SmsTemplateWhereInput[]
+    NOT?: SmsTemplateWhereInput | SmsTemplateWhereInput[]
+    name?: StringFilter<"SmsTemplate"> | string
+    description?: StringNullableFilter<"SmsTemplate"> | string | null
+    body?: StringFilter<"SmsTemplate"> | string
+    isActive?: BoolFilter<"SmsTemplate"> | boolean
+    updatedBy?: StringNullableFilter<"SmsTemplate"> | string | null
+    createdAt?: DateTimeFilter<"SmsTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"SmsTemplate"> | Date | string
+  }, "id" | "key">
+
+  export type SmsTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    body?: SortOrder
+    isActive?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SmsTemplateCountOrderByAggregateInput
+    _max?: SmsTemplateMaxOrderByAggregateInput
+    _min?: SmsTemplateMinOrderByAggregateInput
+  }
+
+  export type SmsTemplateScalarWhereWithAggregatesInput = {
+    AND?: SmsTemplateScalarWhereWithAggregatesInput | SmsTemplateScalarWhereWithAggregatesInput[]
+    OR?: SmsTemplateScalarWhereWithAggregatesInput[]
+    NOT?: SmsTemplateScalarWhereWithAggregatesInput | SmsTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SmsTemplate"> | string
+    key?: StringWithAggregatesFilter<"SmsTemplate"> | string
+    name?: StringWithAggregatesFilter<"SmsTemplate"> | string
+    description?: StringNullableWithAggregatesFilter<"SmsTemplate"> | string | null
+    body?: StringWithAggregatesFilter<"SmsTemplate"> | string
+    isActive?: BoolWithAggregatesFilter<"SmsTemplate"> | boolean
+    updatedBy?: StringNullableWithAggregatesFilter<"SmsTemplate"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SmsTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SmsTemplate"> | Date | string
+  }
+
+  export type TeachYifSmsConfigWhereInput = {
+    AND?: TeachYifSmsConfigWhereInput | TeachYifSmsConfigWhereInput[]
+    OR?: TeachYifSmsConfigWhereInput[]
+    NOT?: TeachYifSmsConfigWhereInput | TeachYifSmsConfigWhereInput[]
+    id?: StringFilter<"TeachYifSmsConfig"> | string
+    enabled?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendApplicantSubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminSubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendApproval?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendMoreInfo?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendRejection?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminResubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    designatedAdminUserIds?: StringNullableListFilter<"TeachYifSmsConfig">
+    updatedBy?: StringNullableFilter<"TeachYifSmsConfig"> | string | null
+    updatedAt?: DateTimeFilter<"TeachYifSmsConfig"> | Date | string
+  }
+
+  export type TeachYifSmsConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    enabled?: SortOrder
+    sendApplicantSubmission?: SortOrder
+    sendAdminSubmission?: SortOrder
+    sendApproval?: SortOrder
+    sendMoreInfo?: SortOrder
+    sendRejection?: SortOrder
+    sendAdminResubmission?: SortOrder
+    designatedAdminUserIds?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TeachYifSmsConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TeachYifSmsConfigWhereInput | TeachYifSmsConfigWhereInput[]
+    OR?: TeachYifSmsConfigWhereInput[]
+    NOT?: TeachYifSmsConfigWhereInput | TeachYifSmsConfigWhereInput[]
+    enabled?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendApplicantSubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminSubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendApproval?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendMoreInfo?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendRejection?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminResubmission?: BoolFilter<"TeachYifSmsConfig"> | boolean
+    designatedAdminUserIds?: StringNullableListFilter<"TeachYifSmsConfig">
+    updatedBy?: StringNullableFilter<"TeachYifSmsConfig"> | string | null
+    updatedAt?: DateTimeFilter<"TeachYifSmsConfig"> | Date | string
+  }, "id">
+
+  export type TeachYifSmsConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    enabled?: SortOrder
+    sendApplicantSubmission?: SortOrder
+    sendAdminSubmission?: SortOrder
+    sendApproval?: SortOrder
+    sendMoreInfo?: SortOrder
+    sendRejection?: SortOrder
+    sendAdminResubmission?: SortOrder
+    designatedAdminUserIds?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: TeachYifSmsConfigCountOrderByAggregateInput
+    _max?: TeachYifSmsConfigMaxOrderByAggregateInput
+    _min?: TeachYifSmsConfigMinOrderByAggregateInput
+  }
+
+  export type TeachYifSmsConfigScalarWhereWithAggregatesInput = {
+    AND?: TeachYifSmsConfigScalarWhereWithAggregatesInput | TeachYifSmsConfigScalarWhereWithAggregatesInput[]
+    OR?: TeachYifSmsConfigScalarWhereWithAggregatesInput[]
+    NOT?: TeachYifSmsConfigScalarWhereWithAggregatesInput | TeachYifSmsConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TeachYifSmsConfig"> | string
+    enabled?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendApplicantSubmission?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminSubmission?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendApproval?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendMoreInfo?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendRejection?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    sendAdminResubmission?: BoolWithAggregatesFilter<"TeachYifSmsConfig"> | boolean
+    designatedAdminUserIds?: StringNullableListFilter<"TeachYifSmsConfig">
+    updatedBy?: StringNullableWithAggregatesFilter<"TeachYifSmsConfig"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"TeachYifSmsConfig"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -74468,6 +79046,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -74501,6 +79080,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUpdateInput = {
@@ -74534,6 +79114,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -74567,6 +79148,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -78740,6 +83322,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutLmsEnrollmentsInput
     course: LmsCourseCreateNestedOneWithoutEnrollmentsInput
     payment?: LmsPaymentCreateNestedOneWithoutEnrollmentInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentUncheckedCreateInput = {
@@ -78753,6 +83336,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     paymentId?: string | null
     enrolledAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentUpdateInput = {
@@ -78766,6 +83350,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutLmsEnrollmentsNestedInput
     course?: LmsCourseUpdateOneRequiredWithoutEnrollmentsNestedInput
     payment?: LmsPaymentUpdateOneWithoutEnrollmentNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateInput = {
@@ -78779,6 +83364,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     paymentId?: NullableStringFieldUpdateOperationsInput | string | null
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentCreateManyInput = {
@@ -79181,6 +83767,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutBookingsAsUserInput
     expert: ExpertProfileCreateNestedOneWithoutBookingsInput
     payment?: LmsPaymentCreateNestedOneWithoutBookingInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingUncheckedCreateInput = {
@@ -79203,6 +83790,7 @@ export namespace Prisma {
     cancelReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingUpdateInput = {
@@ -79225,6 +83813,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutBookingsAsUserNestedInput
     expert?: ExpertProfileUpdateOneRequiredWithoutBookingsNestedInput
     payment?: LmsPaymentUpdateOneWithoutBookingNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateInput = {
@@ -79247,6 +83836,7 @@ export namespace Prisma {
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingCreateManyInput = {
@@ -79904,11 +84494,16 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutInstructorApplicationsInput
     reviewer?: UserCreateNestedOneWithoutReviewedApplicationsInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationUncheckedCreateInput = {
@@ -79930,10 +84525,15 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: string | null
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationUpdateInput = {
@@ -79954,11 +84554,16 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutInstructorApplicationsNestedInput
     reviewer?: UserUpdateOneWithoutReviewedApplicationsNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationUncheckedUpdateInput = {
@@ -79980,10 +84585,15 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationCreateManyInput = {
@@ -80005,6 +84615,10 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: string | null
     reviewedAt?: Date | string | null
     createdAt?: Date | string
@@ -80029,6 +84643,10 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80053,9 +84671,380 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogCreateInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+    recipientUser?: UserCreateNestedOneWithoutSmsNotificationLogsInput
+    booking?: ExpertBookingCreateNestedOneWithoutSmsNotificationLogsInput
+    enrollment?: LmsCourseEnrollmentCreateNestedOneWithoutSmsNotificationLogsInput
+    instructorApplication?: InstructorApplicationCreateNestedOneWithoutSmsNotificationLogsInput
+  }
+
+  export type SmsNotificationLogUncheckedCreateInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipientUser?: UserUpdateOneWithoutSmsNotificationLogsNestedInput
+    booking?: ExpertBookingUpdateOneWithoutSmsNotificationLogsNestedInput
+    enrollment?: LmsCourseEnrollmentUpdateOneWithoutSmsNotificationLogsNestedInput
+    instructorApplication?: InstructorApplicationUpdateOneWithoutSmsNotificationLogsNestedInput
+  }
+
+  export type SmsNotificationLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogCreateManyInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsTemplateCreateInput = {
+    id?: string
+    key: string
+    name: string
+    description?: string | null
+    body: string
+    isActive?: boolean
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SmsTemplateUncheckedCreateInput = {
+    id?: string
+    key: string
+    name: string
+    description?: string | null
+    body: string
+    isActive?: boolean
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SmsTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsTemplateCreateManyInput = {
+    id?: string
+    key: string
+    name: string
+    description?: string | null
+    body: string
+    isActive?: boolean
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SmsTemplateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsTemplateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TeachYifSmsConfigCreateInput = {
+    id?: string
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: TeachYifSmsConfigCreatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TeachYifSmsConfigUncheckedCreateInput = {
+    id?: string
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: TeachYifSmsConfigCreatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TeachYifSmsConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    sendApplicantSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendApproval?: BoolFieldUpdateOperationsInput | boolean
+    sendMoreInfo?: BoolFieldUpdateOperationsInput | boolean
+    sendRejection?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminResubmission?: BoolFieldUpdateOperationsInput | boolean
+    designatedAdminUserIds?: TeachYifSmsConfigUpdatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TeachYifSmsConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    sendApplicantSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendApproval?: BoolFieldUpdateOperationsInput | boolean
+    sendMoreInfo?: BoolFieldUpdateOperationsInput | boolean
+    sendRejection?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminResubmission?: BoolFieldUpdateOperationsInput | boolean
+    designatedAdminUserIds?: TeachYifSmsConfigUpdatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TeachYifSmsConfigCreateManyInput = {
+    id?: string
+    enabled?: boolean
+    sendApplicantSubmission?: boolean
+    sendAdminSubmission?: boolean
+    sendApproval?: boolean
+    sendMoreInfo?: boolean
+    sendRejection?: boolean
+    sendAdminResubmission?: boolean
+    designatedAdminUserIds?: TeachYifSmsConfigCreatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TeachYifSmsConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    sendApplicantSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendApproval?: BoolFieldUpdateOperationsInput | boolean
+    sendMoreInfo?: BoolFieldUpdateOperationsInput | boolean
+    sendRejection?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminResubmission?: BoolFieldUpdateOperationsInput | boolean
+    designatedAdminUserIds?: TeachYifSmsConfigUpdatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TeachYifSmsConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    sendApplicantSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminSubmission?: BoolFieldUpdateOperationsInput | boolean
+    sendApproval?: BoolFieldUpdateOperationsInput | boolean
+    sendMoreInfo?: BoolFieldUpdateOperationsInput | boolean
+    sendRejection?: BoolFieldUpdateOperationsInput | boolean
+    sendAdminResubmission?: BoolFieldUpdateOperationsInput | boolean
+    designatedAdminUserIds?: TeachYifSmsConfigUpdatedesignatedAdminUserIdsInput | string[]
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -80229,6 +85218,12 @@ export namespace Prisma {
     none?: InstructorApplicationWhereInput
   }
 
+  export type SmsNotificationLogListRelationFilter = {
+    every?: SmsNotificationLogWhereInput
+    some?: SmsNotificationLogWhereInput
+    none?: SmsNotificationLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -80291,6 +85286,10 @@ export namespace Prisma {
   }
 
   export type InstructorApplicationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SmsNotificationLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -84053,6 +89052,10 @@ export namespace Prisma {
     motivation?: SortOrder
     status?: SortOrder
     adminNote?: SortOrder
+    internalNote?: SortOrder
+    reviewCycle?: SortOrder
+    resubmittedAt?: SortOrder
+    reviewHistory?: SortOrder
     reviewedBy?: SortOrder
     reviewedAt?: SortOrder
     createdAt?: SortOrder
@@ -84061,6 +89064,7 @@ export namespace Prisma {
 
   export type InstructorApplicationAvgOrderByAggregateInput = {
     experienceYears?: SortOrder
+    reviewCycle?: SortOrder
   }
 
   export type InstructorApplicationMaxOrderByAggregateInput = {
@@ -84082,6 +89086,9 @@ export namespace Prisma {
     motivation?: SortOrder
     status?: SortOrder
     adminNote?: SortOrder
+    internalNote?: SortOrder
+    reviewCycle?: SortOrder
+    resubmittedAt?: SortOrder
     reviewedBy?: SortOrder
     reviewedAt?: SortOrder
     createdAt?: SortOrder
@@ -84107,6 +89114,9 @@ export namespace Prisma {
     motivation?: SortOrder
     status?: SortOrder
     adminNote?: SortOrder
+    internalNote?: SortOrder
+    reviewCycle?: SortOrder
+    resubmittedAt?: SortOrder
     reviewedBy?: SortOrder
     reviewedAt?: SortOrder
     createdAt?: SortOrder
@@ -84115,6 +89125,7 @@ export namespace Prisma {
 
   export type InstructorApplicationSumOrderByAggregateInput = {
     experienceYears?: SortOrder
+    reviewCycle?: SortOrder
   }
 
   export type EnumInstructorApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -84125,6 +89136,212 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumInstructorApplicationStatusFilter<$PrismaModel>
     _max?: NestedEnumInstructorApplicationStatusFilter<$PrismaModel>
+  }
+
+  export type EnumSmsNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationType | EnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationTypeFilter<$PrismaModel> | $Enums.SmsNotificationType
+  }
+
+  export type EnumSmsNotificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationStatus | EnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationStatusFilter<$PrismaModel> | $Enums.SmsNotificationStatus
+  }
+
+  export type InstructorApplicationNullableScalarRelationFilter = {
+    is?: InstructorApplicationWhereInput | null
+    isNot?: InstructorApplicationWhereInput | null
+  }
+
+  export type SmsNotificationLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    notificationType?: SortOrder
+    eventName?: SortOrder
+    recipientUserId?: SortOrder
+    recipientPhone?: SortOrder
+    bookingId?: SortOrder
+    enrollmentId?: SortOrder
+    courseId?: SortOrder
+    instructorApplicationId?: SortOrder
+    referenceCode?: SortOrder
+    templateKey?: SortOrder
+    message?: SortOrder
+    provider?: SortOrder
+    providerReference?: SortOrder
+    status?: SortOrder
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+    nextRetryAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsNotificationLogAvgOrderByAggregateInput = {
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+  }
+
+  export type SmsNotificationLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    notificationType?: SortOrder
+    eventName?: SortOrder
+    recipientUserId?: SortOrder
+    recipientPhone?: SortOrder
+    bookingId?: SortOrder
+    enrollmentId?: SortOrder
+    courseId?: SortOrder
+    instructorApplicationId?: SortOrder
+    referenceCode?: SortOrder
+    templateKey?: SortOrder
+    message?: SortOrder
+    provider?: SortOrder
+    providerReference?: SortOrder
+    status?: SortOrder
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+    nextRetryAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsNotificationLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    notificationType?: SortOrder
+    eventName?: SortOrder
+    recipientUserId?: SortOrder
+    recipientPhone?: SortOrder
+    bookingId?: SortOrder
+    enrollmentId?: SortOrder
+    courseId?: SortOrder
+    instructorApplicationId?: SortOrder
+    referenceCode?: SortOrder
+    templateKey?: SortOrder
+    message?: SortOrder
+    provider?: SortOrder
+    providerReference?: SortOrder
+    status?: SortOrder
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+    nextRetryAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsNotificationLogSumOrderByAggregateInput = {
+    retryCount?: SortOrder
+    maxRetries?: SortOrder
+  }
+
+  export type EnumSmsNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationType | EnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.SmsNotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSmsNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumSmsNotificationTypeFilter<$PrismaModel>
+  }
+
+  export type EnumSmsNotificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationStatus | EnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.SmsNotificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
+  }
+
+  export type SmsTemplateCountOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    body?: SortOrder
+    isActive?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsTemplateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    body?: SortOrder
+    isActive?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SmsTemplateMinOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    body?: SortOrder
+    isActive?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TeachYifSmsConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    enabled?: SortOrder
+    sendApplicantSubmission?: SortOrder
+    sendAdminSubmission?: SortOrder
+    sendApproval?: SortOrder
+    sendMoreInfo?: SortOrder
+    sendRejection?: SortOrder
+    sendAdminResubmission?: SortOrder
+    designatedAdminUserIds?: SortOrder
+    updatedBy?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TeachYifSmsConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    enabled?: SortOrder
+    sendApplicantSubmission?: SortOrder
+    sendAdminSubmission?: SortOrder
+    sendApproval?: SortOrder
+    sendMoreInfo?: SortOrder
+    sendRejection?: SortOrder
+    sendAdminResubmission?: SortOrder
+    updatedBy?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TeachYifSmsConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    enabled?: SortOrder
+    sendApplicantSubmission?: SortOrder
+    sendAdminSubmission?: SortOrder
+    sendApproval?: SortOrder
+    sendMoreInfo?: SortOrder
+    sendRejection?: SortOrder
+    sendAdminResubmission?: SortOrder
+    updatedBy?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type AccessAttemptLogCreateNestedManyWithoutUserInput = {
@@ -84245,6 +89462,13 @@ export namespace Prisma {
     connect?: InstructorApplicationWhereUniqueInput | InstructorApplicationWhereUniqueInput[]
   }
 
+  export type SmsNotificationLogCreateNestedManyWithoutRecipientUserInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput> | SmsNotificationLogCreateWithoutRecipientUserInput[] | SmsNotificationLogUncheckedCreateWithoutRecipientUserInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutRecipientUserInput | SmsNotificationLogCreateOrConnectWithoutRecipientUserInput[]
+    createMany?: SmsNotificationLogCreateManyRecipientUserInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
   export type AccessAttemptLogUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccessAttemptLogCreateWithoutUserInput, AccessAttemptLogUncheckedCreateWithoutUserInput> | AccessAttemptLogCreateWithoutUserInput[] | AccessAttemptLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccessAttemptLogCreateOrConnectWithoutUserInput | AccessAttemptLogCreateOrConnectWithoutUserInput[]
@@ -84361,6 +89585,13 @@ export namespace Prisma {
     connectOrCreate?: InstructorApplicationCreateOrConnectWithoutReviewerInput | InstructorApplicationCreateOrConnectWithoutReviewerInput[]
     createMany?: InstructorApplicationCreateManyReviewerInputEnvelope
     connect?: InstructorApplicationWhereUniqueInput | InstructorApplicationWhereUniqueInput[]
+  }
+
+  export type SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput> | SmsNotificationLogCreateWithoutRecipientUserInput[] | SmsNotificationLogUncheckedCreateWithoutRecipientUserInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutRecipientUserInput | SmsNotificationLogCreateOrConnectWithoutRecipientUserInput[]
+    createMany?: SmsNotificationLogCreateManyRecipientUserInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -84629,6 +89860,20 @@ export namespace Prisma {
     deleteMany?: InstructorApplicationScalarWhereInput | InstructorApplicationScalarWhereInput[]
   }
 
+  export type SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput> | SmsNotificationLogCreateWithoutRecipientUserInput[] | SmsNotificationLogUncheckedCreateWithoutRecipientUserInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutRecipientUserInput | SmsNotificationLogCreateOrConnectWithoutRecipientUserInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutRecipientUserInput | SmsNotificationLogUpsertWithWhereUniqueWithoutRecipientUserInput[]
+    createMany?: SmsNotificationLogCreateManyRecipientUserInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutRecipientUserInput | SmsNotificationLogUpdateWithWhereUniqueWithoutRecipientUserInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutRecipientUserInput | SmsNotificationLogUpdateManyWithWhereWithoutRecipientUserInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+  }
+
   export type AccessAttemptLogUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccessAttemptLogCreateWithoutUserInput, AccessAttemptLogUncheckedCreateWithoutUserInput> | AccessAttemptLogCreateWithoutUserInput[] | AccessAttemptLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccessAttemptLogCreateOrConnectWithoutUserInput | AccessAttemptLogCreateOrConnectWithoutUserInput[]
@@ -84861,6 +90106,20 @@ export namespace Prisma {
     update?: InstructorApplicationUpdateWithWhereUniqueWithoutReviewerInput | InstructorApplicationUpdateWithWhereUniqueWithoutReviewerInput[]
     updateMany?: InstructorApplicationUpdateManyWithWhereWithoutReviewerInput | InstructorApplicationUpdateManyWithWhereWithoutReviewerInput[]
     deleteMany?: InstructorApplicationScalarWhereInput | InstructorApplicationScalarWhereInput[]
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput> | SmsNotificationLogCreateWithoutRecipientUserInput[] | SmsNotificationLogUncheckedCreateWithoutRecipientUserInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutRecipientUserInput | SmsNotificationLogCreateOrConnectWithoutRecipientUserInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutRecipientUserInput | SmsNotificationLogUpsertWithWhereUniqueWithoutRecipientUserInput[]
+    createMany?: SmsNotificationLogCreateManyRecipientUserInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutRecipientUserInput | SmsNotificationLogUpdateWithWhereUniqueWithoutRecipientUserInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutRecipientUserInput | SmsNotificationLogUpdateManyWithWhereWithoutRecipientUserInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -86688,6 +91947,20 @@ export namespace Prisma {
     connect?: LmsPaymentWhereUniqueInput
   }
 
+  export type SmsNotificationLogCreateNestedManyWithoutEnrollmentInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput> | SmsNotificationLogCreateWithoutEnrollmentInput[] | SmsNotificationLogUncheckedCreateWithoutEnrollmentInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutEnrollmentInput | SmsNotificationLogCreateOrConnectWithoutEnrollmentInput[]
+    createMany?: SmsNotificationLogCreateManyEnrollmentInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
+  export type SmsNotificationLogUncheckedCreateNestedManyWithoutEnrollmentInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput> | SmsNotificationLogCreateWithoutEnrollmentInput[] | SmsNotificationLogUncheckedCreateWithoutEnrollmentInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutEnrollmentInput | SmsNotificationLogCreateOrConnectWithoutEnrollmentInput[]
+    createMany?: SmsNotificationLogCreateManyEnrollmentInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
   export type UserUpdateOneRequiredWithoutLmsEnrollmentsNestedInput = {
     create?: XOR<UserCreateWithoutLmsEnrollmentsInput, UserUncheckedCreateWithoutLmsEnrollmentsInput>
     connectOrCreate?: UserCreateOrConnectWithoutLmsEnrollmentsInput
@@ -86712,6 +91985,34 @@ export namespace Prisma {
     delete?: LmsPaymentWhereInput | boolean
     connect?: LmsPaymentWhereUniqueInput
     update?: XOR<XOR<LmsPaymentUpdateToOneWithWhereWithoutEnrollmentInput, LmsPaymentUpdateWithoutEnrollmentInput>, LmsPaymentUncheckedUpdateWithoutEnrollmentInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithoutEnrollmentNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput> | SmsNotificationLogCreateWithoutEnrollmentInput[] | SmsNotificationLogUncheckedCreateWithoutEnrollmentInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutEnrollmentInput | SmsNotificationLogCreateOrConnectWithoutEnrollmentInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutEnrollmentInput | SmsNotificationLogUpsertWithWhereUniqueWithoutEnrollmentInput[]
+    createMany?: SmsNotificationLogCreateManyEnrollmentInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutEnrollmentInput | SmsNotificationLogUpdateWithWhereUniqueWithoutEnrollmentInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutEnrollmentInput | SmsNotificationLogUpdateManyWithWhereWithoutEnrollmentInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput> | SmsNotificationLogCreateWithoutEnrollmentInput[] | SmsNotificationLogUncheckedCreateWithoutEnrollmentInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutEnrollmentInput | SmsNotificationLogCreateOrConnectWithoutEnrollmentInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutEnrollmentInput | SmsNotificationLogUpsertWithWhereUniqueWithoutEnrollmentInput[]
+    createMany?: SmsNotificationLogCreateManyEnrollmentInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutEnrollmentInput | SmsNotificationLogUpdateWithWhereUniqueWithoutEnrollmentInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutEnrollmentInput | SmsNotificationLogUpdateManyWithWhereWithoutEnrollmentInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutLessonProgressInput = {
@@ -86914,6 +92215,20 @@ export namespace Prisma {
     connect?: LmsPaymentWhereUniqueInput
   }
 
+  export type SmsNotificationLogCreateNestedManyWithoutBookingInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput> | SmsNotificationLogCreateWithoutBookingInput[] | SmsNotificationLogUncheckedCreateWithoutBookingInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutBookingInput | SmsNotificationLogCreateOrConnectWithoutBookingInput[]
+    createMany?: SmsNotificationLogCreateManyBookingInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
+  export type SmsNotificationLogUncheckedCreateNestedManyWithoutBookingInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput> | SmsNotificationLogCreateWithoutBookingInput[] | SmsNotificationLogUncheckedCreateWithoutBookingInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutBookingInput | SmsNotificationLogCreateOrConnectWithoutBookingInput[]
+    createMany?: SmsNotificationLogCreateManyBookingInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
   export type EnumSessionTypeFieldUpdateOperationsInput = {
     set?: $Enums.SessionType
   }
@@ -86946,6 +92261,34 @@ export namespace Prisma {
     delete?: LmsPaymentWhereInput | boolean
     connect?: LmsPaymentWhereUniqueInput
     update?: XOR<XOR<LmsPaymentUpdateToOneWithWhereWithoutBookingInput, LmsPaymentUpdateWithoutBookingInput>, LmsPaymentUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithoutBookingNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput> | SmsNotificationLogCreateWithoutBookingInput[] | SmsNotificationLogUncheckedCreateWithoutBookingInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutBookingInput | SmsNotificationLogCreateOrConnectWithoutBookingInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutBookingInput | SmsNotificationLogUpsertWithWhereUniqueWithoutBookingInput[]
+    createMany?: SmsNotificationLogCreateManyBookingInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutBookingInput | SmsNotificationLogUpdateWithWhereUniqueWithoutBookingInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutBookingInput | SmsNotificationLogUpdateManyWithWhereWithoutBookingInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutBookingNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput> | SmsNotificationLogCreateWithoutBookingInput[] | SmsNotificationLogUncheckedCreateWithoutBookingInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutBookingInput | SmsNotificationLogCreateOrConnectWithoutBookingInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutBookingInput | SmsNotificationLogUpsertWithWhereUniqueWithoutBookingInput[]
+    createMany?: SmsNotificationLogCreateManyBookingInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutBookingInput | SmsNotificationLogUpdateWithWhereUniqueWithoutBookingInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutBookingInput | SmsNotificationLogUpdateManyWithWhereWithoutBookingInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCertificatesInput = {
@@ -87248,6 +92591,20 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type SmsNotificationLogCreateNestedManyWithoutInstructorApplicationInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput> | SmsNotificationLogCreateWithoutInstructorApplicationInput[] | SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput | SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput[]
+    createMany?: SmsNotificationLogCreateManyInstructorApplicationInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
+  export type SmsNotificationLogUncheckedCreateNestedManyWithoutInstructorApplicationInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput> | SmsNotificationLogCreateWithoutInstructorApplicationInput[] | SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput | SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput[]
+    createMany?: SmsNotificationLogCreateManyInstructorApplicationInputEnvelope
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+  }
+
   export type EnumInstructorApplicationStatusFieldUpdateOperationsInput = {
     set?: $Enums.InstructorApplicationStatus
   }
@@ -87268,6 +92625,115 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReviewedApplicationsInput, UserUpdateWithoutReviewedApplicationsInput>, UserUncheckedUpdateWithoutReviewedApplicationsInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithoutInstructorApplicationNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput> | SmsNotificationLogCreateWithoutInstructorApplicationInput[] | SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput | SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutInstructorApplicationInput | SmsNotificationLogUpsertWithWhereUniqueWithoutInstructorApplicationInput[]
+    createMany?: SmsNotificationLogCreateManyInstructorApplicationInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutInstructorApplicationInput | SmsNotificationLogUpdateWithWhereUniqueWithoutInstructorApplicationInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutInstructorApplicationInput | SmsNotificationLogUpdateManyWithWhereWithoutInstructorApplicationInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationNestedInput = {
+    create?: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput> | SmsNotificationLogCreateWithoutInstructorApplicationInput[] | SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput[]
+    connectOrCreate?: SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput | SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput[]
+    upsert?: SmsNotificationLogUpsertWithWhereUniqueWithoutInstructorApplicationInput | SmsNotificationLogUpsertWithWhereUniqueWithoutInstructorApplicationInput[]
+    createMany?: SmsNotificationLogCreateManyInstructorApplicationInputEnvelope
+    set?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    disconnect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    delete?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    connect?: SmsNotificationLogWhereUniqueInput | SmsNotificationLogWhereUniqueInput[]
+    update?: SmsNotificationLogUpdateWithWhereUniqueWithoutInstructorApplicationInput | SmsNotificationLogUpdateWithWhereUniqueWithoutInstructorApplicationInput[]
+    updateMany?: SmsNotificationLogUpdateManyWithWhereWithoutInstructorApplicationInput | SmsNotificationLogUpdateManyWithWhereWithoutInstructorApplicationInput[]
+    deleteMany?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutSmsNotificationLogsInput = {
+    create?: XOR<UserCreateWithoutSmsNotificationLogsInput, UserUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSmsNotificationLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ExpertBookingCreateNestedOneWithoutSmsNotificationLogsInput = {
+    create?: XOR<ExpertBookingCreateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: ExpertBookingCreateOrConnectWithoutSmsNotificationLogsInput
+    connect?: ExpertBookingWhereUniqueInput
+  }
+
+  export type LmsCourseEnrollmentCreateNestedOneWithoutSmsNotificationLogsInput = {
+    create?: XOR<LmsCourseEnrollmentCreateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: LmsCourseEnrollmentCreateOrConnectWithoutSmsNotificationLogsInput
+    connect?: LmsCourseEnrollmentWhereUniqueInput
+  }
+
+  export type InstructorApplicationCreateNestedOneWithoutSmsNotificationLogsInput = {
+    create?: XOR<InstructorApplicationCreateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: InstructorApplicationCreateOrConnectWithoutSmsNotificationLogsInput
+    connect?: InstructorApplicationWhereUniqueInput
+  }
+
+  export type EnumSmsNotificationTypeFieldUpdateOperationsInput = {
+    set?: $Enums.SmsNotificationType
+  }
+
+  export type EnumSmsNotificationStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SmsNotificationStatus
+  }
+
+  export type UserUpdateOneWithoutSmsNotificationLogsNestedInput = {
+    create?: XOR<UserCreateWithoutSmsNotificationLogsInput, UserUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSmsNotificationLogsInput
+    upsert?: UserUpsertWithoutSmsNotificationLogsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSmsNotificationLogsInput, UserUpdateWithoutSmsNotificationLogsInput>, UserUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type ExpertBookingUpdateOneWithoutSmsNotificationLogsNestedInput = {
+    create?: XOR<ExpertBookingCreateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: ExpertBookingCreateOrConnectWithoutSmsNotificationLogsInput
+    upsert?: ExpertBookingUpsertWithoutSmsNotificationLogsInput
+    disconnect?: ExpertBookingWhereInput | boolean
+    delete?: ExpertBookingWhereInput | boolean
+    connect?: ExpertBookingWhereUniqueInput
+    update?: XOR<XOR<ExpertBookingUpdateToOneWithWhereWithoutSmsNotificationLogsInput, ExpertBookingUpdateWithoutSmsNotificationLogsInput>, ExpertBookingUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type LmsCourseEnrollmentUpdateOneWithoutSmsNotificationLogsNestedInput = {
+    create?: XOR<LmsCourseEnrollmentCreateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: LmsCourseEnrollmentCreateOrConnectWithoutSmsNotificationLogsInput
+    upsert?: LmsCourseEnrollmentUpsertWithoutSmsNotificationLogsInput
+    disconnect?: LmsCourseEnrollmentWhereInput | boolean
+    delete?: LmsCourseEnrollmentWhereInput | boolean
+    connect?: LmsCourseEnrollmentWhereUniqueInput
+    update?: XOR<XOR<LmsCourseEnrollmentUpdateToOneWithWhereWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUpdateWithoutSmsNotificationLogsInput>, LmsCourseEnrollmentUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type InstructorApplicationUpdateOneWithoutSmsNotificationLogsNestedInput = {
+    create?: XOR<InstructorApplicationCreateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedCreateWithoutSmsNotificationLogsInput>
+    connectOrCreate?: InstructorApplicationCreateOrConnectWithoutSmsNotificationLogsInput
+    upsert?: InstructorApplicationUpsertWithoutSmsNotificationLogsInput
+    disconnect?: InstructorApplicationWhereInput | boolean
+    delete?: InstructorApplicationWhereInput | boolean
+    connect?: InstructorApplicationWhereUniqueInput
+    update?: XOR<XOR<InstructorApplicationUpdateToOneWithWhereWithoutSmsNotificationLogsInput, InstructorApplicationUpdateWithoutSmsNotificationLogsInput>, InstructorApplicationUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type TeachYifSmsConfigCreatedesignatedAdminUserIdsInput = {
+    set: string[]
+  }
+
+  export type TeachYifSmsConfigUpdatedesignatedAdminUserIdsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -87804,6 +93270,40 @@ export namespace Prisma {
     _max?: NestedEnumInstructorApplicationStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumSmsNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationType | EnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationTypeFilter<$PrismaModel> | $Enums.SmsNotificationType
+  }
+
+  export type NestedEnumSmsNotificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationStatus | EnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationStatusFilter<$PrismaModel> | $Enums.SmsNotificationStatus
+  }
+
+  export type NestedEnumSmsNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationType | EnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationType[] | ListEnumSmsNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.SmsNotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSmsNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumSmsNotificationTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSmsNotificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SmsNotificationStatus | EnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SmsNotificationStatus[] | ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSmsNotificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.SmsNotificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
+  }
+
   export type AccessAttemptLogCreateWithoutUserInput = {
     id?: string
     ipAddress?: string | null
@@ -88039,6 +93539,7 @@ export namespace Prisma {
     enrolledAt?: Date | string
     course: LmsCourseCreateNestedOneWithoutEnrollmentsInput
     payment?: LmsPaymentCreateNestedOneWithoutEnrollmentInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentUncheckedCreateWithoutUserInput = {
@@ -88051,6 +93552,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     paymentId?: string | null
     enrolledAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentCreateOrConnectWithoutUserInput = {
@@ -88138,6 +93640,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     expert: ExpertProfileCreateNestedOneWithoutBookingsInput
     payment?: LmsPaymentCreateNestedOneWithoutBookingInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingUncheckedCreateWithoutUserInput = {
@@ -88159,6 +93662,7 @@ export namespace Prisma {
     cancelReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingCreateOrConnectWithoutUserInput = {
@@ -88345,10 +93849,15 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     reviewer?: UserCreateNestedOneWithoutReviewedApplicationsInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationUncheckedCreateWithoutUserInput = {
@@ -88369,10 +93878,15 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: string | null
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationCreateOrConnectWithoutUserInput = {
@@ -88403,10 +93917,15 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutInstructorApplicationsInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationUncheckedCreateWithoutReviewerInput = {
@@ -88428,9 +93947,14 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutInstructorApplicationInput
   }
 
   export type InstructorApplicationCreateOrConnectWithoutReviewerInput = {
@@ -88440,6 +93964,68 @@ export namespace Prisma {
 
   export type InstructorApplicationCreateManyReviewerInputEnvelope = {
     data: InstructorApplicationCreateManyReviewerInput | InstructorApplicationCreateManyReviewerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SmsNotificationLogCreateWithoutRecipientUserInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+    booking?: ExpertBookingCreateNestedOneWithoutSmsNotificationLogsInput
+    enrollment?: LmsCourseEnrollmentCreateNestedOneWithoutSmsNotificationLogsInput
+    instructorApplication?: InstructorApplicationCreateNestedOneWithoutSmsNotificationLogsInput
+  }
+
+  export type SmsNotificationLogUncheckedCreateWithoutRecipientUserInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogCreateOrConnectWithoutRecipientUserInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    create: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput>
+  }
+
+  export type SmsNotificationLogCreateManyRecipientUserInputEnvelope = {
+    data: SmsNotificationLogCreateManyRecipientUserInput | SmsNotificationLogCreateManyRecipientUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -88987,6 +94573,10 @@ export namespace Prisma {
     motivation?: StringFilter<"InstructorApplication"> | string
     status?: EnumInstructorApplicationStatusFilter<"InstructorApplication"> | $Enums.InstructorApplicationStatus
     adminNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    internalNote?: StringNullableFilter<"InstructorApplication"> | string | null
+    reviewCycle?: IntFilter<"InstructorApplication"> | number
+    resubmittedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
+    reviewHistory?: JsonNullableFilter<"InstructorApplication">
     reviewedBy?: StringNullableFilter<"InstructorApplication"> | string | null
     reviewedAt?: DateTimeNullableFilter<"InstructorApplication"> | Date | string | null
     createdAt?: DateTimeFilter<"InstructorApplication"> | Date | string
@@ -89007,6 +94597,52 @@ export namespace Prisma {
   export type InstructorApplicationUpdateManyWithWhereWithoutReviewerInput = {
     where: InstructorApplicationScalarWhereInput
     data: XOR<InstructorApplicationUpdateManyMutationInput, InstructorApplicationUncheckedUpdateManyWithoutReviewerInput>
+  }
+
+  export type SmsNotificationLogUpsertWithWhereUniqueWithoutRecipientUserInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    update: XOR<SmsNotificationLogUpdateWithoutRecipientUserInput, SmsNotificationLogUncheckedUpdateWithoutRecipientUserInput>
+    create: XOR<SmsNotificationLogCreateWithoutRecipientUserInput, SmsNotificationLogUncheckedCreateWithoutRecipientUserInput>
+  }
+
+  export type SmsNotificationLogUpdateWithWhereUniqueWithoutRecipientUserInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    data: XOR<SmsNotificationLogUpdateWithoutRecipientUserInput, SmsNotificationLogUncheckedUpdateWithoutRecipientUserInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithWhereWithoutRecipientUserInput = {
+    where: SmsNotificationLogScalarWhereInput
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserInput>
+  }
+
+  export type SmsNotificationLogScalarWhereInput = {
+    AND?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+    OR?: SmsNotificationLogScalarWhereInput[]
+    NOT?: SmsNotificationLogScalarWhereInput | SmsNotificationLogScalarWhereInput[]
+    id?: StringFilter<"SmsNotificationLog"> | string
+    idempotencyKey?: StringFilter<"SmsNotificationLog"> | string
+    notificationType?: EnumSmsNotificationTypeFilter<"SmsNotificationLog"> | $Enums.SmsNotificationType
+    eventName?: StringFilter<"SmsNotificationLog"> | string
+    recipientUserId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    recipientPhone?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    bookingId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    enrollmentId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    courseId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    instructorApplicationId?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    referenceCode?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    templateKey?: StringFilter<"SmsNotificationLog"> | string
+    message?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    provider?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    providerReference?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    status?: EnumSmsNotificationStatusFilter<"SmsNotificationLog"> | $Enums.SmsNotificationStatus
+    retryCount?: IntFilter<"SmsNotificationLog"> | number
+    maxRetries?: IntFilter<"SmsNotificationLog"> | number
+    nextRetryAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    errorMessage?: StringNullableFilter<"SmsNotificationLog"> | string | null
+    createdAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
+    sentAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"SmsNotificationLog"> | Date | string | null
+    updatedAt?: DateTimeFilter<"SmsNotificationLog"> | Date | string
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -89039,6 +94675,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -89071,6 +94708,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -89119,6 +94757,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -89151,6 +94790,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type PaymentCreateWithoutEnrollmentInput = {
@@ -89216,6 +94856,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -89248,6 +94889,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -89335,6 +94977,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -89367,6 +95010,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type AccessAttemptLogCreateWithoutSessionInput = {
@@ -89588,6 +95232,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutAccessTokensInput = {
@@ -89620,6 +95265,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutAccessTokensInput = {
@@ -89715,6 +95361,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessTokensInput = {
@@ -89747,6 +95394,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LiveSessionCreateWithoutAccessLogsInput = {
@@ -89820,6 +95468,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutAccessLogsInput = {
@@ -89852,6 +95501,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutAccessLogsInput = {
@@ -89947,6 +95597,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessLogsInput = {
@@ -89979,6 +95630,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type EnrollmentCreateWithoutPaymentInput = {
@@ -90075,6 +95727,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -90107,6 +95760,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -90231,6 +95885,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -90263,6 +95918,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type FundCreateWithoutManagerInput = {
@@ -93035,6 +98691,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutPortfoliosInput = {
@@ -93067,6 +98724,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutPortfoliosInput = {
@@ -93191,6 +98849,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortfoliosInput = {
@@ -93223,6 +98882,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type PortfolioStockUpsertWithWhereUniqueWithoutPortfolioInput = {
@@ -93504,6 +99164,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutExpertProfileInput = {
@@ -93536,6 +99197,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutExpertProfileInput = {
@@ -93654,6 +99316,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutBookingsAsUserInput
     payment?: LmsPaymentCreateNestedOneWithoutBookingInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingUncheckedCreateWithoutExpertInput = {
@@ -93675,6 +99338,7 @@ export namespace Prisma {
     cancelReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingCreateOrConnectWithoutExpertInput = {
@@ -93776,6 +99440,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutExpertProfileInput = {
@@ -93808,6 +99473,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LmsCourseUpsertWithWhereUniqueWithoutExpertInput = {
@@ -94044,6 +99710,7 @@ export namespace Prisma {
     enrolledAt?: Date | string
     user: UserCreateNestedOneWithoutLmsEnrollmentsInput
     payment?: LmsPaymentCreateNestedOneWithoutEnrollmentInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentUncheckedCreateWithoutCourseInput = {
@@ -94056,6 +99723,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     paymentId?: string | null
     enrolledAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentCreateOrConnectWithoutCourseInput = {
@@ -94668,6 +100336,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutLmsEnrollmentsInput = {
@@ -94700,6 +100369,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutLmsEnrollmentsInput = {
@@ -94803,6 +100473,68 @@ export namespace Prisma {
     create: XOR<LmsPaymentCreateWithoutEnrollmentInput, LmsPaymentUncheckedCreateWithoutEnrollmentInput>
   }
 
+  export type SmsNotificationLogCreateWithoutEnrollmentInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+    recipientUser?: UserCreateNestedOneWithoutSmsNotificationLogsInput
+    booking?: ExpertBookingCreateNestedOneWithoutSmsNotificationLogsInput
+    instructorApplication?: InstructorApplicationCreateNestedOneWithoutSmsNotificationLogsInput
+  }
+
+  export type SmsNotificationLogUncheckedCreateWithoutEnrollmentInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogCreateOrConnectWithoutEnrollmentInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    create: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput>
+  }
+
+  export type SmsNotificationLogCreateManyEnrollmentInputEnvelope = {
+    data: SmsNotificationLogCreateManyEnrollmentInput | SmsNotificationLogCreateManyEnrollmentInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutLmsEnrollmentsInput = {
     update: XOR<UserUpdateWithoutLmsEnrollmentsInput, UserUncheckedUpdateWithoutLmsEnrollmentsInput>
     create: XOR<UserCreateWithoutLmsEnrollmentsInput, UserUncheckedCreateWithoutLmsEnrollmentsInput>
@@ -94844,6 +100576,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLmsEnrollmentsInput = {
@@ -94876,6 +100609,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LmsCourseUpsertWithoutEnrollmentsInput = {
@@ -94986,6 +100720,22 @@ export namespace Prisma {
     booking?: ExpertBookingUncheckedUpdateOneWithoutPaymentNestedInput
   }
 
+  export type SmsNotificationLogUpsertWithWhereUniqueWithoutEnrollmentInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    update: XOR<SmsNotificationLogUpdateWithoutEnrollmentInput, SmsNotificationLogUncheckedUpdateWithoutEnrollmentInput>
+    create: XOR<SmsNotificationLogCreateWithoutEnrollmentInput, SmsNotificationLogUncheckedCreateWithoutEnrollmentInput>
+  }
+
+  export type SmsNotificationLogUpdateWithWhereUniqueWithoutEnrollmentInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    data: XOR<SmsNotificationLogUpdateWithoutEnrollmentInput, SmsNotificationLogUncheckedUpdateWithoutEnrollmentInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithWhereWithoutEnrollmentInput = {
+    where: SmsNotificationLogScalarWhereInput
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentInput>
+  }
+
   export type UserCreateWithoutLessonProgressInput = {
     id?: string
     email: string
@@ -95016,6 +100766,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutLessonProgressInput = {
@@ -95048,6 +100799,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutLessonProgressInput = {
@@ -95129,6 +100881,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLessonProgressInput = {
@@ -95161,6 +100914,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LessonUpsertWithoutProgressInput = {
@@ -95445,6 +101199,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutQuizAttemptsInput = {
@@ -95477,6 +101232,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutQuizAttemptsInput = {
@@ -95550,6 +101306,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutQuizAttemptsInput = {
@@ -95582,6 +101339,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type QuizUpsertWithoutAttemptsInput = {
@@ -95785,6 +101543,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutBookingsAsUserInput = {
@@ -95817,6 +101576,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutBookingsAsUserInput = {
@@ -95928,6 +101688,68 @@ export namespace Prisma {
     create: XOR<LmsPaymentCreateWithoutBookingInput, LmsPaymentUncheckedCreateWithoutBookingInput>
   }
 
+  export type SmsNotificationLogCreateWithoutBookingInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+    recipientUser?: UserCreateNestedOneWithoutSmsNotificationLogsInput
+    enrollment?: LmsCourseEnrollmentCreateNestedOneWithoutSmsNotificationLogsInput
+    instructorApplication?: InstructorApplicationCreateNestedOneWithoutSmsNotificationLogsInput
+  }
+
+  export type SmsNotificationLogUncheckedCreateWithoutBookingInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogCreateOrConnectWithoutBookingInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    create: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput>
+  }
+
+  export type SmsNotificationLogCreateManyBookingInputEnvelope = {
+    data: SmsNotificationLogCreateManyBookingInput | SmsNotificationLogCreateManyBookingInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutBookingsAsUserInput = {
     update: XOR<UserUpdateWithoutBookingsAsUserInput, UserUncheckedUpdateWithoutBookingsAsUserInput>
     create: XOR<UserCreateWithoutBookingsAsUserInput, UserUncheckedCreateWithoutBookingsAsUserInput>
@@ -95969,6 +101791,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBookingsAsUserInput = {
@@ -96001,6 +101824,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type ExpertProfileUpsertWithoutBookingsInput = {
@@ -96119,6 +101943,22 @@ export namespace Prisma {
     enrollment?: LmsCourseEnrollmentUncheckedUpdateOneWithoutPaymentNestedInput
   }
 
+  export type SmsNotificationLogUpsertWithWhereUniqueWithoutBookingInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    update: XOR<SmsNotificationLogUpdateWithoutBookingInput, SmsNotificationLogUncheckedUpdateWithoutBookingInput>
+    create: XOR<SmsNotificationLogCreateWithoutBookingInput, SmsNotificationLogUncheckedCreateWithoutBookingInput>
+  }
+
+  export type SmsNotificationLogUpdateWithWhereUniqueWithoutBookingInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    data: XOR<SmsNotificationLogUpdateWithoutBookingInput, SmsNotificationLogUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithWhereWithoutBookingInput = {
+    where: SmsNotificationLogScalarWhereInput
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyWithoutBookingInput>
+  }
+
   export type UserCreateWithoutCertificatesInput = {
     id?: string
     email: string
@@ -96149,6 +101989,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -96181,6 +102022,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -96288,6 +102130,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -96320,6 +102163,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LmsCourseUpsertWithoutCertificatesInput = {
@@ -96417,6 +102261,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -96449,6 +102294,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -96497,6 +102343,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -96529,6 +102376,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserCreateWithoutLmsPaymentsInput = {
@@ -96561,6 +102409,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutLmsPaymentsInput = {
@@ -96593,6 +102442,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutLmsPaymentsInput = {
@@ -96669,6 +102519,7 @@ export namespace Prisma {
     enrolledAt?: Date | string
     user: UserCreateNestedOneWithoutLmsEnrollmentsInput
     course: LmsCourseCreateNestedOneWithoutEnrollmentsInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentUncheckedCreateWithoutPaymentInput = {
@@ -96681,6 +102532,7 @@ export namespace Prisma {
     isCompleted?: boolean
     completedAt?: Date | string | null
     enrolledAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutEnrollmentInput
   }
 
   export type LmsCourseEnrollmentCreateOrConnectWithoutPaymentInput = {
@@ -96707,6 +102559,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutBookingsAsUserInput
     expert: ExpertProfileCreateNestedOneWithoutBookingsInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingUncheckedCreateWithoutPaymentInput = {
@@ -96728,6 +102581,7 @@ export namespace Prisma {
     cancelReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutBookingInput
   }
 
   export type ExpertBookingCreateOrConnectWithoutPaymentInput = {
@@ -96776,6 +102630,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLmsPaymentsInput = {
@@ -96808,6 +102663,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type LmsCourseUpsertWithoutLmsPaymentsInput = {
@@ -96896,6 +102752,7 @@ export namespace Prisma {
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutLmsEnrollmentsNestedInput
     course?: LmsCourseUpdateOneRequiredWithoutEnrollmentsNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateWithoutPaymentInput = {
@@ -96908,6 +102765,7 @@ export namespace Prisma {
     isCompleted?: BoolFieldUpdateOperationsInput | boolean
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type ExpertBookingUpsertWithoutPaymentInput = {
@@ -96940,6 +102798,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutBookingsAsUserNestedInput
     expert?: ExpertProfileUpdateOneRequiredWithoutBookingsNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateWithoutPaymentInput = {
@@ -96961,6 +102820,7 @@ export namespace Prisma {
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertProfileCreateWithoutPayoutRequestsInput = {
@@ -97280,6 +103140,7 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutReadinessResultsInput = {
@@ -97312,6 +103173,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutReadinessResultsInput = {
@@ -97383,6 +103245,7 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReadinessResultsInput = {
@@ -97415,6 +103278,7 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type ReadinessQuizUpsertWithoutResultsInput = {
@@ -97476,6 +103340,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentCreateNestedManyWithoutUserInput
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutInstructorApplicationsInput = {
@@ -97508,6 +103373,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedCreateNestedManyWithoutUserInput
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutInstructorApplicationsInput = {
@@ -97545,6 +103411,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentCreateNestedManyWithoutUserInput
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
+    smsNotificationLogs?: SmsNotificationLogCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
@@ -97577,11 +103444,74 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedCreateNestedManyWithoutUserInput
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedCreateNestedManyWithoutRecipientUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewedApplicationsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutReviewedApplicationsInput, UserUncheckedCreateWithoutReviewedApplicationsInput>
+  }
+
+  export type SmsNotificationLogCreateWithoutInstructorApplicationInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+    recipientUser?: UserCreateNestedOneWithoutSmsNotificationLogsInput
+    booking?: ExpertBookingCreateNestedOneWithoutSmsNotificationLogsInput
+    enrollment?: LmsCourseEnrollmentCreateNestedOneWithoutSmsNotificationLogsInput
+  }
+
+  export type SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogCreateOrConnectWithoutInstructorApplicationInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    create: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput>
+  }
+
+  export type SmsNotificationLogCreateManyInstructorApplicationInputEnvelope = {
+    data: SmsNotificationLogCreateManyInstructorApplicationInput | SmsNotificationLogCreateManyInstructorApplicationInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutInstructorApplicationsInput = {
@@ -97625,6 +103555,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUpdateManyWithoutUserNestedInput
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInstructorApplicationsInput = {
@@ -97657,6 +103588,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedUpdateManyWithoutUserNestedInput
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUpsertWithoutReviewedApplicationsInput = {
@@ -97700,6 +103632,7 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUpdateManyWithoutUserNestedInput
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutRecipientUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
@@ -97732,6 +103665,475 @@ export namespace Prisma {
     lmsPayments?: LmsPaymentUncheckedUpdateManyWithoutUserNestedInput
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserNestedInput
+  }
+
+  export type SmsNotificationLogUpsertWithWhereUniqueWithoutInstructorApplicationInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    update: XOR<SmsNotificationLogUpdateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedUpdateWithoutInstructorApplicationInput>
+    create: XOR<SmsNotificationLogCreateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedCreateWithoutInstructorApplicationInput>
+  }
+
+  export type SmsNotificationLogUpdateWithWhereUniqueWithoutInstructorApplicationInput = {
+    where: SmsNotificationLogWhereUniqueInput
+    data: XOR<SmsNotificationLogUpdateWithoutInstructorApplicationInput, SmsNotificationLogUncheckedUpdateWithoutInstructorApplicationInput>
+  }
+
+  export type SmsNotificationLogUpdateManyWithWhereWithoutInstructorApplicationInput = {
+    where: SmsNotificationLogScalarWhereInput
+    data: XOR<SmsNotificationLogUpdateManyMutationInput, SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationInput>
+  }
+
+  export type UserCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    email: string
+    name: string
+    password: string
+    phoneNumber?: string | null
+    lastPhonePromptDate?: Date | string | null
+    isVerified?: boolean
+    role?: $Enums.UserRole
+    avatar?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    failedLoginAttempts?: number
+    lockoutUntil?: Date | string | null
+    accessLogs?: AccessAttemptLogCreateNestedManyWithoutUserInput
+    accessTokens?: AccessTokenCreateNestedManyWithoutUserInput
+    enrollments?: EnrollmentCreateNestedManyWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
+    portfolios?: PortfolioCreateNestedManyWithoutUserInput
+    expertProfile?: ExpertProfileCreateNestedOneWithoutUserInput
+    lmsEnrollments?: LmsCourseEnrollmentCreateNestedManyWithoutUserInput
+    lessonProgress?: LessonProgressCreateNestedManyWithoutUserInput
+    quizAttempts?: QuizAttemptCreateNestedManyWithoutUserInput
+    bookingsAsUser?: ExpertBookingCreateNestedManyWithoutUserInput
+    certificates?: CertificateCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    readinessResults?: ReadinessResultCreateNestedManyWithoutUserInput
+    lmsPayments?: LmsPaymentCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    instructorApplications?: InstructorApplicationCreateNestedManyWithoutUserInput
+    reviewedApplications?: InstructorApplicationCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserUncheckedCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    email: string
+    name: string
+    password: string
+    phoneNumber?: string | null
+    lastPhonePromptDate?: Date | string | null
+    isVerified?: boolean
+    role?: $Enums.UserRole
+    avatar?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    failedLoginAttempts?: number
+    lockoutUntil?: Date | string | null
+    accessLogs?: AccessAttemptLogUncheckedCreateNestedManyWithoutUserInput
+    accessTokens?: AccessTokenUncheckedCreateNestedManyWithoutUserInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
+    portfolios?: PortfolioUncheckedCreateNestedManyWithoutUserInput
+    expertProfile?: ExpertProfileUncheckedCreateNestedOneWithoutUserInput
+    lmsEnrollments?: LmsCourseEnrollmentUncheckedCreateNestedManyWithoutUserInput
+    lessonProgress?: LessonProgressUncheckedCreateNestedManyWithoutUserInput
+    quizAttempts?: QuizAttemptUncheckedCreateNestedManyWithoutUserInput
+    bookingsAsUser?: ExpertBookingUncheckedCreateNestedManyWithoutUserInput
+    certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    readinessResults?: ReadinessResultUncheckedCreateNestedManyWithoutUserInput
+    lmsPayments?: LmsPaymentUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    instructorApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutUserInput
+    reviewedApplications?: InstructorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserCreateOrConnectWithoutSmsNotificationLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSmsNotificationLogsInput, UserUncheckedCreateWithoutSmsNotificationLogsInput>
+  }
+
+  export type ExpertBookingCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    sessionType: $Enums.SessionType
+    category: $Enums.ExpertCategory
+    topic?: string | null
+    scheduledDate: Date | string
+    startTime: string
+    endTime: string
+    status?: $Enums.BookingStatus
+    price?: number
+    currency?: string
+    meetingUrl?: string | null
+    location?: string | null
+    notes?: string | null
+    cancelReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutBookingsAsUserInput
+    expert: ExpertProfileCreateNestedOneWithoutBookingsInput
+    payment?: LmsPaymentCreateNestedOneWithoutBookingInput
+  }
+
+  export type ExpertBookingUncheckedCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    userId: string
+    expertId: string
+    sessionType: $Enums.SessionType
+    category: $Enums.ExpertCategory
+    topic?: string | null
+    scheduledDate: Date | string
+    startTime: string
+    endTime: string
+    status?: $Enums.BookingStatus
+    price?: number
+    currency?: string
+    meetingUrl?: string | null
+    location?: string | null
+    notes?: string | null
+    paymentId?: string | null
+    cancelReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ExpertBookingCreateOrConnectWithoutSmsNotificationLogsInput = {
+    where: ExpertBookingWhereUniqueInput
+    create: XOR<ExpertBookingCreateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedCreateWithoutSmsNotificationLogsInput>
+  }
+
+  export type LmsCourseEnrollmentCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    progress?: number
+    completedLessons?: number
+    totalLessons?: number
+    isCompleted?: boolean
+    completedAt?: Date | string | null
+    enrolledAt?: Date | string
+    user: UserCreateNestedOneWithoutLmsEnrollmentsInput
+    course: LmsCourseCreateNestedOneWithoutEnrollmentsInput
+    payment?: LmsPaymentCreateNestedOneWithoutEnrollmentInput
+  }
+
+  export type LmsCourseEnrollmentUncheckedCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    userId: string
+    courseId: string
+    progress?: number
+    completedLessons?: number
+    totalLessons?: number
+    isCompleted?: boolean
+    completedAt?: Date | string | null
+    paymentId?: string | null
+    enrolledAt?: Date | string
+  }
+
+  export type LmsCourseEnrollmentCreateOrConnectWithoutSmsNotificationLogsInput = {
+    where: LmsCourseEnrollmentWhereUniqueInput
+    create: XOR<LmsCourseEnrollmentCreateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedCreateWithoutSmsNotificationLogsInput>
+  }
+
+  export type InstructorApplicationCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    occupation: string
+    company?: string | null
+    experienceYears: number
+    expertise: string
+    courseTitle: string
+    courseCategory: string
+    courseDescription: string
+    education: string
+    certifications?: string | null
+    linkedin?: string | null
+    website?: string | null
+    cvUrl?: string | null
+    certificatesUrl?: string | null
+    motivation: string
+    status?: $Enums.InstructorApplicationStatus
+    adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutInstructorApplicationsInput
+    reviewer?: UserCreateNestedOneWithoutReviewedApplicationsInput
+  }
+
+  export type InstructorApplicationUncheckedCreateWithoutSmsNotificationLogsInput = {
+    id?: string
+    userId: string
+    occupation: string
+    company?: string | null
+    experienceYears: number
+    expertise: string
+    courseTitle: string
+    courseCategory: string
+    courseDescription: string
+    education: string
+    certifications?: string | null
+    linkedin?: string | null
+    website?: string | null
+    cvUrl?: string | null
+    certificatesUrl?: string | null
+    motivation: string
+    status?: $Enums.InstructorApplicationStatus
+    adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InstructorApplicationCreateOrConnectWithoutSmsNotificationLogsInput = {
+    where: InstructorApplicationWhereUniqueInput
+    create: XOR<InstructorApplicationCreateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedCreateWithoutSmsNotificationLogsInput>
+  }
+
+  export type UserUpsertWithoutSmsNotificationLogsInput = {
+    update: XOR<UserUpdateWithoutSmsNotificationLogsInput, UserUncheckedUpdateWithoutSmsNotificationLogsInput>
+    create: XOR<UserCreateWithoutSmsNotificationLogsInput, UserUncheckedCreateWithoutSmsNotificationLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSmsNotificationLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSmsNotificationLogsInput, UserUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type UserUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPhonePromptDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockoutUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accessLogs?: AccessAttemptLogUpdateManyWithoutUserNestedInput
+    accessTokens?: AccessTokenUpdateManyWithoutUserNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
+    portfolios?: PortfolioUpdateManyWithoutUserNestedInput
+    expertProfile?: ExpertProfileUpdateOneWithoutUserNestedInput
+    lmsEnrollments?: LmsCourseEnrollmentUpdateManyWithoutUserNestedInput
+    lessonProgress?: LessonProgressUpdateManyWithoutUserNestedInput
+    quizAttempts?: QuizAttemptUpdateManyWithoutUserNestedInput
+    bookingsAsUser?: ExpertBookingUpdateManyWithoutUserNestedInput
+    certificates?: CertificateUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    readinessResults?: ReadinessResultUpdateManyWithoutUserNestedInput
+    lmsPayments?: LmsPaymentUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    instructorApplications?: InstructorApplicationUpdateManyWithoutUserNestedInput
+    reviewedApplications?: InstructorApplicationUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPhonePromptDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockoutUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    accessLogs?: AccessAttemptLogUncheckedUpdateManyWithoutUserNestedInput
+    accessTokens?: AccessTokenUncheckedUpdateManyWithoutUserNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+    portfolios?: PortfolioUncheckedUpdateManyWithoutUserNestedInput
+    expertProfile?: ExpertProfileUncheckedUpdateOneWithoutUserNestedInput
+    lmsEnrollments?: LmsCourseEnrollmentUncheckedUpdateManyWithoutUserNestedInput
+    lessonProgress?: LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+    quizAttempts?: QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+    bookingsAsUser?: ExpertBookingUncheckedUpdateManyWithoutUserNestedInput
+    certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    readinessResults?: ReadinessResultUncheckedUpdateManyWithoutUserNestedInput
+    lmsPayments?: LmsPaymentUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    instructorApplications?: InstructorApplicationUncheckedUpdateManyWithoutUserNestedInput
+    reviewedApplications?: InstructorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type ExpertBookingUpsertWithoutSmsNotificationLogsInput = {
+    update: XOR<ExpertBookingUpdateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedUpdateWithoutSmsNotificationLogsInput>
+    create: XOR<ExpertBookingCreateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedCreateWithoutSmsNotificationLogsInput>
+    where?: ExpertBookingWhereInput
+  }
+
+  export type ExpertBookingUpdateToOneWithWhereWithoutSmsNotificationLogsInput = {
+    where?: ExpertBookingWhereInput
+    data: XOR<ExpertBookingUpdateWithoutSmsNotificationLogsInput, ExpertBookingUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type ExpertBookingUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionType?: EnumSessionTypeFieldUpdateOperationsInput | $Enums.SessionType
+    category?: EnumExpertCategoryFieldUpdateOperationsInput | $Enums.ExpertCategory
+    topic?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+    price?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutBookingsAsUserNestedInput
+    expert?: ExpertProfileUpdateOneRequiredWithoutBookingsNestedInput
+    payment?: LmsPaymentUpdateOneWithoutBookingNestedInput
+  }
+
+  export type ExpertBookingUncheckedUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    expertId?: StringFieldUpdateOperationsInput | string
+    sessionType?: EnumSessionTypeFieldUpdateOperationsInput | $Enums.SessionType
+    category?: EnumExpertCategoryFieldUpdateOperationsInput | $Enums.ExpertCategory
+    topic?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+    price?: FloatFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LmsCourseEnrollmentUpsertWithoutSmsNotificationLogsInput = {
+    update: XOR<LmsCourseEnrollmentUpdateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedUpdateWithoutSmsNotificationLogsInput>
+    create: XOR<LmsCourseEnrollmentCreateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedCreateWithoutSmsNotificationLogsInput>
+    where?: LmsCourseEnrollmentWhereInput
+  }
+
+  export type LmsCourseEnrollmentUpdateToOneWithWhereWithoutSmsNotificationLogsInput = {
+    where?: LmsCourseEnrollmentWhereInput
+    data: XOR<LmsCourseEnrollmentUpdateWithoutSmsNotificationLogsInput, LmsCourseEnrollmentUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type LmsCourseEnrollmentUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    progress?: FloatFieldUpdateOperationsInput | number
+    completedLessons?: IntFieldUpdateOperationsInput | number
+    totalLessons?: IntFieldUpdateOperationsInput | number
+    isCompleted?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLmsEnrollmentsNestedInput
+    course?: LmsCourseUpdateOneRequiredWithoutEnrollmentsNestedInput
+    payment?: LmsPaymentUpdateOneWithoutEnrollmentNestedInput
+  }
+
+  export type LmsCourseEnrollmentUncheckedUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    courseId?: StringFieldUpdateOperationsInput | string
+    progress?: FloatFieldUpdateOperationsInput | number
+    completedLessons?: IntFieldUpdateOperationsInput | number
+    totalLessons?: IntFieldUpdateOperationsInput | number
+    isCompleted?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InstructorApplicationUpsertWithoutSmsNotificationLogsInput = {
+    update: XOR<InstructorApplicationUpdateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedUpdateWithoutSmsNotificationLogsInput>
+    create: XOR<InstructorApplicationCreateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedCreateWithoutSmsNotificationLogsInput>
+    where?: InstructorApplicationWhereInput
+  }
+
+  export type InstructorApplicationUpdateToOneWithWhereWithoutSmsNotificationLogsInput = {
+    where?: InstructorApplicationWhereInput
+    data: XOR<InstructorApplicationUpdateWithoutSmsNotificationLogsInput, InstructorApplicationUncheckedUpdateWithoutSmsNotificationLogsInput>
+  }
+
+  export type InstructorApplicationUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    occupation?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    experienceYears?: IntFieldUpdateOperationsInput | number
+    expertise?: StringFieldUpdateOperationsInput | string
+    courseTitle?: StringFieldUpdateOperationsInput | string
+    courseCategory?: StringFieldUpdateOperationsInput | string
+    courseDescription?: StringFieldUpdateOperationsInput | string
+    education?: StringFieldUpdateOperationsInput | string
+    certifications?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedin?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    cvUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    certificatesUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    motivation?: StringFieldUpdateOperationsInput | string
+    status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutInstructorApplicationsNestedInput
+    reviewer?: UserUpdateOneWithoutReviewedApplicationsNestedInput
+  }
+
+  export type InstructorApplicationUncheckedUpdateWithoutSmsNotificationLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    occupation?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    experienceYears?: IntFieldUpdateOperationsInput | number
+    expertise?: StringFieldUpdateOperationsInput | string
+    courseTitle?: StringFieldUpdateOperationsInput | string
+    courseCategory?: StringFieldUpdateOperationsInput | string
+    courseDescription?: StringFieldUpdateOperationsInput | string
+    education?: StringFieldUpdateOperationsInput | string
+    certifications?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedin?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    cvUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    certificatesUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    motivation?: StringFieldUpdateOperationsInput | string
+    status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessAttemptLogCreateManyUserInput = {
@@ -97905,6 +104307,10 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: string | null
     reviewedAt?: Date | string | null
     createdAt?: Date | string
@@ -97930,8 +104336,38 @@ export namespace Prisma {
     motivation: string
     status?: $Enums.InstructorApplicationStatus
     adminNote?: string | null
+    internalNote?: string | null
+    reviewCycle?: number
+    resubmittedAt?: Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: Date | string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogCreateManyRecipientUserInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
     updatedAt?: Date | string
   }
 
@@ -98104,6 +104540,7 @@ export namespace Prisma {
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
     course?: LmsCourseUpdateOneRequiredWithoutEnrollmentsNestedInput
     payment?: LmsPaymentUpdateOneWithoutEnrollmentNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateWithoutUserInput = {
@@ -98116,6 +104553,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     paymentId?: NullableStringFieldUpdateOperationsInput | string | null
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateManyWithoutUserInput = {
@@ -98203,6 +104641,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expert?: ExpertProfileUpdateOneRequiredWithoutBookingsNestedInput
     payment?: LmsPaymentUpdateOneWithoutBookingNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateWithoutUserInput = {
@@ -98224,6 +104663,7 @@ export namespace Prisma {
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateManyWithoutUserInput = {
@@ -98422,10 +104862,15 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reviewer?: UserUpdateOneWithoutReviewedApplicationsNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationUncheckedUpdateWithoutUserInput = {
@@ -98446,10 +104891,15 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationUncheckedUpdateManyWithoutUserInput = {
@@ -98470,6 +104920,10 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -98494,10 +104948,15 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutInstructorApplicationsNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationUncheckedUpdateWithoutReviewerInput = {
@@ -98519,9 +104978,14 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationNestedInput
   }
 
   export type InstructorApplicationUncheckedUpdateManyWithoutReviewerInput = {
@@ -98543,8 +105007,90 @@ export namespace Prisma {
     motivation?: StringFieldUpdateOperationsInput | string
     status?: EnumInstructorApplicationStatusFieldUpdateOperationsInput | $Enums.InstructorApplicationStatus
     adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    internalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewCycle?: IntFieldUpdateOperationsInput | number
+    resubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewHistory?: NullableJsonNullValueInput | InputJsonValue
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUpdateWithoutRecipientUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    booking?: ExpertBookingUpdateOneWithoutSmsNotificationLogsNestedInput
+    enrollment?: LmsCourseEnrollmentUpdateOneWithoutSmsNotificationLogsNestedInput
+    instructorApplication?: InstructorApplicationUpdateOneWithoutSmsNotificationLogsNestedInput
+  }
+
+  export type SmsNotificationLogUncheckedUpdateWithoutRecipientUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutRecipientUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -99951,6 +106497,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutBookingsAsUserNestedInput
     payment?: LmsPaymentUpdateOneWithoutBookingNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateWithoutExpertInput = {
@@ -99972,6 +106519,7 @@ export namespace Prisma {
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutBookingNestedInput
   }
 
   export type ExpertBookingUncheckedUpdateManyWithoutExpertInput = {
@@ -100132,6 +106680,7 @@ export namespace Prisma {
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutLmsEnrollmentsNestedInput
     payment?: LmsPaymentUpdateOneWithoutEnrollmentNestedInput
+    smsNotificationLogs?: SmsNotificationLogUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateWithoutCourseInput = {
@@ -100144,6 +106693,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     paymentId?: NullableStringFieldUpdateOperationsInput | string | null
     enrolledAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    smsNotificationLogs?: SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentNestedInput
   }
 
   export type LmsCourseEnrollmentUncheckedUpdateManyWithoutCourseInput = {
@@ -100354,6 +106904,110 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SmsNotificationLogCreateManyEnrollmentInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogUpdateWithoutEnrollmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipientUser?: UserUpdateOneWithoutSmsNotificationLogsNestedInput
+    booking?: ExpertBookingUpdateOneWithoutSmsNotificationLogsNestedInput
+    instructorApplication?: InstructorApplicationUpdateOneWithoutSmsNotificationLogsNestedInput
+  }
+
+  export type SmsNotificationLogUncheckedUpdateWithoutEnrollmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutEnrollmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type QuizQuestionCreateManyQuizInput = {
     id?: string
     question: string
@@ -100426,6 +107080,110 @@ export namespace Prisma {
     completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SmsNotificationLogCreateManyBookingInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    instructorApplicationId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogUpdateWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipientUser?: UserUpdateOneWithoutSmsNotificationLogsNestedInput
+    enrollment?: LmsCourseEnrollmentUpdateOneWithoutSmsNotificationLogsNestedInput
+    instructorApplication?: InstructorApplicationUpdateOneWithoutSmsNotificationLogsNestedInput
+  }
+
+  export type SmsNotificationLogUncheckedUpdateWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ReadinessQuestionCreateManyQuizInput = {
     id?: string
     question: string
@@ -100488,6 +107246,110 @@ export namespace Prisma {
     level?: EnumInvestorLevelFieldUpdateOperationsInput | $Enums.InvestorLevel
     answers?: JsonNullValueInput | InputJsonValue
     completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogCreateManyInstructorApplicationInput = {
+    id?: string
+    idempotencyKey: string
+    notificationType: $Enums.SmsNotificationType
+    eventName: string
+    recipientUserId?: string | null
+    recipientPhone?: string | null
+    bookingId?: string | null
+    enrollmentId?: string | null
+    courseId?: string | null
+    referenceCode?: string | null
+    templateKey: string
+    message?: string | null
+    provider?: string | null
+    providerReference?: string | null
+    status?: $Enums.SmsNotificationStatus
+    retryCount?: number
+    maxRetries?: number
+    nextRetryAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type SmsNotificationLogUpdateWithoutInstructorApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipientUser?: UserUpdateOneWithoutSmsNotificationLogsNestedInput
+    booking?: ExpertBookingUpdateOneWithoutSmsNotificationLogsNestedInput
+    enrollment?: LmsCourseEnrollmentUpdateOneWithoutSmsNotificationLogsNestedInput
+  }
+
+  export type SmsNotificationLogUncheckedUpdateWithoutInstructorApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmsNotificationLogUncheckedUpdateManyWithoutInstructorApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    notificationType?: EnumSmsNotificationTypeFieldUpdateOperationsInput | $Enums.SmsNotificationType
+    eventName?: StringFieldUpdateOperationsInput | string
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    courseId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    templateKey?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerReference?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSmsNotificationStatusFieldUpdateOperationsInput | $Enums.SmsNotificationStatus
+    retryCount?: IntFieldUpdateOperationsInput | number
+    maxRetries?: IntFieldUpdateOperationsInput | number
+    nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

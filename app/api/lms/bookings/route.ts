@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
+import {
+  formatBookingReference,
+  triggerExpertBookingSmsAsync,
+  validateBookingSchedule,
+} from "@/lib/services/sms-notification-service";
 
 /**
  * GET /api/lms/bookings — Get user's bookings or expert's bookings
@@ -87,6 +92,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
+    const scheduleCheck = validateBookingSchedule(scheduledDate, startTime, endTime);
+    if (!scheduleCheck.valid || !scheduleCheck.parsedDate) {
+      return NextResponse.json(
+        { error: scheduleCheck.error || "Invalid appointment date or time" },
+        { status: 400 }
+      );
+    }
+
+    const customer = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+    if (!customer) {
+      return NextResponse.json({ error: "Customer account not found" }, { status: 401 });
+    }
+
     // Get expert profile and pricing
     const expert = await prisma.expertProfile.findUnique({
       where: { id: expertId },
@@ -108,6 +129,8 @@ export async function POST(req: NextRequest) {
       meetingUrl = `https://meet.yifcapital.co.tz/rooms/${roomId}`;
     }
 
+    const isFreeActionable = !price || price <= 0;
+
     const booking = await prisma.expertBooking.create({
       data: {
         userId,
@@ -115,15 +138,15 @@ export async function POST(req: NextRequest) {
         sessionType,
         category,
         topic,
-        scheduledDate: new Date(scheduledDate),
-        startTime,
-        endTime,
+        scheduledDate: scheduleCheck.parsedDate,
+        startTime: scheduleCheck.normalizedStartTime || startTime,
+        endTime: scheduleCheck.normalizedEndTime || endTime,
         price: price || 0,
         currency: expert.currency,
         meetingUrl,
         location: sessionType === "PHYSICAL" ? expert.physicalAddress : null,
         notes,
-        status: (price && price > 0) ? "PENDING" : "CONFIRMED",
+        status: isFreeActionable ? "CONFIRMED" : "PENDING",
       },
       include: {
         expert: {
@@ -134,7 +157,33 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json(booking, { status: 201 });
+    // Only notify immediately if no payment is required (free consultation immediately CONFIRMED).
+    // Paid bookings (price > 0) are incomplete PENDING checkout drafts until Snippe payment succeeds.
+    if (isFreeActionable) {
+      prisma.notification
+        .create({
+          data: {
+            userId: expert.userId,
+            type: "BOOKING",
+            title: "New Appointment Booking",
+            message: `A new ${sessionType.toLowerCase()} consultation booking has been scheduled for ${scheduleCheck.parsedDate.toLocaleDateString()}.`,
+            actionUrl: "/expert/bookings",
+          },
+        })
+        .catch((notifyErr) => {
+          console.warn("Failed to create in-app booking notification:", notifyErr);
+        });
+
+      triggerExpertBookingSmsAsync(booking.id);
+    }
+
+    return NextResponse.json(
+      {
+        ...booking,
+        bookingReference: formatBookingReference(booking.id),
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("POST /api/lms/bookings error:", error);
     return NextResponse.json({ error: "Failed to create booking" }, { status: 500 });

@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { cookies } from "next/headers"
+import {
+  formatBookingReference,
+  triggerExpertBookingSmsAsync,
+  validateBookingSchedule,
+} from "@/lib/services/sms-notification-service"
 
 async function getCurrentUserId() {
   const cookieStore = await cookies()
@@ -101,10 +106,26 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    const scheduleCheck = validateBookingSchedule(scheduledDate, startTime, endTime)
+    if (!scheduleCheck.valid || !scheduleCheck.parsedDate) {
+      return NextResponse.json(
+        { error: scheduleCheck.error || "Invalid appointment date or time" },
+        { status: 400 }
+      )
+    }
+
+    const customer = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true }
+    })
+    if (!customer) {
+      return NextResponse.json({ error: "Customer account not found" }, { status: 401 })
+    }
+
     // Verify the expert exists and is approved
     const expert = await prisma.expertProfile.findUnique({
       where: { id: expertId },
-      select: { id: true, approvalStatus: true, hourlyRate: true, currency: true }
+      select: { id: true, userId: true, approvalStatus: true, hourlyRate: true, currency: true }
     })
 
     if (!expert) {
@@ -123,6 +144,9 @@ export async function POST(req: NextRequest) {
         ? `https://meet.yifcapital.co.tz/rooms/${roomSlug}`
         : null
 
+    const resolvedPrice =
+      typeof price === "number" && Number.isFinite(price) ? price : expert.hourlyRate
+
     // Create the booking
     const booking = await prisma.expertBooking.create({
       data: {
@@ -132,10 +156,10 @@ export async function POST(req: NextRequest) {
         sessionType: sessionType as any,
         category: category as any,
         topic: topic || null,
-        scheduledDate: new Date(scheduledDate),
-        startTime,
-        endTime,
-        price: price || expert.hourlyRate,
+        scheduledDate: scheduleCheck.parsedDate,
+        startTime: scheduleCheck.normalizedStartTime || startTime,
+        endTime: scheduleCheck.normalizedEndTime || endTime,
+        price: resolvedPrice,
         currency: expert.currency,
         meetingUrl,
         location: location || null,
@@ -151,27 +175,25 @@ export async function POST(req: NextRequest) {
       }
     })
 
-    // Create notification for the expert
-    const expertUser = await prisma.expertProfile.findUnique({
-      where: { id: expertId },
-      select: { userId: true }
-    })
-
-    if (expertUser) {
+    // Only notify immediately if no payment is required (resolvedPrice <= 0).
+    // Paid bookings trigger notifications once Snippe payment is verified.
+    if (resolvedPrice <= 0) {
       await prisma.notification.create({
         data: {
-          userId: expertUser.userId,
+          userId: expert.userId,
           type: "BOOKING",
           title: "New Booking Request",
-          message: `A new ${sessionType.toLowerCase()} consultation booking has been requested for ${new Date(scheduledDate).toLocaleDateString()}.`,
+          message: `A new ${sessionType.toLowerCase()} consultation booking has been requested for ${scheduleCheck.parsedDate.toLocaleDateString()}.`,
           actionUrl: `/expert/bookings`
         }
       })
+
+      triggerExpertBookingSmsAsync(booking.id)
     }
 
     return NextResponse.json({
       ...booking,
-      bookingReference: `YIF-BK-${bookingId.substring(0, 5).toUpperCase()}`
+      bookingReference: formatBookingReference(bookingId)
     })
   } catch (error) {
     console.error("Create booking error:", error)

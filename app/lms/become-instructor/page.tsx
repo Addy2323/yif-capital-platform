@@ -47,6 +47,7 @@ const CATEGORIES = [
 
 interface Application {
   id: string
+  applicationReference?: string
   occupation: string
   company: string | null
   experienceYears: number
@@ -63,6 +64,7 @@ interface Application {
   motivation: string
   status: "PENDING" | "UNDER_REVIEW" | "APPROVED" | "REJECTED" | "MORE_INFO"
   adminNote: string | null
+  resubmittedAt?: string | null
   createdAt: string
 }
 
@@ -202,7 +204,12 @@ export default function BecomeInstructorPage() {
       })
 
       if (res.ok) {
-        toast.success("Application submitted successfully!")
+        const respData = await res.json()
+        toast.success(
+          respData.resubmitted
+            ? "Updated information submitted! Our team has been notified."
+            : "Application submitted successfully!"
+        )
         fetchApplication()
         setShowForm(false)
       } else {
@@ -271,7 +278,7 @@ export default function BecomeInstructorPage() {
             </div>
             <CardTitle className="text-2xl font-bold">{statusConfig.label}</CardTitle>
             <CardDescription className="text-slate-500 dark:text-white/60 mt-2">
-              Application ID: {application.id}
+              Reference: <span className="font-mono font-semibold text-slate-700 dark:text-white/90">{application.applicationReference || `YIF-TCH-${application.id.replace(/-/g, "").slice(0, 8).toUpperCase()}`}</span>
             </CardDescription>
           </CardHeader>
           <CardContent className="p-4 sm:p-6 space-y-6">
@@ -449,9 +456,15 @@ export default function BecomeInstructorPage() {
         <CardHeader className="p-4 sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <CardTitle className="text-xl sm:text-2xl font-bold">Apply as an Instructor</CardTitle>
+              <CardTitle className="text-xl sm:text-2xl font-bold">
+                {application?.status === "MORE_INFO"
+                  ? "Provide Additional Information"
+                  : "Apply as an Instructor"}
+              </CardTitle>
               <CardDescription className="text-slate-500 dark:text-white/60 text-xs sm:text-sm">
-                Provide accurate details about your professional background and proposed course.
+                {application?.status === "MORE_INFO"
+                  ? `Updating application ${application.applicationReference || ""}`
+                  : "Provide accurate details about your professional background and proposed course."}
               </CardDescription>
             </div>
             <Button
@@ -462,6 +475,16 @@ export default function BecomeInstructorPage() {
               Cancel
             </Button>
           </div>
+          {application?.status === "MORE_INFO" && application.adminNote && (
+            <div className="mt-4 rounded-lg bg-amber-500/10 border border-amber-500/30 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
+                Requested by Review Team
+              </p>
+              <p className="text-sm text-amber-800 dark:text-amber-200">
+                "{application.adminNote}"
+              </p>
+            </div>
+          )}
         </CardHeader>
         <CardContent className="p-4 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-8">
@@ -758,6 +781,8 @@ export default function BecomeInstructorPage() {
                       <Loader2 className="h-5 w-5 animate-spin mr-2" />
                       Submitting...
                     </>
+                  ) : application?.status === "MORE_INFO" ? (
+                    "Resubmit Updated Application"
                   ) : (
                     "Submit Application"
                   )}

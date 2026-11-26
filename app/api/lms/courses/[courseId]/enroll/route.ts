@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
+import {
+  formatEnrollmentReference,
+  triggerCourseEnrollmentSmsAsync,
+} from "@/lib/services/sms-notification-service";
 
 /**
  * POST /api/lms/courses/[courseId]/enroll — Enroll user in a course
@@ -48,6 +52,7 @@ export async function POST(
     }
 
     // For paid courses, check payment
+    let verifiedPaymentId: string | null = null;
     if (!course.isFree && course.price > 0) {
       const body = await req.json().catch(() => ({}));
       const { paymentId } = body;
@@ -60,11 +65,18 @@ export async function POST(
         }, { status: 402 });
       }
 
-      // Verify payment
+      // Verify payment strictly on the backend
       const payment = await prisma.lmsPayment.findUnique({ where: { id: paymentId } });
-      if (!payment || payment.status !== "success" || payment.userId !== userId) {
+      if (
+        !payment ||
+        payment.status !== "success" ||
+        payment.userId !== userId ||
+        payment.paymentType !== "course" ||
+        (payment.courseId && payment.courseId !== courseId)
+      ) {
         return NextResponse.json({ error: "Invalid or incomplete payment" }, { status: 402 });
       }
+      verifiedPaymentId = payment.id;
     }
 
     // Calculate total lessons
@@ -75,6 +87,7 @@ export async function POST(
         userId,
         courseId,
         totalLessons,
+        paymentId: verifiedPaymentId,
       },
     });
 
@@ -84,7 +97,17 @@ export async function POST(
       data: { totalEnrollments: { increment: 1 } },
     });
 
-    return NextResponse.json({ message: "Enrolled successfully", enrollment }, { status: 201 });
+    // Event: enrollment.activated -> Asynchronous SMS to assigned approved instructor
+    triggerCourseEnrollmentSmsAsync(enrollment.id);
+
+    return NextResponse.json(
+      {
+        message: "Enrolled successfully",
+        enrollment,
+        enrollmentReference: formatEnrollmentReference(enrollment.id),
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("POST /api/lms/courses/[courseId]/enroll error:", error);
     return NextResponse.json({ error: "Failed to enroll" }, { status: 500 });

@@ -43,6 +43,7 @@ model User {
   sessions           UserSession[]
   instructorApplications InstructorApplication[] @relation("ApplicantUser")
   reviewedApplications   InstructorApplication[] @relation("ApplicationReviewer")
+  smsNotificationLogs    SmsNotificationLog[]    @relation("UserSmsNotificationLogs")
 }
 
 model UserSession {
@@ -1055,6 +1056,7 @@ model LmsCourseEnrollment {
   user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   course          LmsCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
   payment         LmsPayment? @relation(fields: [paymentId], references: [id])
+  smsNotificationLogs SmsNotificationLog[]
 
   @@unique([userId, courseId])
   @@index([userId])
@@ -1169,6 +1171,7 @@ model ExpertBooking {
   user          User          @relation("BookingUser", fields: [userId], references: [id], onDelete: Cascade)
   expert        ExpertProfile @relation(fields: [expertId], references: [id], onDelete: Cascade)
   payment       LmsPayment?   @relation(fields: [paymentId], references: [id])
+  smsNotificationLogs SmsNotificationLog[]
 
   @@index([userId])
   @@index([expertId])
@@ -1333,13 +1336,114 @@ model InstructorApplication {
   motivation        String
   status            InstructorApplicationStatus @default(PENDING)
   adminNote         String?                     @map("admin_note")
+  internalNote      String?                     @map("internal_note")
+  reviewCycle       Int                         @default(1) @map("review_cycle")
+  resubmittedAt     DateTime?                   @map("resubmitted_at")
+  reviewHistory     Json?                       @map("review_history")
   reviewedBy        String?                     @map("reviewed_by")
   reviewer          User?                       @relation("ApplicationReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
   reviewedAt        DateTime?                   @map("reviewed_at")
   createdAt         DateTime                    @default(now()) @map("created_at")
   updatedAt         DateTime                    @updatedAt @map("updated_at")
 
+  smsNotificationLogs SmsNotificationLog[]
+
   @@index([userId])
   @@index([status])
 }
+
+// ============================================
+// AUTOMATED SMS NOTIFICATIONS & TEMPLATES
+// ============================================
+
+enum SmsNotificationStatus {
+  PENDING
+  PROCESSING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum SmsNotificationType {
+  EXPERT_BOOKING_NEW
+  COURSE_ENROLLMENT_NEW
+  TEACH_APPLICATION_SUBMITTED_APPLICANT
+  TEACH_APPLICATION_SUBMITTED_ADMIN
+  TEACH_APPLICATION_APPROVED
+  TEACH_APPLICATION_MORE_INFO
+  TEACH_APPLICATION_REJECTED
+  TEACH_APPLICATION_RESUBMITTED_ADMIN
+}
+
+model SmsNotificationLog {
+  id                      String                 @id @default(uuid())
+  idempotencyKey          String                 @unique @map("idempotency_key")
+  notificationType        SmsNotificationType    @map("notification_type")
+  eventName               String                 @map("event_name")
+  recipientUserId         String?                @map("recipient_user_id")
+  recipientPhone          String?                @map("recipient_phone")
+  bookingId               String?                @map("booking_id")
+  enrollmentId            String?                @map("enrollment_id")
+  courseId                String?                @map("course_id")
+  instructorApplicationId String?                @map("instructor_application_id")
+  referenceCode           String?                @map("reference_code")
+  templateKey             String                 @map("template_key")
+  message                 String?
+  provider                String?
+  providerReference       String?                @map("provider_reference")
+  status                  SmsNotificationStatus  @default(PENDING)
+  retryCount              Int                    @default(0) @map("retry_count")
+  maxRetries              Int                    @default(3) @map("max_retries")
+  nextRetryAt             DateTime?              @map("next_retry_at")
+  errorMessage            String?                @map("error_message")
+  createdAt               DateTime               @default(now()) @map("created_at")
+  sentAt                  DateTime               ? @map("sent_at")
+  deliveredAt             DateTime?              @map("delivered_at")
+  updatedAt               DateTime               @updatedAt @map("updated_at")
+
+  recipientUser           User?                  @relation("UserSmsNotificationLogs", fields: [recipientUserId], references: [id], onDelete: SetNull)
+  booking                 ExpertBooking?         @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  enrollment              LmsCourseEnrollment?   @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  instructorApplication   InstructorApplication? @relation(fields: [instructorApplicationId], references: [id], onDelete: SetNull)
+
+  @@index([status, nextRetryAt])
+  @@index([notificationType])
+  @@index([recipientUserId])
+  @@index([bookingId])
+  @@index([enrollmentId])
+  @@index([instructorApplicationId])
+  @@index([createdAt])
+  @@map("sms_notification_logs")
+}
+
+model SmsTemplate {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  name        String
+  description String?
+  body        String
+  isActive    Boolean  @default(true) @map("is_active")
+  updatedBy   String?  @map("updated_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("sms_templates")
+}
+
+model TeachYifSmsConfig {
+  id                      String   @id @default("default")
+  enabled                 Boolean  @default(true)
+  sendApplicantSubmission Boolean  @default(true) @map("send_applicant_submission")
+  sendAdminSubmission     Boolean  @default(true) @map("send_admin_submission")
+  sendApproval            Boolean  @default(true) @map("send_approval")
+  sendMoreInfo            Boolean  @default(true) @map("send_more_info")
+  sendRejection           Boolean  @default(true) @map("send_rejection")
+  sendAdminResubmission   Boolean  @default(true) @map("send_admin_resubmission")
+  designatedAdminUserIds  String[] @default([]) @map("designated_admin_user_ids")
+  updatedBy               String?  @map("updated_by")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  @@map("teach_yif_sms_configs")
+}
+
 

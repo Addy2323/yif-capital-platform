@@ -113,17 +113,29 @@ export class SnippeService {
     }
 
     /**
-     * Verify Snippe Webhook Signature
+     * Returns true when webhook signature verification is configured via SNIPPE_WEBHOOK_SECRET.
+     */
+    static isWebhookVerificationConfigured(): boolean {
+        return Boolean((process.env.SNIPPE_WEBHOOK_SECRET || SNIPPE_WEBHOOK_SECRET).trim());
+    }
+
+    /**
+     * Verify Snippe Webhook Signature (HMAC-SHA256, timing-safe comparison)
      */
     static verifySignature(payload: string, signature: string): boolean {
-        if (!SNIPPE_WEBHOOK_SECRET || !signature) return false;
+        const secret = (process.env.SNIPPE_WEBHOOK_SECRET || SNIPPE_WEBHOOK_SECRET).trim();
+        const cleanSig = (signature || "").trim().replace(/^sha256=/i, "");
+        if (!secret || !cleanSig) return false;
 
-        // Snippe typically uses HMAC-SHA256 with the webhook secret
         const expectedSignature = crypto
-            .createHmac("sha256", SNIPPE_WEBHOOK_SECRET)
+            .createHmac("sha256", secret)
             .update(payload)
             .digest("hex");
 
-        return signature === expectedSignature;
+        const sigBuf = Buffer.from(cleanSig, "utf8");
+        const expBuf = Buffer.from(expectedSignature, "utf8");
+        if (sigBuf.length !== expBuf.length) return false;
+
+        return crypto.timingSafeEqual(sigBuf, expBuf);
     }
 }
