@@ -619,7 +619,7 @@ export default function PortfolioPage() {
                 </div>
             </motion.div>
 
-            <div style={{ minHeight: "100vh", background: "#0A1F44", color: "#e8f0fe", fontFamily: "'Outfit', sans-serif" }}>
+            <div style={{ minHeight: "125vh", background: "#0A1F44", color: "#e8f0fe", fontFamily: "'Outfit', sans-serif" }}>
                 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
                 <style>{`
             .pf-wrap * { box-sizing: border-box; }

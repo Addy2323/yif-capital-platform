@@ -401,10 +401,22 @@
   animation: auto-zoom 20s ease-in-out infinite alternate;
 }
 
-/* Scroll margin for anchored links */
+/* Global 80% zoom-out view & scroll margin for anchored links */
 html {
+  zoom: 0.8;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+/* Compensate 100vh / 100dvh full-screen utilities under 0.8 root zoom (100 / 0.8 = 125) */
+.min-h-screen {
+  min-height: 125vh;
+  min-height: 125dvh;
+}
+
+.h-screen {
+  height: 125vh;
+  height: 125dvh;
 }
 
 /* Enhanced hover effects */
@@ -423,4 +435,4 @@ html {
   }
 }
 
-/* Home Page Zoom Scaling - REMOVED */
+/* Global 80% zoom scaling configured on html above */

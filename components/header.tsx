@@ -219,7 +219,7 @@ export function Header() {
                   YIF Capital
                 </SheetTitle>
               </SheetHeader>
-              <div className="flex flex-col py-6 px-6 gap-6 overflow-y-auto max-h-[calc(100vh-80px)]">
+              <div className="flex flex-col py-6 px-6 gap-6 overflow-y-auto max-h-[calc(125vh-80px)]">
                 <div className="flex flex-col gap-4">
                   <Link
                     href="/"

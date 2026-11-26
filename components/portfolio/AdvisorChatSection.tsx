@@ -349,7 +349,7 @@ export function AdvisorChatSection({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="right"
-          className="flex h-full w-full max-h-[100dvh] flex-col gap-0 border-l border-border/60 p-0 sm:max-w-lg md:max-w-xl"
+          className="flex h-full w-full max-h-full flex-col gap-0 border-l border-border/60 p-0 sm:max-w-lg md:max-w-xl"
         >
           <div className="relative shrink-0 border-b border-border/60 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-6 pb-5 pt-6 text-white">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,160,23,0.12),transparent_55%)]" />

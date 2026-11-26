@@ -92,7 +92,7 @@ export default function ChartsPage() {
   }, [priceHistory])
 
   return (
-    <div className="flex flex-col h-[calc(100vh-120px)] -m-4 sm:-m-8 overflow-hidden bg-background">
+    <div className="flex flex-col h-[calc(125vh-120px)] -m-4 sm:-m-8 overflow-hidden bg-background">
       {/* Top Main Navigation / Header Bar */}
       <header className="flex items-center justify-between px-4 py-2 border-b border-border bg-card z-10">
         <div className="flex items-center gap-4 flex-1">
