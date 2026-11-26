@@ -115,6 +115,7 @@ export default function RootLayout({
     sameAs: [
       "https://twitter.com/yifcapital",
       "https://www.facebook.com/yifcapital",
+      "https://www.instagram.com/yif_capital/",
       "https://www.linkedin.com/company/yif-capital",
     ],
   }
