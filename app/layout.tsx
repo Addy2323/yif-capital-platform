@@ -12,6 +12,7 @@ import { PwaInstallProvider } from '@/components/pwa-install-provider'
 import { PostLoginInstallPrompt } from '@/components/PostLoginInstallPrompt'
 import { PortfolioInsightPopup } from '@/components/insights/PortfolioInsightPopup'
 import { ThemeProvider } from '@/components/theme-provider'
+import { AppUpdateProvider } from '@/components/AppUpdateBanner'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"] });
@@ -134,7 +135,9 @@ export default function RootLayout({
             <Suspense><PortfolioInsightPopup /></Suspense>
             <AdminDataProvider>
               <SweetAlertProvider>
-                {children}
+                <AppUpdateProvider>
+                  {children}
+                </AppUpdateProvider>
                 <Toaster
                   position="top-right"
                   toastOptions={{

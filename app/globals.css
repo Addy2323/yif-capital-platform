@@ -419,6 +419,16 @@ html {
   height: 125dvh;
 }
 
+/* Keep sticky navigation headers positioned cleanly below the top Update Available banner when visible */
+header.sticky.top-0 {
+  top: var(--yif-update-banner-offset, 0px);
+}
+
+/* Pages with their own internal scroll container (e.g. HomePage) already sit below the banner in flow */
+.overflow-y-auto > header.sticky.top-0 {
+  top: 0px;
+}
+
 /* Enhanced hover effects */
 .hover-glow-gold:hover {
   box-shadow: 0 0 30px rgba(212, 160, 23, 0.2);
