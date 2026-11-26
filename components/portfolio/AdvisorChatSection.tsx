@@ -306,7 +306,7 @@ export function AdvisorChatSection({
                       "bg-[#D4A017]/20 text-[#D4A017]"
                   )}
                 >
-                  {hasPremium && user ? "DSE" : "Pro"}
+                  {hasPremium && user ? "DSE & Funds" : "Pro"}
                 </span>
               </div>
               <p
@@ -316,10 +316,10 @@ export function AdvisorChatSection({
                 )}
               >
                 {hasPremium && user
-                  ? "Market ideas, portfolio risk, Kiswahili questions — tap to open a full conversation. Educational only."
+                  ? "DSE stocks, UTT & iTrust funds, NAV comparisons, Kiswahili questions — tap to open a full conversation. Educational only."
                   : user
-                    ? "Subscribe to chat with the AI market advisor. Educational only."
-                    : "Log in and subscribe to unlock the AI market advisor."}
+                    ? "Subscribe to chat with the YIF Capital AI investment advisor. Educational only."
+                    : "Log in and subscribe to unlock the YIF Capital AI investment advisor."}
               </p>
             </div>
             <div
@@ -360,10 +360,10 @@ export function AdvisorChatSection({
                 </div>
                 <div>
                   <SheetTitle className="text-lg font-bold tracking-tight text-white">
-                    AI market advisor
+                    YIF Capital AI Advisor
                   </SheetTitle>
                   <SheetDescription className="text-xs text-slate-400">
-                    Powered by live DSE snapshot when available · Not personal
+                    Live DSE stocks &amp; YIF Funds intelligence · Not personal
                     financial advice
                   </SheetDescription>
                 </div>
@@ -406,10 +406,10 @@ export function AdvisorChatSection({
                   <div className="rounded-xl border border-dashed border-border/70 bg-muted/20 px-4 py-8 text-center">
                     <Sparkles className="mx-auto mb-2 h-8 w-8 text-amber-500/60" />
                     <p className="text-sm font-medium text-foreground/90">
-                      Hey! Ask me anything about the DSE or investing.
+                      Hey! Ask me anything about DSE stocks or YIF investment funds.
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Say hello, check today&apos;s top movers, compare stocks, or ask me to explain any financial term in simple English.
+                      Explore UTT &amp; iTrust funds, compare NAV &amp; returns, check today&apos;s top DSE movers, or ask me to explain any concept in simple English.
                     </p>
                   </div>
                 ) : (
@@ -460,7 +460,7 @@ export function AdvisorChatSection({
               </Label>
               <Textarea
                 id="advisor-chat-input"
-                placeholder="e.g. Top 5 DSE names to research · rebalancing · CDS fees…"
+                placeholder="e.g. Compare UTT & iTrust funds · Umoja NAV · Top 5 DSE movers…"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={2}
