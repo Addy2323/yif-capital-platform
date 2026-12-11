@@ -38,7 +38,7 @@ export async function issueOtpForPhone(phoneE164: string): Promise<{ expiresAt: 
 
   const expiresAt = new Date(Date.now() + OTP_TTL_MS)
 
-  if (process.env.BEEM_APP_ID) {
+  if (process.env.BEEM_APP_ID?.trim()) {
     try {
       const pinId = await requestBeemOtp(phone)
       await prisma.otp.deleteMany({ where: { phoneNumber: phone } })
@@ -51,8 +51,10 @@ export async function issueOtpForPhone(phoneE164: string): Promise<{ expiresAt: 
       })
       return { expiresAt }
     } catch (e) {
-      rollbackLastOtpSend(phone)
-      throw e
+      console.warn(
+        "[OTP] Beem OTP service failed, falling back to standard SMS OTP:",
+        e instanceof Error ? e.message : e
+      )
     }
   }
 
@@ -127,7 +129,8 @@ export async function verifyPhoneOtpAndActivate(
   }
 
   let match = false
-  if (process.env.BEEM_APP_ID) {
+  const isBcryptHash = otpRow.otpHash.startsWith("$2")
+  if (!isBcryptHash && process.env.BEEM_APP_ID?.trim()) {
     match = await verifyBeemOtp(otpRow.otpHash, digits)
   } else {
     match = await compareOtp(digits, otpRow.otpHash)

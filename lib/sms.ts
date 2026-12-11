@@ -222,9 +222,9 @@ async function sendViaBeem(phoneE164: string, message: string): Promise<SmsSendR
 }
 
 export async function requestBeemOtp(phoneE164: string): Promise<string> {
-  const apiKey = process.env.BEEM_API_KEY
-  const secret = process.env.BEEM_SECRET_KEY
-  const appId = process.env.BEEM_APP_ID
+  const apiKey = (process.env.BEEM_OTP_API_KEY || process.env.BEEM_API_KEY || "").trim()
+  const secret = (process.env.BEEM_OTP_SECRET_KEY || process.env.BEEM_SECRET_KEY || "").trim()
+  const appId = (process.env.BEEM_APP_ID || "").trim()
 
   if (!apiKey || !secret || !appId) {
     throw new Error("BEEM_OTP_NOT_CONFIGURED")
@@ -303,8 +303,8 @@ export async function requestBeemOtp(phoneE164: string): Promise<string> {
 }
 
 export async function verifyBeemOtp(pinId: string, pin: string): Promise<boolean> {
-  const apiKey = process.env.BEEM_API_KEY
-  const secret = process.env.BEEM_SECRET_KEY
+  const apiKey = (process.env.BEEM_OTP_API_KEY || process.env.BEEM_API_KEY || "").trim()
+  const secret = (process.env.BEEM_OTP_SECRET_KEY || process.env.BEEM_SECRET_KEY || "").trim()
 
   if (!apiKey || !secret) {
     throw new Error("BEEM_NOT_CONFIGURED")
