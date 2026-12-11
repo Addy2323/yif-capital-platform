@@ -4,7 +4,6 @@ import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SweetAlertProvider } from '@/components/ui/sweet-alert'
 import { Toaster } from '@/components/ui/sonner'
-import { StartupLoader } from '@/components/startup-loader'
 import { AdminDataProvider } from '@/lib/admin-data-context'
 import { AuthProvider } from '@/lib/auth-context'
 import { PhonePromptGate } from '@/components/phone-prompt-gate'
@@ -13,6 +12,7 @@ import { PostLoginInstallPrompt } from '@/components/PostLoginInstallPrompt'
 import { PortfolioInsightPopup } from '@/components/insights/PortfolioInsightPopup'
 import { ThemeProvider } from '@/components/theme-provider'
 import { AppUpdateProvider } from '@/components/AppUpdateBanner'
+import { NavigationProgress } from '@/components/NavigationProgress'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"] });
@@ -128,7 +128,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-        <StartupLoader />
+        <Suspense fallback={null}><NavigationProgress /></Suspense>
         <AuthProvider>
           <PwaInstallProvider>
             <PhonePromptGate />

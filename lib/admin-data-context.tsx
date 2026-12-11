@@ -89,7 +89,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     const [marketSummary, setMarketSummary] = useState<DseMarketSummary | null>(null)
     const [isInitialized, setIsInitialized] = useState(false)
 
-    // Load data from localStorage on mount
+    // Load cached data immediately & refresh live market feeds in background (with 2-min TTL)
     useEffect(() => {
         if (typeof window === "undefined") return
 
@@ -103,30 +103,36 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
         setEtfList(savedEtfs ? JSON.parse(savedEtfs) : etfs)
         setIpoList(savedIpos ? JSON.parse(savedIpos) : ipos)
         setNewsList(savedNews ? JSON.parse(savedNews) : marketNews)
+        setFundList(savedFunds ? JSON.parse(savedFunds) : tanzanianFunds)
+        setIsInitialized(true)
 
-        // Fetch funds from API instead of just local mocks
+        const CACHE_TTL_MS = 2 * 60 * 1000
+        const lastFetchedRaw = sessionStorage.getItem("yif_market_cache_ts")
+        const lastFetched = lastFetchedRaw ? Number(lastFetchedRaw) : 0
+        const hasWarmCache =
+            Boolean(savedFunds && savedStocks) &&
+            Number.isFinite(lastFetched) &&
+            Date.now() - lastFetched < CACHE_TTL_MS
+
+        if (hasWarmCache) return
+
         const fetchFunds = async () => {
             try {
                 const response = await fetch("/api/funds")
                 const result = await response.json()
                 if (result.success) {
                     setFundList(result.data)
-                } else {
-                    setFundList(savedFunds ? JSON.parse(savedFunds) : tanzanianFunds)
                 }
             } catch (error) {
                 console.error("Failed to fetch funds:", error)
-                setFundList(savedFunds ? JSON.parse(savedFunds) : tanzanianFunds)
             }
         }
 
-        // Fetch live DSE stocks from our new scraper API
         const fetchStocks = async () => {
             try {
                 const response = await fetch("/api/v1/stocks")
                 const result = await response.json()
                 if (result.success && result.data.length > 0) {
-                    // Map the API shape (StockData) to the mock context shape (Stock)
                     const liveStocks = result.data.map((s: any) => ({
                         symbol: s.symbol,
                         name: s.name,
@@ -145,19 +151,15 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
                         low52w: 0,
                     }))
                     setStocks(liveStocks)
-                } else {
-                    setStocks(savedStocks ? JSON.parse(savedStocks) : dseStocks)
                 }
             } catch (error) {
                 console.error("Failed to fetch live stocks:", error)
-                setStocks(savedStocks ? JSON.parse(savedStocks) : dseStocks)
             }
         }
 
-        // Fetch DSE Market Summary
         const fetchMarketSummary = async () => {
             try {
-                const response = await fetch("/api/v1/market-summary/update") // Get method
+                const response = await fetch("/api/v1/market-summary/update")
                 const result = await response.json()
                 if (result.success && result.data) {
                     setMarketSummary(result.data)
@@ -167,10 +169,27 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
             }
         }
 
-        fetchFunds()
-        fetchStocks()
-        fetchMarketSummary()
-        setIsInitialized(true)
+        const runBackgroundRefresh = () => {
+            void Promise.allSettled([
+                fetchFunds(),
+                fetchStocks(),
+                fetchMarketSummary(),
+            ]).then(() => {
+                try {
+                    sessionStorage.setItem("yif_market_cache_ts", String(Date.now()))
+                } catch {
+                    /* ignore */
+                }
+            })
+        }
+
+        // Defer non-critical background market fetch so initial page render & navigation stay instant
+        if ("requestIdleCallback" in window) {
+            const idleId = (window as any).requestIdleCallback(runBackgroundRefresh, { timeout: 600 })
+            return () => (window as any).cancelIdleCallback?.(idleId)
+        }
+        const timer = window.setTimeout(runBackgroundRefresh, 80)
+        return () => window.clearTimeout(timer)
     }, [])
 
     // Save to localStorage whenever data changes

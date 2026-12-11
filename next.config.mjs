@@ -76,6 +76,14 @@ const nextConfig = {
   },
   // Do not bundle node-cron (uses Node built-ins: path, child_process, etc.)
   serverExternalPackages: ["node-cron"],
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "framer-motion",
+      "recharts",
+      "date-fns",
+    ],
+  },
   // Serve runtime-uploaded files through the dynamic API route
   // so that /uploads/... URLs stored in the DB work in production
   async rewrites() {
@@ -169,6 +177,7 @@ const withPWA = withPWAInit({
   register: true,
   scope: "/",
   cacheOnFrontEndNav: true,
+  aggressiveFrontEndNavCaching: true,
   // Managed gracefully by AppUpdateProvider so reconnecting never abruptly drops user work
   reloadOnOnline: false,
   fallbacks: {

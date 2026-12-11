@@ -13,7 +13,17 @@ export async function GET(req: NextRequest) {
         }
 
         const user = await prisma.user.findUnique({
-            where: { id: userId }
+            where: { id: userId },
+            select: {
+                id: true,
+                email: true,
+                name: true,
+                role: true,
+                isVerified: true,
+                phoneNumber: true,
+                lastPhonePromptDate: true,
+                createdAt: true,
+            },
         });
 
         if (!user) {
