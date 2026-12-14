@@ -33,6 +33,7 @@ export interface HolidayPlacementSettings {
   authPages: boolean
   otherCustomerPages: boolean
   showBanner: boolean
+  showWishPopup: boolean
   showFloatingDecorations: boolean
   showHeaderGreeting: boolean
   showIcons: boolean
@@ -59,6 +60,7 @@ export const DEFAULT_HOLIDAY_PLACEMENT: HolidayPlacementSettings = {
   authPages: true,
   otherCustomerPages: true,
   showBanner: true,
+  showWishPopup: true,
   showFloatingDecorations: true,
   showHeaderGreeting: true,
   showIcons: true,

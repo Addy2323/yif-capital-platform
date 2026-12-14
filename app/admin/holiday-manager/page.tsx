@@ -47,7 +47,10 @@ import {
   type HolidayPresetDefinition,
   type PublicHolidayThemePayload,
 } from "@/lib/holiday-presets"
-import { HolidayBannerView } from "@/components/holiday/HolidayDecorations"
+import {
+  HolidayBannerView,
+  HolidayWishesPopupView,
+} from "@/components/holiday/HolidayDecorations"
 
 interface SavedThemeRecord {
   id: string
@@ -218,6 +221,7 @@ export default function AdminHolidayManagerPage() {
     createFormFromPreset(HOLIDAY_PRESETS[0])
   )
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop")
+  const [previewMode, setPreviewMode] = useState<"popup" | "banner">("popup")
 
   const loadAll = async (selectFirst = false) => {
     setLoading(true)
@@ -613,29 +617,55 @@ export default function AdminHolidayManagerPage() {
                   Preview desktop and mobile appearance before saving or publishing
                 </CardDescription>
               </div>
-              <div className="flex items-center gap-1 rounded-lg bg-slate-900 p-1 border border-white/10">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setPreviewDevice("desktop")}
-                  className={`h-7 px-2.5 text-xs ${
-                    previewDevice === "desktop" ? "bg-gold text-navy font-semibold" : "text-white/70"
-                  }`}
-                >
-                  <Monitor className="h-3.5 w-3.5 mr-1" /> Desktop
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setPreviewDevice("mobile")}
-                  className={`h-7 px-2.5 text-xs ${
-                    previewDevice === "mobile" ? "bg-gold text-navy font-semibold" : "text-white/70"
-                  }`}
-                >
-                  <Smartphone className="h-3.5 w-3.5 mr-1" /> Mobile
-                </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 rounded-lg bg-slate-900 p-1 border border-white/10">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setPreviewMode("popup")}
+                    className={`h-7 px-2.5 text-xs ${
+                      previewMode === "popup" ? "bg-gold text-navy font-semibold" : "text-white/70"
+                    }`}
+                  >
+                    Wishes Pop-up
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setPreviewMode("banner")}
+                    className={`h-7 px-2.5 text-xs ${
+                      previewMode === "banner" ? "bg-gold text-navy font-semibold" : "text-white/70"
+                    }`}
+                  >
+                    Top Banner
+                  </Button>
+                </div>
+                <div className="flex items-center gap-1 rounded-lg bg-slate-900 p-1 border border-white/10">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setPreviewDevice("desktop")}
+                    className={`h-7 px-2.5 text-xs ${
+                      previewDevice === "desktop" ? "bg-gold text-navy font-semibold" : "text-white/70"
+                    }`}
+                  >
+                    <Monitor className="h-3.5 w-3.5 mr-1" /> Desktop
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setPreviewDevice("mobile")}
+                    className={`h-7 px-2.5 text-xs ${
+                      previewDevice === "mobile" ? "bg-gold text-navy font-semibold" : "text-white/70"
+                    }`}
+                  >
+                    <Smartphone className="h-3.5 w-3.5 mr-1" /> Mobile
+                  </Button>
+                </div>
               </div>
             </CardHeader>
             <CardContent className="p-4 bg-[#060E1C]">
@@ -644,11 +674,17 @@ export default function AdminHolidayManagerPage() {
                   previewDevice === "mobile" ? "max-w-[375px]" : "w-full"
                 }`}
               >
-                <HolidayBannerView theme={previewThemePayload} previewViewport={previewDevice} />
-                <div className="bg-[#0A1F44] px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-xs text-white/70">
-                  <span className="font-bold text-white">YIF Capital</span>
-                  <span className="text-white/50">Navigation Bar (always unobstructed)</span>
-                </div>
+                {previewMode === "popup" ? (
+                  <HolidayWishesPopupView theme={previewThemePayload} isPreview />
+                ) : (
+                  <>
+                    <HolidayBannerView theme={previewThemePayload} previewViewport={previewDevice} />
+                    <div className="bg-[#0A1F44] px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-xs text-white/70">
+                      <span className="font-bold text-white">YIF Capital</span>
+                      <span className="text-white/50">Navigation Bar (always unobstructed)</span>
+                    </div>
+                  </>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -962,9 +998,10 @@ export default function AdminHolidayManagerPage() {
                   { key: "dashboard" as const, label: "Customer Dashboard & Markets" },
                   { key: "authPages" as const, label: "Login & Registration Pages" },
                   { key: "otherCustomerPages" as const, label: "Other Customer Pages (Courses, Experts)" },
-                  { key: "showBanner" as const, label: "Show Holiday Banner" },
+                  { key: "showWishPopup" as const, label: "Show Wishes Pop-up Modal" },
+                  { key: "showBanner" as const, label: "Show Top Holiday Banner" },
                   { key: "showHeaderGreeting" as const, label: "Show Header Greeting" },
-                  { key: "showFloatingDecorations" as const, label: "Show Floating Decorations" },
+                  { key: "showFloatingDecorations" as const, label: "Show Falling Ice & Floating Accents" },
                   { key: "showIcons" as const, label: "Show Decorative Icons" },
                   { key: "showBackgroundAccents" as const, label: "Show Background Accents" },
                 ].map((item) => (

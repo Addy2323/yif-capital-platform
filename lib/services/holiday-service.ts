@@ -59,6 +59,8 @@ export function normalizePlacement(raw: unknown): HolidayPlacementSettings {
         ? obj.otherCustomerPages
         : DEFAULT_HOLIDAY_PLACEMENT.otherCustomerPages,
     showBanner: typeof obj.showBanner === "boolean" ? obj.showBanner : DEFAULT_HOLIDAY_PLACEMENT.showBanner,
+    showWishPopup:
+      typeof obj.showWishPopup === "boolean" ? obj.showWishPopup : DEFAULT_HOLIDAY_PLACEMENT.showWishPopup,
     showFloatingDecorations:
       typeof obj.showFloatingDecorations === "boolean"
         ? obj.showFloatingDecorations

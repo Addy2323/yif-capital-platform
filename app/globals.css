@@ -429,6 +429,37 @@ header.sticky.top-0 {
   top: 0px;
 }
 
+/* Subtle Holiday Falling Ice / Snowflakes Animation */
+@keyframes yif-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 110vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-yif-snowfall {
+  animation-name: yif-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-yif-snowfall {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
 /* Enhanced hover effects */
 .hover-glow-gold:hover {
   box-shadow: 0 0 30px rgba(212, 160, 23, 0.2);
