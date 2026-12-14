@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 
-const DESKTOP_MEDIA_SRC = "/VIDEO/Santa_sliding_across_ice_landscape_3d6f5c05.gif"
-const MOBILE_VIDEO_SRC = "/VIDEO/Father_Christmas_sliding_on_ice_1e5bd23e.mp4"
+const DESKTOP_VIDEO_SRC = "/VIDEO/Father_Christmas_sliding_on_ice_1e5bd23e.mp4"
+const MOBILE_GIF_SRC = "/VIDEO/Santa_sliding_across_ice_landscape_3d6f5c05.gif"
 const STARTUP_DURATION_MS = 10_000
 
 export function StartupLoader() {
@@ -40,7 +40,7 @@ export function StartupLoader() {
   }, [isAdminRoute])
 
   useEffect(() => {
-    if (isDesktop === false && videoRef.current) {
+    if (isDesktop === true && videoRef.current) {
       videoRef.current.muted = true
       const playPromise = videoRef.current.play()
       if (playPromise && typeof playPromise.catch === "function") {
@@ -72,23 +72,23 @@ export function StartupLoader() {
       )}
     >
       {isDesktop === true && (
-        <img
-          src={DESKTOP_MEDIA_SRC}
-          alt="YIF Capital Merry Christmas"
+        <video
+          ref={videoRef}
+          src={DESKTOP_VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
           onError={() => setLoading(false)}
           className="h-full w-full object-contain"
         />
       )}
 
       {isDesktop === false && (
-        <video
-          ref={videoRef}
-          src={MOBILE_VIDEO_SRC}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+        <img
+          src={MOBILE_GIF_SRC}
+          alt="YIF Capital Merry Christmas"
           onError={() => setLoading(false)}
           className="h-full w-full object-contain"
         />
