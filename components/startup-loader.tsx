@@ -1,62 +1,27 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
+import Image from "next/image"
 import { cn } from "@/lib/utils"
 
-const DESKTOP_VIDEO_SRC = "/VIDEO/Father_Christmas_sliding_on_ice_1e5bd23e.mp4"
-const MOBILE_GIF_SRC = "/VIDEO/Santa_sliding_across_ice_landscape_3d6f5c05.gif"
-const STARTUP_DURATION_MS = 10_000
-
 export function StartupLoader() {
-  const pathname = usePathname() || "/"
-  const isAdminRoute = pathname.startsWith("/admin")
-
-  const [loading, setLoading] = useState(!isAdminRoute)
-  const [shouldRender, setShouldRender] = useState(!isAdminRoute)
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
-  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [shouldRender, setShouldRender] = useState(true)
 
   useEffect(() => {
-    if (isAdminRoute) {
-      setLoading(false)
-      setShouldRender(false)
-      return
-    }
-
-    const mq = window.matchMedia("(min-width: 768px)")
-    const updateViewport = () => setIsDesktop(mq.matches)
-    updateViewport()
-    mq.addEventListener("change", updateViewport)
-
     const timer = setTimeout(() => {
       setLoading(false)
-    }, STARTUP_DURATION_MS)
+    }, 1500)
 
-    return () => {
-      clearTimeout(timer)
-      mq.removeEventListener("change", updateViewport)
-    }
-  }, [isAdminRoute])
-
-  useEffect(() => {
-    if (isDesktop === true && videoRef.current) {
-      videoRef.current.muted = true
-      const playPromise = videoRef.current.play()
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Autoplay blocked by browser policy; 10s timer still completes cleanly
-        })
-      }
-    }
-  }, [isDesktop])
+    return () => clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     if (!loading) {
-      const fadeTimer = setTimeout(() => {
+      const timer = setTimeout(() => {
         setShouldRender(false)
       }, 500)
-      return () => clearTimeout(fadeTimer)
+      return () => clearTimeout(timer)
     }
   }, [loading])
 
@@ -64,55 +29,43 @@ export function StartupLoader() {
 
   return (
     <div
-      role="status"
-      aria-label="YIF Capital festive startup animation"
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#0A1F44] transition-opacity duration-500 ease-in-out overflow-hidden",
+        "fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-navy transition-opacity duration-500 ease-in-out",
         !loading ? "opacity-0 pointer-events-none" : "opacity-100"
       )}
     >
-      {isDesktop === true && (
-        <video
-          ref={videoRef}
-          src={DESKTOP_VIDEO_SRC}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onError={() => setLoading(false)}
-          className="h-full w-full object-contain"
-        />
-      )}
+      <div className="relative flex flex-col items-center">
+        {/* Animated Logo Container */}
+        <div className="relative h-24 w-24 md:h-32 md:w-32">
+          {/* Outer Rotating Ring */}
+          <div className="absolute inset-0 rounded-full border-4 border-gold/20 border-t-gold animate-spin" />
 
-      {isDesktop === false && (
-        <img
-          src={MOBILE_GIF_SRC}
-          alt="YIF Capital Merry Christmas"
-          onError={() => setLoading(false)}
-          className="h-full w-full object-contain"
-        />
-      )}
+          {/* Inner Pulsing Circle */}
+          <div className="absolute inset-2 rounded-full bg-navy flex items-center justify-center overflow-hidden border border-gold/10">
+            <Image
+              src="/logo.png"
+              alt="YIF Capital"
+              width={128}
+              height={128}
+              className="h-full w-full object-cover animate-pulse"
+              priority
+            />
+          </div>
+        </div>
 
-      {/* Subtle bottom progress bar (10s) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-white/10">
-        <div
-          className="h-full bg-[#D4A017]"
-          style={{
-            animation: `yif-startup-progress ${STARTUP_DURATION_MS}ms linear forwards`,
-          }}
-        />
+        {/* Brand Name */}
+        <div className="mt-8 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wider">
+            YIF <span className="text-gold">CAPITAL</span>
+          </h1>
+          <div className="mt-2 h-1 w-48 bg-white/10 rounded-full overflow-hidden">
+            <div className="h-full bg-gold animate-loading-bar" />
+          </div>
+          <p className="mt-4 text-white/50 text-sm font-medium uppercase tracking-[0.2em]">
+            Empowering Your Investments
+          </p>
+        </div>
       </div>
-
-      {/* Skip button for mobile & desktop convenience */}
-      <button
-        type="button"
-        onClick={() => setLoading(false)}
-        aria-label="Skip startup animation"
-        className="absolute bottom-5 right-5 z-10 rounded-full border border-[#D4A017]/60 bg-[#0A1F44]/85 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-[#D4A017] hover:text-[#0A1F44]"
-      >
-        Skip
-      </button>
     </div>
   )
 }
