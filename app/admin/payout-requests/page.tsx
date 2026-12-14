@@ -88,10 +88,11 @@ export default function AdminPayoutRequestsPage() {
         if (!actionDialog.request) return
         setProcessing(true)
         try {
+            const targetStatus = actionDialog.mode === "APPROVE" ? "APPROVED" : "REJECTED"
             const res = await fetch(`/api/admin/payout-requests/${actionDialog.request.id}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: actionDialog.mode, adminNote: adminNote || undefined }),
+                body: JSON.stringify({ status: targetStatus, adminNote: adminNote || undefined }),
             })
             if (!res.ok) {
                 const err = await res.json()
@@ -347,7 +348,7 @@ export default function AdminPayoutRequestsPage() {
                         </div>
                     </div>
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setActionDialog(d => ({ ...d, open: false }))} disabled={processing} className="border-white/10 bg-transparent text-white hover:bg-white/5">
+                        <Button variant="outline" onClick={() => setActionDialog(d => ({ ...d, open: false }))} disabled={processing}>
                             Cancel
                         </Button>
                         <Button

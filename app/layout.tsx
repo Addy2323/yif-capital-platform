@@ -13,6 +13,7 @@ import { PortfolioInsightPopup } from '@/components/insights/PortfolioInsightPop
 import { ThemeProvider } from '@/components/theme-provider'
 import { AppUpdateProvider } from '@/components/AppUpdateBanner'
 import { NavigationProgress } from '@/components/NavigationProgress'
+import { HolidayDecorations } from '@/components/holiday/HolidayDecorations'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"] });
@@ -137,6 +138,7 @@ export default function RootLayout({
             <AdminDataProvider>
               <SweetAlertProvider>
                 <AppUpdateProvider>
+                  <HolidayDecorations />
                   {children}
                 </AppUpdateProvider>
                 <Toaster

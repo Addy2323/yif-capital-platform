@@ -30,6 +30,7 @@ import {
     Award,
     Banknote,
     GraduationCap,
+    Sparkles,
 } from "lucide-react"
 
 interface NavItem {
@@ -53,6 +54,7 @@ const navigation: NavItem[] = [
     { name: "Access Logs", href: "/admin/access-logs", icon: ShieldAlert },
     { name: "Subscriptions", href: "/admin/subscriptions", icon: CreditCard },
     { name: "Bulk SMS", href: "/admin/bulk-sms", icon: MessageSquare },
+    { name: "Holiday & Seasonal Manager", href: "/admin/holiday-manager", icon: Sparkles },
     {
         name: "Content",
         icon: FileText,

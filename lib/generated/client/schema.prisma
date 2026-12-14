@@ -1421,3 +1421,74 @@ model TeachYifSmsConfig {
 
   @@map("teach_yif_sms_configs")
 }
+
+// ============================================
+// HOLIDAY & SEASONAL DECORATIONS MANAGEMENT
+// ============================================
+
+enum HolidayThemeStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model HolidayGlobalConfig {
+  id              String   @id @default("default")
+  isEnabled       Boolean  @default(false) @map("is_enabled")
+  activeThemeId   String?  @map("active_theme_id")
+  defaultTimezone String   @default("Africa/Dar_es_Salaam") @map("default_timezone")
+  updatedBy       String?  @map("updated_by")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("holiday_global_configs")
+}
+
+model HolidayTheme {
+  id               String             @id @default(uuid())
+  name             String
+  holidayKey       String             @map("holiday_key")
+  presetKey        String?            @map("preset_key")
+  status           HolidayThemeStatus @default(DRAFT)
+  title            String
+  greetingMessage  String             @map("greeting_message")
+  decorationStyle  String             @default("classic") @map("decoration_style")
+  colorScheme      Json               @map("color_scheme")
+  decorations      Json
+  placement        Json
+  desktopBannerUrl String?            @map("desktop_banner_url")
+  mobileBannerUrl  String?            @map("mobile_banner_url")
+  bannerAltText    String?            @map("banner_alt_text")
+  usePresetBanner  Boolean            @default(true) @map("use_preset_banner")
+  autoActivate     Boolean            @default(false) @map("auto_activate")
+  startAt          DateTime?          @map("start_at")
+  endAt            DateTime?          @map("end_at")
+  timezone         String             @default("Africa/Dar_es_Salaam")
+  createdBy        String?            @map("created_by")
+  updatedBy        String?            @map("updated_by")
+  publishedAt      DateTime?          @map("published_at")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+
+  auditLogs HolidayAuditLog[]
+
+  @@index([status])
+  @@index([holidayKey])
+  @@index([autoActivate, startAt, endAt])
+  @@map("holiday_themes")
+}
+
+model HolidayAuditLog {
+  id          String   @id @default(uuid())
+  themeId     String?  @map("theme_id")
+  adminUserId String   @map("admin_user_id")
+  action      String
+  summary     String
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  theme HolidayTheme? @relation(fields: [themeId], references: [id], onDelete: SetNull)
+
+  @@index([themeId])
+  @@index([createdAt])
+  @@map("holiday_audit_logs")
+}

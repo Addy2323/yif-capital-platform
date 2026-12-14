@@ -13,11 +13,19 @@ export async function PATCH(
 
     const { requestId } = await params
     const body = await req.json()
-    const { status, adminNote } = body
+    const { status: rawStatus, adminNote } = body
 
-    if (!["APPROVED", "REJECTED"].includes(status)) {
+    const normalizedStatus =
+      rawStatus === "APPROVE"
+        ? "APPROVED"
+        : rawStatus === "REJECT"
+          ? "REJECTED"
+          : rawStatus
+
+    if (normalizedStatus !== "APPROVED" && normalizedStatus !== "REJECTED") {
       return NextResponse.json({ error: "Status must be APPROVED or REJECTED" }, { status: 400 })
     }
+    const status = normalizedStatus
 
     const existing = await prisma.payoutRequest.findUnique({
       where: { id: requestId },

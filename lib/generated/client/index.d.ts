@@ -283,6 +283,21 @@ export type SmsTemplate = $Result.DefaultSelection<Prisma.$SmsTemplatePayload>
  * 
  */
 export type TeachYifSmsConfig = $Result.DefaultSelection<Prisma.$TeachYifSmsConfigPayload>
+/**
+ * Model HolidayGlobalConfig
+ * 
+ */
+export type HolidayGlobalConfig = $Result.DefaultSelection<Prisma.$HolidayGlobalConfigPayload>
+/**
+ * Model HolidayTheme
+ * 
+ */
+export type HolidayTheme = $Result.DefaultSelection<Prisma.$HolidayThemePayload>
+/**
+ * Model HolidayAuditLog
+ * 
+ */
+export type HolidayAuditLog = $Result.DefaultSelection<Prisma.$HolidayAuditLogPayload>
 
 /**
  * Enums
@@ -468,6 +483,15 @@ export const SmsNotificationType: {
 
 export type SmsNotificationType = (typeof SmsNotificationType)[keyof typeof SmsNotificationType]
 
+
+export const HolidayThemeStatus: {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type HolidayThemeStatus = (typeof HolidayThemeStatus)[keyof typeof HolidayThemeStatus]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -537,6 +561,10 @@ export const SmsNotificationStatus: typeof $Enums.SmsNotificationStatus
 export type SmsNotificationType = $Enums.SmsNotificationType
 
 export const SmsNotificationType: typeof $Enums.SmsNotificationType
+
+export type HolidayThemeStatus = $Enums.HolidayThemeStatus
+
+export const HolidayThemeStatus: typeof $Enums.HolidayThemeStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1195,6 +1223,36 @@ export class PrismaClient<
     * ```
     */
   get teachYifSmsConfig(): Prisma.TeachYifSmsConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.holidayGlobalConfig`: Exposes CRUD operations for the **HolidayGlobalConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HolidayGlobalConfigs
+    * const holidayGlobalConfigs = await prisma.holidayGlobalConfig.findMany()
+    * ```
+    */
+  get holidayGlobalConfig(): Prisma.HolidayGlobalConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.holidayTheme`: Exposes CRUD operations for the **HolidayTheme** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HolidayThemes
+    * const holidayThemes = await prisma.holidayTheme.findMany()
+    * ```
+    */
+  get holidayTheme(): Prisma.HolidayThemeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.holidayAuditLog`: Exposes CRUD operations for the **HolidayAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HolidayAuditLogs
+    * const holidayAuditLogs = await prisma.holidayAuditLog.findMany()
+    * ```
+    */
+  get holidayAuditLog(): Prisma.HolidayAuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1689,7 +1747,10 @@ export namespace Prisma {
     InstructorApplication: 'InstructorApplication',
     SmsNotificationLog: 'SmsNotificationLog',
     SmsTemplate: 'SmsTemplate',
-    TeachYifSmsConfig: 'TeachYifSmsConfig'
+    TeachYifSmsConfig: 'TeachYifSmsConfig',
+    HolidayGlobalConfig: 'HolidayGlobalConfig',
+    HolidayTheme: 'HolidayTheme',
+    HolidayAuditLog: 'HolidayAuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1708,7 +1769,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication" | "smsNotificationLog" | "smsTemplate" | "teachYifSmsConfig"
+      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication" | "smsNotificationLog" | "smsTemplate" | "teachYifSmsConfig" | "holidayGlobalConfig" | "holidayTheme" | "holidayAuditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5708,6 +5769,228 @@ export namespace Prisma {
           }
         }
       }
+      HolidayGlobalConfig: {
+        payload: Prisma.$HolidayGlobalConfigPayload<ExtArgs>
+        fields: Prisma.HolidayGlobalConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HolidayGlobalConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HolidayGlobalConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.HolidayGlobalConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HolidayGlobalConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          findMany: {
+            args: Prisma.HolidayGlobalConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>[]
+          }
+          create: {
+            args: Prisma.HolidayGlobalConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          createMany: {
+            args: Prisma.HolidayGlobalConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HolidayGlobalConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.HolidayGlobalConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          update: {
+            args: Prisma.HolidayGlobalConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.HolidayGlobalConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HolidayGlobalConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HolidayGlobalConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.HolidayGlobalConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayGlobalConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.HolidayGlobalConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHolidayGlobalConfig>
+          }
+          groupBy: {
+            args: Prisma.HolidayGlobalConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HolidayGlobalConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HolidayGlobalConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<HolidayGlobalConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      HolidayTheme: {
+        payload: Prisma.$HolidayThemePayload<ExtArgs>
+        fields: Prisma.HolidayThemeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HolidayThemeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HolidayThemeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          findFirst: {
+            args: Prisma.HolidayThemeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HolidayThemeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          findMany: {
+            args: Prisma.HolidayThemeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>[]
+          }
+          create: {
+            args: Prisma.HolidayThemeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          createMany: {
+            args: Prisma.HolidayThemeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HolidayThemeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>[]
+          }
+          delete: {
+            args: Prisma.HolidayThemeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          update: {
+            args: Prisma.HolidayThemeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          deleteMany: {
+            args: Prisma.HolidayThemeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HolidayThemeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HolidayThemeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>[]
+          }
+          upsert: {
+            args: Prisma.HolidayThemeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayThemePayload>
+          }
+          aggregate: {
+            args: Prisma.HolidayThemeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHolidayTheme>
+          }
+          groupBy: {
+            args: Prisma.HolidayThemeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HolidayThemeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HolidayThemeCountArgs<ExtArgs>
+            result: $Utils.Optional<HolidayThemeCountAggregateOutputType> | number
+          }
+        }
+      }
+      HolidayAuditLog: {
+        payload: Prisma.$HolidayAuditLogPayload<ExtArgs>
+        fields: Prisma.HolidayAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HolidayAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HolidayAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.HolidayAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HolidayAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.HolidayAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.HolidayAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.HolidayAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HolidayAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.HolidayAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          update: {
+            args: Prisma.HolidayAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.HolidayAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HolidayAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HolidayAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.HolidayAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.HolidayAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHolidayAuditLog>
+          }
+          groupBy: {
+            args: Prisma.HolidayAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HolidayAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HolidayAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<HolidayAuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5858,6 +6141,9 @@ export namespace Prisma {
     smsNotificationLog?: SmsNotificationLogOmit
     smsTemplate?: SmsTemplateOmit
     teachYifSmsConfig?: TeachYifSmsConfigOmit
+    holidayGlobalConfig?: HolidayGlobalConfigOmit
+    holidayTheme?: HolidayThemeOmit
+    holidayAuditLog?: HolidayAuditLogOmit
   }
 
   /* Types for Logging */
@@ -6746,6 +7032,37 @@ export namespace Prisma {
    */
   export type InstructorApplicationCountOutputTypeCountSmsNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SmsNotificationLogWhereInput
+  }
+
+
+  /**
+   * Count Type HolidayThemeCountOutputType
+   */
+
+  export type HolidayThemeCountOutputType = {
+    auditLogs: number
+  }
+
+  export type HolidayThemeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auditLogs?: boolean | HolidayThemeCountOutputTypeCountAuditLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * HolidayThemeCountOutputType without action
+   */
+  export type HolidayThemeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayThemeCountOutputType
+     */
+    select?: HolidayThemeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * HolidayThemeCountOutputType without action
+   */
+  export type HolidayThemeCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HolidayAuditLogWhereInput
   }
 
 
@@ -72359,6 +72676,3422 @@ export namespace Prisma {
 
 
   /**
+   * Model HolidayGlobalConfig
+   */
+
+  export type AggregateHolidayGlobalConfig = {
+    _count: HolidayGlobalConfigCountAggregateOutputType | null
+    _min: HolidayGlobalConfigMinAggregateOutputType | null
+    _max: HolidayGlobalConfigMaxAggregateOutputType | null
+  }
+
+  export type HolidayGlobalConfigMinAggregateOutputType = {
+    id: string | null
+    isEnabled: boolean | null
+    activeThemeId: string | null
+    defaultTimezone: string | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HolidayGlobalConfigMaxAggregateOutputType = {
+    id: string | null
+    isEnabled: boolean | null
+    activeThemeId: string | null
+    defaultTimezone: string | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HolidayGlobalConfigCountAggregateOutputType = {
+    id: number
+    isEnabled: number
+    activeThemeId: number
+    defaultTimezone: number
+    updatedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HolidayGlobalConfigMinAggregateInputType = {
+    id?: true
+    isEnabled?: true
+    activeThemeId?: true
+    defaultTimezone?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HolidayGlobalConfigMaxAggregateInputType = {
+    id?: true
+    isEnabled?: true
+    activeThemeId?: true
+    defaultTimezone?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HolidayGlobalConfigCountAggregateInputType = {
+    id?: true
+    isEnabled?: true
+    activeThemeId?: true
+    defaultTimezone?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HolidayGlobalConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayGlobalConfig to aggregate.
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayGlobalConfigs to fetch.
+     */
+    orderBy?: HolidayGlobalConfigOrderByWithRelationInput | HolidayGlobalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HolidayGlobalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayGlobalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayGlobalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HolidayGlobalConfigs
+    **/
+    _count?: true | HolidayGlobalConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HolidayGlobalConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HolidayGlobalConfigMaxAggregateInputType
+  }
+
+  export type GetHolidayGlobalConfigAggregateType<T extends HolidayGlobalConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateHolidayGlobalConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHolidayGlobalConfig[P]>
+      : GetScalarType<T[P], AggregateHolidayGlobalConfig[P]>
+  }
+
+
+
+
+  export type HolidayGlobalConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HolidayGlobalConfigWhereInput
+    orderBy?: HolidayGlobalConfigOrderByWithAggregationInput | HolidayGlobalConfigOrderByWithAggregationInput[]
+    by: HolidayGlobalConfigScalarFieldEnum[] | HolidayGlobalConfigScalarFieldEnum
+    having?: HolidayGlobalConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HolidayGlobalConfigCountAggregateInputType | true
+    _min?: HolidayGlobalConfigMinAggregateInputType
+    _max?: HolidayGlobalConfigMaxAggregateInputType
+  }
+
+  export type HolidayGlobalConfigGroupByOutputType = {
+    id: string
+    isEnabled: boolean
+    activeThemeId: string | null
+    defaultTimezone: string
+    updatedBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: HolidayGlobalConfigCountAggregateOutputType | null
+    _min: HolidayGlobalConfigMinAggregateOutputType | null
+    _max: HolidayGlobalConfigMaxAggregateOutputType | null
+  }
+
+  type GetHolidayGlobalConfigGroupByPayload<T extends HolidayGlobalConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HolidayGlobalConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HolidayGlobalConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HolidayGlobalConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], HolidayGlobalConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HolidayGlobalConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    isEnabled?: boolean
+    activeThemeId?: boolean
+    defaultTimezone?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["holidayGlobalConfig"]>
+
+  export type HolidayGlobalConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    isEnabled?: boolean
+    activeThemeId?: boolean
+    defaultTimezone?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["holidayGlobalConfig"]>
+
+  export type HolidayGlobalConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    isEnabled?: boolean
+    activeThemeId?: boolean
+    defaultTimezone?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["holidayGlobalConfig"]>
+
+  export type HolidayGlobalConfigSelectScalar = {
+    id?: boolean
+    isEnabled?: boolean
+    activeThemeId?: boolean
+    defaultTimezone?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HolidayGlobalConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "isEnabled" | "activeThemeId" | "defaultTimezone" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["holidayGlobalConfig"]>
+
+  export type $HolidayGlobalConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HolidayGlobalConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      isEnabled: boolean
+      activeThemeId: string | null
+      defaultTimezone: string
+      updatedBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["holidayGlobalConfig"]>
+    composites: {}
+  }
+
+  type HolidayGlobalConfigGetPayload<S extends boolean | null | undefined | HolidayGlobalConfigDefaultArgs> = $Result.GetResult<Prisma.$HolidayGlobalConfigPayload, S>
+
+  type HolidayGlobalConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HolidayGlobalConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HolidayGlobalConfigCountAggregateInputType | true
+    }
+
+  export interface HolidayGlobalConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HolidayGlobalConfig'], meta: { name: 'HolidayGlobalConfig' } }
+    /**
+     * Find zero or one HolidayGlobalConfig that matches the filter.
+     * @param {HolidayGlobalConfigFindUniqueArgs} args - Arguments to find a HolidayGlobalConfig
+     * @example
+     * // Get one HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HolidayGlobalConfigFindUniqueArgs>(args: SelectSubset<T, HolidayGlobalConfigFindUniqueArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HolidayGlobalConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HolidayGlobalConfigFindUniqueOrThrowArgs} args - Arguments to find a HolidayGlobalConfig
+     * @example
+     * // Get one HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HolidayGlobalConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, HolidayGlobalConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayGlobalConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigFindFirstArgs} args - Arguments to find a HolidayGlobalConfig
+     * @example
+     * // Get one HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HolidayGlobalConfigFindFirstArgs>(args?: SelectSubset<T, HolidayGlobalConfigFindFirstArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayGlobalConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigFindFirstOrThrowArgs} args - Arguments to find a HolidayGlobalConfig
+     * @example
+     * // Get one HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HolidayGlobalConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, HolidayGlobalConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HolidayGlobalConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HolidayGlobalConfigs
+     * const holidayGlobalConfigs = await prisma.holidayGlobalConfig.findMany()
+     * 
+     * // Get first 10 HolidayGlobalConfigs
+     * const holidayGlobalConfigs = await prisma.holidayGlobalConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const holidayGlobalConfigWithIdOnly = await prisma.holidayGlobalConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HolidayGlobalConfigFindManyArgs>(args?: SelectSubset<T, HolidayGlobalConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HolidayGlobalConfig.
+     * @param {HolidayGlobalConfigCreateArgs} args - Arguments to create a HolidayGlobalConfig.
+     * @example
+     * // Create one HolidayGlobalConfig
+     * const HolidayGlobalConfig = await prisma.holidayGlobalConfig.create({
+     *   data: {
+     *     // ... data to create a HolidayGlobalConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends HolidayGlobalConfigCreateArgs>(args: SelectSubset<T, HolidayGlobalConfigCreateArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HolidayGlobalConfigs.
+     * @param {HolidayGlobalConfigCreateManyArgs} args - Arguments to create many HolidayGlobalConfigs.
+     * @example
+     * // Create many HolidayGlobalConfigs
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HolidayGlobalConfigCreateManyArgs>(args?: SelectSubset<T, HolidayGlobalConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HolidayGlobalConfigs and returns the data saved in the database.
+     * @param {HolidayGlobalConfigCreateManyAndReturnArgs} args - Arguments to create many HolidayGlobalConfigs.
+     * @example
+     * // Create many HolidayGlobalConfigs
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HolidayGlobalConfigs and only return the `id`
+     * const holidayGlobalConfigWithIdOnly = await prisma.holidayGlobalConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HolidayGlobalConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, HolidayGlobalConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HolidayGlobalConfig.
+     * @param {HolidayGlobalConfigDeleteArgs} args - Arguments to delete one HolidayGlobalConfig.
+     * @example
+     * // Delete one HolidayGlobalConfig
+     * const HolidayGlobalConfig = await prisma.holidayGlobalConfig.delete({
+     *   where: {
+     *     // ... filter to delete one HolidayGlobalConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HolidayGlobalConfigDeleteArgs>(args: SelectSubset<T, HolidayGlobalConfigDeleteArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HolidayGlobalConfig.
+     * @param {HolidayGlobalConfigUpdateArgs} args - Arguments to update one HolidayGlobalConfig.
+     * @example
+     * // Update one HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HolidayGlobalConfigUpdateArgs>(args: SelectSubset<T, HolidayGlobalConfigUpdateArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HolidayGlobalConfigs.
+     * @param {HolidayGlobalConfigDeleteManyArgs} args - Arguments to filter HolidayGlobalConfigs to delete.
+     * @example
+     * // Delete a few HolidayGlobalConfigs
+     * const { count } = await prisma.holidayGlobalConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HolidayGlobalConfigDeleteManyArgs>(args?: SelectSubset<T, HolidayGlobalConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayGlobalConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HolidayGlobalConfigs
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HolidayGlobalConfigUpdateManyArgs>(args: SelectSubset<T, HolidayGlobalConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayGlobalConfigs and returns the data updated in the database.
+     * @param {HolidayGlobalConfigUpdateManyAndReturnArgs} args - Arguments to update many HolidayGlobalConfigs.
+     * @example
+     * // Update many HolidayGlobalConfigs
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HolidayGlobalConfigs and only return the `id`
+     * const holidayGlobalConfigWithIdOnly = await prisma.holidayGlobalConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HolidayGlobalConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, HolidayGlobalConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HolidayGlobalConfig.
+     * @param {HolidayGlobalConfigUpsertArgs} args - Arguments to update or create a HolidayGlobalConfig.
+     * @example
+     * // Update or create a HolidayGlobalConfig
+     * const holidayGlobalConfig = await prisma.holidayGlobalConfig.upsert({
+     *   create: {
+     *     // ... data to create a HolidayGlobalConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HolidayGlobalConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HolidayGlobalConfigUpsertArgs>(args: SelectSubset<T, HolidayGlobalConfigUpsertArgs<ExtArgs>>): Prisma__HolidayGlobalConfigClient<$Result.GetResult<Prisma.$HolidayGlobalConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HolidayGlobalConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigCountArgs} args - Arguments to filter HolidayGlobalConfigs to count.
+     * @example
+     * // Count the number of HolidayGlobalConfigs
+     * const count = await prisma.holidayGlobalConfig.count({
+     *   where: {
+     *     // ... the filter for the HolidayGlobalConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends HolidayGlobalConfigCountArgs>(
+      args?: Subset<T, HolidayGlobalConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HolidayGlobalConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HolidayGlobalConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HolidayGlobalConfigAggregateArgs>(args: Subset<T, HolidayGlobalConfigAggregateArgs>): Prisma.PrismaPromise<GetHolidayGlobalConfigAggregateType<T>>
+
+    /**
+     * Group by HolidayGlobalConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGlobalConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HolidayGlobalConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HolidayGlobalConfigGroupByArgs['orderBy'] }
+        : { orderBy?: HolidayGlobalConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HolidayGlobalConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHolidayGlobalConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HolidayGlobalConfig model
+   */
+  readonly fields: HolidayGlobalConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HolidayGlobalConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HolidayGlobalConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HolidayGlobalConfig model
+   */
+  interface HolidayGlobalConfigFieldRefs {
+    readonly id: FieldRef<"HolidayGlobalConfig", 'String'>
+    readonly isEnabled: FieldRef<"HolidayGlobalConfig", 'Boolean'>
+    readonly activeThemeId: FieldRef<"HolidayGlobalConfig", 'String'>
+    readonly defaultTimezone: FieldRef<"HolidayGlobalConfig", 'String'>
+    readonly updatedBy: FieldRef<"HolidayGlobalConfig", 'String'>
+    readonly createdAt: FieldRef<"HolidayGlobalConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"HolidayGlobalConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HolidayGlobalConfig findUnique
+   */
+  export type HolidayGlobalConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which HolidayGlobalConfig to fetch.
+     */
+    where: HolidayGlobalConfigWhereUniqueInput
+  }
+
+  /**
+   * HolidayGlobalConfig findUniqueOrThrow
+   */
+  export type HolidayGlobalConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which HolidayGlobalConfig to fetch.
+     */
+    where: HolidayGlobalConfigWhereUniqueInput
+  }
+
+  /**
+   * HolidayGlobalConfig findFirst
+   */
+  export type HolidayGlobalConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which HolidayGlobalConfig to fetch.
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayGlobalConfigs to fetch.
+     */
+    orderBy?: HolidayGlobalConfigOrderByWithRelationInput | HolidayGlobalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayGlobalConfigs.
+     */
+    cursor?: HolidayGlobalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayGlobalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayGlobalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayGlobalConfigs.
+     */
+    distinct?: HolidayGlobalConfigScalarFieldEnum | HolidayGlobalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayGlobalConfig findFirstOrThrow
+   */
+  export type HolidayGlobalConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which HolidayGlobalConfig to fetch.
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayGlobalConfigs to fetch.
+     */
+    orderBy?: HolidayGlobalConfigOrderByWithRelationInput | HolidayGlobalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayGlobalConfigs.
+     */
+    cursor?: HolidayGlobalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayGlobalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayGlobalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayGlobalConfigs.
+     */
+    distinct?: HolidayGlobalConfigScalarFieldEnum | HolidayGlobalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayGlobalConfig findMany
+   */
+  export type HolidayGlobalConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which HolidayGlobalConfigs to fetch.
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayGlobalConfigs to fetch.
+     */
+    orderBy?: HolidayGlobalConfigOrderByWithRelationInput | HolidayGlobalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HolidayGlobalConfigs.
+     */
+    cursor?: HolidayGlobalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayGlobalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayGlobalConfigs.
+     */
+    skip?: number
+    distinct?: HolidayGlobalConfigScalarFieldEnum | HolidayGlobalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayGlobalConfig create
+   */
+  export type HolidayGlobalConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to create a HolidayGlobalConfig.
+     */
+    data: XOR<HolidayGlobalConfigCreateInput, HolidayGlobalConfigUncheckedCreateInput>
+  }
+
+  /**
+   * HolidayGlobalConfig createMany
+   */
+  export type HolidayGlobalConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HolidayGlobalConfigs.
+     */
+    data: HolidayGlobalConfigCreateManyInput | HolidayGlobalConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HolidayGlobalConfig createManyAndReturn
+   */
+  export type HolidayGlobalConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many HolidayGlobalConfigs.
+     */
+    data: HolidayGlobalConfigCreateManyInput | HolidayGlobalConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HolidayGlobalConfig update
+   */
+  export type HolidayGlobalConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to update a HolidayGlobalConfig.
+     */
+    data: XOR<HolidayGlobalConfigUpdateInput, HolidayGlobalConfigUncheckedUpdateInput>
+    /**
+     * Choose, which HolidayGlobalConfig to update.
+     */
+    where: HolidayGlobalConfigWhereUniqueInput
+  }
+
+  /**
+   * HolidayGlobalConfig updateMany
+   */
+  export type HolidayGlobalConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HolidayGlobalConfigs.
+     */
+    data: XOR<HolidayGlobalConfigUpdateManyMutationInput, HolidayGlobalConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayGlobalConfigs to update
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * Limit how many HolidayGlobalConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayGlobalConfig updateManyAndReturn
+   */
+  export type HolidayGlobalConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update HolidayGlobalConfigs.
+     */
+    data: XOR<HolidayGlobalConfigUpdateManyMutationInput, HolidayGlobalConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayGlobalConfigs to update
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * Limit how many HolidayGlobalConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayGlobalConfig upsert
+   */
+  export type HolidayGlobalConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * The filter to search for the HolidayGlobalConfig to update in case it exists.
+     */
+    where: HolidayGlobalConfigWhereUniqueInput
+    /**
+     * In case the HolidayGlobalConfig found by the `where` argument doesn't exist, create a new HolidayGlobalConfig with this data.
+     */
+    create: XOR<HolidayGlobalConfigCreateInput, HolidayGlobalConfigUncheckedCreateInput>
+    /**
+     * In case the HolidayGlobalConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HolidayGlobalConfigUpdateInput, HolidayGlobalConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * HolidayGlobalConfig delete
+   */
+  export type HolidayGlobalConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+    /**
+     * Filter which HolidayGlobalConfig to delete.
+     */
+    where: HolidayGlobalConfigWhereUniqueInput
+  }
+
+  /**
+   * HolidayGlobalConfig deleteMany
+   */
+  export type HolidayGlobalConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayGlobalConfigs to delete
+     */
+    where?: HolidayGlobalConfigWhereInput
+    /**
+     * Limit how many HolidayGlobalConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayGlobalConfig without action
+   */
+  export type HolidayGlobalConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayGlobalConfig
+     */
+    select?: HolidayGlobalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayGlobalConfig
+     */
+    omit?: HolidayGlobalConfigOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HolidayTheme
+   */
+
+  export type AggregateHolidayTheme = {
+    _count: HolidayThemeCountAggregateOutputType | null
+    _min: HolidayThemeMinAggregateOutputType | null
+    _max: HolidayThemeMaxAggregateOutputType | null
+  }
+
+  export type HolidayThemeMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    holidayKey: string | null
+    presetKey: string | null
+    status: $Enums.HolidayThemeStatus | null
+    title: string | null
+    greetingMessage: string | null
+    decorationStyle: string | null
+    desktopBannerUrl: string | null
+    mobileBannerUrl: string | null
+    bannerAltText: string | null
+    usePresetBanner: boolean | null
+    autoActivate: boolean | null
+    startAt: Date | null
+    endAt: Date | null
+    timezone: string | null
+    createdBy: string | null
+    updatedBy: string | null
+    publishedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HolidayThemeMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    holidayKey: string | null
+    presetKey: string | null
+    status: $Enums.HolidayThemeStatus | null
+    title: string | null
+    greetingMessage: string | null
+    decorationStyle: string | null
+    desktopBannerUrl: string | null
+    mobileBannerUrl: string | null
+    bannerAltText: string | null
+    usePresetBanner: boolean | null
+    autoActivate: boolean | null
+    startAt: Date | null
+    endAt: Date | null
+    timezone: string | null
+    createdBy: string | null
+    updatedBy: string | null
+    publishedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HolidayThemeCountAggregateOutputType = {
+    id: number
+    name: number
+    holidayKey: number
+    presetKey: number
+    status: number
+    title: number
+    greetingMessage: number
+    decorationStyle: number
+    colorScheme: number
+    decorations: number
+    placement: number
+    desktopBannerUrl: number
+    mobileBannerUrl: number
+    bannerAltText: number
+    usePresetBanner: number
+    autoActivate: number
+    startAt: number
+    endAt: number
+    timezone: number
+    createdBy: number
+    updatedBy: number
+    publishedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HolidayThemeMinAggregateInputType = {
+    id?: true
+    name?: true
+    holidayKey?: true
+    presetKey?: true
+    status?: true
+    title?: true
+    greetingMessage?: true
+    decorationStyle?: true
+    desktopBannerUrl?: true
+    mobileBannerUrl?: true
+    bannerAltText?: true
+    usePresetBanner?: true
+    autoActivate?: true
+    startAt?: true
+    endAt?: true
+    timezone?: true
+    createdBy?: true
+    updatedBy?: true
+    publishedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HolidayThemeMaxAggregateInputType = {
+    id?: true
+    name?: true
+    holidayKey?: true
+    presetKey?: true
+    status?: true
+    title?: true
+    greetingMessage?: true
+    decorationStyle?: true
+    desktopBannerUrl?: true
+    mobileBannerUrl?: true
+    bannerAltText?: true
+    usePresetBanner?: true
+    autoActivate?: true
+    startAt?: true
+    endAt?: true
+    timezone?: true
+    createdBy?: true
+    updatedBy?: true
+    publishedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HolidayThemeCountAggregateInputType = {
+    id?: true
+    name?: true
+    holidayKey?: true
+    presetKey?: true
+    status?: true
+    title?: true
+    greetingMessage?: true
+    decorationStyle?: true
+    colorScheme?: true
+    decorations?: true
+    placement?: true
+    desktopBannerUrl?: true
+    mobileBannerUrl?: true
+    bannerAltText?: true
+    usePresetBanner?: true
+    autoActivate?: true
+    startAt?: true
+    endAt?: true
+    timezone?: true
+    createdBy?: true
+    updatedBy?: true
+    publishedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HolidayThemeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayTheme to aggregate.
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayThemes to fetch.
+     */
+    orderBy?: HolidayThemeOrderByWithRelationInput | HolidayThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HolidayThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HolidayThemes
+    **/
+    _count?: true | HolidayThemeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HolidayThemeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HolidayThemeMaxAggregateInputType
+  }
+
+  export type GetHolidayThemeAggregateType<T extends HolidayThemeAggregateArgs> = {
+        [P in keyof T & keyof AggregateHolidayTheme]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHolidayTheme[P]>
+      : GetScalarType<T[P], AggregateHolidayTheme[P]>
+  }
+
+
+
+
+  export type HolidayThemeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HolidayThemeWhereInput
+    orderBy?: HolidayThemeOrderByWithAggregationInput | HolidayThemeOrderByWithAggregationInput[]
+    by: HolidayThemeScalarFieldEnum[] | HolidayThemeScalarFieldEnum
+    having?: HolidayThemeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HolidayThemeCountAggregateInputType | true
+    _min?: HolidayThemeMinAggregateInputType
+    _max?: HolidayThemeMaxAggregateInputType
+  }
+
+  export type HolidayThemeGroupByOutputType = {
+    id: string
+    name: string
+    holidayKey: string
+    presetKey: string | null
+    status: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle: string
+    colorScheme: JsonValue
+    decorations: JsonValue
+    placement: JsonValue
+    desktopBannerUrl: string | null
+    mobileBannerUrl: string | null
+    bannerAltText: string | null
+    usePresetBanner: boolean
+    autoActivate: boolean
+    startAt: Date | null
+    endAt: Date | null
+    timezone: string
+    createdBy: string | null
+    updatedBy: string | null
+    publishedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: HolidayThemeCountAggregateOutputType | null
+    _min: HolidayThemeMinAggregateOutputType | null
+    _max: HolidayThemeMaxAggregateOutputType | null
+  }
+
+  type GetHolidayThemeGroupByPayload<T extends HolidayThemeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HolidayThemeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HolidayThemeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HolidayThemeGroupByOutputType[P]>
+            : GetScalarType<T[P], HolidayThemeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HolidayThemeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    holidayKey?: boolean
+    presetKey?: boolean
+    status?: boolean
+    title?: boolean
+    greetingMessage?: boolean
+    decorationStyle?: boolean
+    colorScheme?: boolean
+    decorations?: boolean
+    placement?: boolean
+    desktopBannerUrl?: boolean
+    mobileBannerUrl?: boolean
+    bannerAltText?: boolean
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: boolean
+    endAt?: boolean
+    timezone?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    auditLogs?: boolean | HolidayTheme$auditLogsArgs<ExtArgs>
+    _count?: boolean | HolidayThemeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["holidayTheme"]>
+
+  export type HolidayThemeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    holidayKey?: boolean
+    presetKey?: boolean
+    status?: boolean
+    title?: boolean
+    greetingMessage?: boolean
+    decorationStyle?: boolean
+    colorScheme?: boolean
+    decorations?: boolean
+    placement?: boolean
+    desktopBannerUrl?: boolean
+    mobileBannerUrl?: boolean
+    bannerAltText?: boolean
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: boolean
+    endAt?: boolean
+    timezone?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["holidayTheme"]>
+
+  export type HolidayThemeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    holidayKey?: boolean
+    presetKey?: boolean
+    status?: boolean
+    title?: boolean
+    greetingMessage?: boolean
+    decorationStyle?: boolean
+    colorScheme?: boolean
+    decorations?: boolean
+    placement?: boolean
+    desktopBannerUrl?: boolean
+    mobileBannerUrl?: boolean
+    bannerAltText?: boolean
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: boolean
+    endAt?: boolean
+    timezone?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["holidayTheme"]>
+
+  export type HolidayThemeSelectScalar = {
+    id?: boolean
+    name?: boolean
+    holidayKey?: boolean
+    presetKey?: boolean
+    status?: boolean
+    title?: boolean
+    greetingMessage?: boolean
+    decorationStyle?: boolean
+    colorScheme?: boolean
+    decorations?: boolean
+    placement?: boolean
+    desktopBannerUrl?: boolean
+    mobileBannerUrl?: boolean
+    bannerAltText?: boolean
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: boolean
+    endAt?: boolean
+    timezone?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    publishedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HolidayThemeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "holidayKey" | "presetKey" | "status" | "title" | "greetingMessage" | "decorationStyle" | "colorScheme" | "decorations" | "placement" | "desktopBannerUrl" | "mobileBannerUrl" | "bannerAltText" | "usePresetBanner" | "autoActivate" | "startAt" | "endAt" | "timezone" | "createdBy" | "updatedBy" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["holidayTheme"]>
+  export type HolidayThemeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auditLogs?: boolean | HolidayTheme$auditLogsArgs<ExtArgs>
+    _count?: boolean | HolidayThemeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type HolidayThemeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type HolidayThemeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $HolidayThemePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HolidayTheme"
+    objects: {
+      auditLogs: Prisma.$HolidayAuditLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      holidayKey: string
+      presetKey: string | null
+      status: $Enums.HolidayThemeStatus
+      title: string
+      greetingMessage: string
+      decorationStyle: string
+      colorScheme: Prisma.JsonValue
+      decorations: Prisma.JsonValue
+      placement: Prisma.JsonValue
+      desktopBannerUrl: string | null
+      mobileBannerUrl: string | null
+      bannerAltText: string | null
+      usePresetBanner: boolean
+      autoActivate: boolean
+      startAt: Date | null
+      endAt: Date | null
+      timezone: string
+      createdBy: string | null
+      updatedBy: string | null
+      publishedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["holidayTheme"]>
+    composites: {}
+  }
+
+  type HolidayThemeGetPayload<S extends boolean | null | undefined | HolidayThemeDefaultArgs> = $Result.GetResult<Prisma.$HolidayThemePayload, S>
+
+  type HolidayThemeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HolidayThemeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HolidayThemeCountAggregateInputType | true
+    }
+
+  export interface HolidayThemeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HolidayTheme'], meta: { name: 'HolidayTheme' } }
+    /**
+     * Find zero or one HolidayTheme that matches the filter.
+     * @param {HolidayThemeFindUniqueArgs} args - Arguments to find a HolidayTheme
+     * @example
+     * // Get one HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HolidayThemeFindUniqueArgs>(args: SelectSubset<T, HolidayThemeFindUniqueArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HolidayTheme that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HolidayThemeFindUniqueOrThrowArgs} args - Arguments to find a HolidayTheme
+     * @example
+     * // Get one HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HolidayThemeFindUniqueOrThrowArgs>(args: SelectSubset<T, HolidayThemeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayTheme that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeFindFirstArgs} args - Arguments to find a HolidayTheme
+     * @example
+     * // Get one HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HolidayThemeFindFirstArgs>(args?: SelectSubset<T, HolidayThemeFindFirstArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayTheme that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeFindFirstOrThrowArgs} args - Arguments to find a HolidayTheme
+     * @example
+     * // Get one HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HolidayThemeFindFirstOrThrowArgs>(args?: SelectSubset<T, HolidayThemeFindFirstOrThrowArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HolidayThemes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HolidayThemes
+     * const holidayThemes = await prisma.holidayTheme.findMany()
+     * 
+     * // Get first 10 HolidayThemes
+     * const holidayThemes = await prisma.holidayTheme.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const holidayThemeWithIdOnly = await prisma.holidayTheme.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HolidayThemeFindManyArgs>(args?: SelectSubset<T, HolidayThemeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HolidayTheme.
+     * @param {HolidayThemeCreateArgs} args - Arguments to create a HolidayTheme.
+     * @example
+     * // Create one HolidayTheme
+     * const HolidayTheme = await prisma.holidayTheme.create({
+     *   data: {
+     *     // ... data to create a HolidayTheme
+     *   }
+     * })
+     * 
+     */
+    create<T extends HolidayThemeCreateArgs>(args: SelectSubset<T, HolidayThemeCreateArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HolidayThemes.
+     * @param {HolidayThemeCreateManyArgs} args - Arguments to create many HolidayThemes.
+     * @example
+     * // Create many HolidayThemes
+     * const holidayTheme = await prisma.holidayTheme.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HolidayThemeCreateManyArgs>(args?: SelectSubset<T, HolidayThemeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HolidayThemes and returns the data saved in the database.
+     * @param {HolidayThemeCreateManyAndReturnArgs} args - Arguments to create many HolidayThemes.
+     * @example
+     * // Create many HolidayThemes
+     * const holidayTheme = await prisma.holidayTheme.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HolidayThemes and only return the `id`
+     * const holidayThemeWithIdOnly = await prisma.holidayTheme.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HolidayThemeCreateManyAndReturnArgs>(args?: SelectSubset<T, HolidayThemeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HolidayTheme.
+     * @param {HolidayThemeDeleteArgs} args - Arguments to delete one HolidayTheme.
+     * @example
+     * // Delete one HolidayTheme
+     * const HolidayTheme = await prisma.holidayTheme.delete({
+     *   where: {
+     *     // ... filter to delete one HolidayTheme
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HolidayThemeDeleteArgs>(args: SelectSubset<T, HolidayThemeDeleteArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HolidayTheme.
+     * @param {HolidayThemeUpdateArgs} args - Arguments to update one HolidayTheme.
+     * @example
+     * // Update one HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HolidayThemeUpdateArgs>(args: SelectSubset<T, HolidayThemeUpdateArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HolidayThemes.
+     * @param {HolidayThemeDeleteManyArgs} args - Arguments to filter HolidayThemes to delete.
+     * @example
+     * // Delete a few HolidayThemes
+     * const { count } = await prisma.holidayTheme.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HolidayThemeDeleteManyArgs>(args?: SelectSubset<T, HolidayThemeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayThemes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HolidayThemes
+     * const holidayTheme = await prisma.holidayTheme.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HolidayThemeUpdateManyArgs>(args: SelectSubset<T, HolidayThemeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayThemes and returns the data updated in the database.
+     * @param {HolidayThemeUpdateManyAndReturnArgs} args - Arguments to update many HolidayThemes.
+     * @example
+     * // Update many HolidayThemes
+     * const holidayTheme = await prisma.holidayTheme.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HolidayThemes and only return the `id`
+     * const holidayThemeWithIdOnly = await prisma.holidayTheme.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HolidayThemeUpdateManyAndReturnArgs>(args: SelectSubset<T, HolidayThemeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HolidayTheme.
+     * @param {HolidayThemeUpsertArgs} args - Arguments to update or create a HolidayTheme.
+     * @example
+     * // Update or create a HolidayTheme
+     * const holidayTheme = await prisma.holidayTheme.upsert({
+     *   create: {
+     *     // ... data to create a HolidayTheme
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HolidayTheme we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HolidayThemeUpsertArgs>(args: SelectSubset<T, HolidayThemeUpsertArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HolidayThemes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeCountArgs} args - Arguments to filter HolidayThemes to count.
+     * @example
+     * // Count the number of HolidayThemes
+     * const count = await prisma.holidayTheme.count({
+     *   where: {
+     *     // ... the filter for the HolidayThemes we want to count
+     *   }
+     * })
+    **/
+    count<T extends HolidayThemeCountArgs>(
+      args?: Subset<T, HolidayThemeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HolidayThemeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HolidayTheme.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HolidayThemeAggregateArgs>(args: Subset<T, HolidayThemeAggregateArgs>): Prisma.PrismaPromise<GetHolidayThemeAggregateType<T>>
+
+    /**
+     * Group by HolidayTheme.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayThemeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HolidayThemeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HolidayThemeGroupByArgs['orderBy'] }
+        : { orderBy?: HolidayThemeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HolidayThemeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHolidayThemeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HolidayTheme model
+   */
+  readonly fields: HolidayThemeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HolidayTheme.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HolidayThemeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    auditLogs<T extends HolidayTheme$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, HolidayTheme$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HolidayTheme model
+   */
+  interface HolidayThemeFieldRefs {
+    readonly id: FieldRef<"HolidayTheme", 'String'>
+    readonly name: FieldRef<"HolidayTheme", 'String'>
+    readonly holidayKey: FieldRef<"HolidayTheme", 'String'>
+    readonly presetKey: FieldRef<"HolidayTheme", 'String'>
+    readonly status: FieldRef<"HolidayTheme", 'HolidayThemeStatus'>
+    readonly title: FieldRef<"HolidayTheme", 'String'>
+    readonly greetingMessage: FieldRef<"HolidayTheme", 'String'>
+    readonly decorationStyle: FieldRef<"HolidayTheme", 'String'>
+    readonly colorScheme: FieldRef<"HolidayTheme", 'Json'>
+    readonly decorations: FieldRef<"HolidayTheme", 'Json'>
+    readonly placement: FieldRef<"HolidayTheme", 'Json'>
+    readonly desktopBannerUrl: FieldRef<"HolidayTheme", 'String'>
+    readonly mobileBannerUrl: FieldRef<"HolidayTheme", 'String'>
+    readonly bannerAltText: FieldRef<"HolidayTheme", 'String'>
+    readonly usePresetBanner: FieldRef<"HolidayTheme", 'Boolean'>
+    readonly autoActivate: FieldRef<"HolidayTheme", 'Boolean'>
+    readonly startAt: FieldRef<"HolidayTheme", 'DateTime'>
+    readonly endAt: FieldRef<"HolidayTheme", 'DateTime'>
+    readonly timezone: FieldRef<"HolidayTheme", 'String'>
+    readonly createdBy: FieldRef<"HolidayTheme", 'String'>
+    readonly updatedBy: FieldRef<"HolidayTheme", 'String'>
+    readonly publishedAt: FieldRef<"HolidayTheme", 'DateTime'>
+    readonly createdAt: FieldRef<"HolidayTheme", 'DateTime'>
+    readonly updatedAt: FieldRef<"HolidayTheme", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HolidayTheme findUnique
+   */
+  export type HolidayThemeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayTheme to fetch.
+     */
+    where: HolidayThemeWhereUniqueInput
+  }
+
+  /**
+   * HolidayTheme findUniqueOrThrow
+   */
+  export type HolidayThemeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayTheme to fetch.
+     */
+    where: HolidayThemeWhereUniqueInput
+  }
+
+  /**
+   * HolidayTheme findFirst
+   */
+  export type HolidayThemeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayTheme to fetch.
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayThemes to fetch.
+     */
+    orderBy?: HolidayThemeOrderByWithRelationInput | HolidayThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayThemes.
+     */
+    cursor?: HolidayThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayThemes.
+     */
+    distinct?: HolidayThemeScalarFieldEnum | HolidayThemeScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayTheme findFirstOrThrow
+   */
+  export type HolidayThemeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayTheme to fetch.
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayThemes to fetch.
+     */
+    orderBy?: HolidayThemeOrderByWithRelationInput | HolidayThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayThemes.
+     */
+    cursor?: HolidayThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayThemes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayThemes.
+     */
+    distinct?: HolidayThemeScalarFieldEnum | HolidayThemeScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayTheme findMany
+   */
+  export type HolidayThemeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayThemes to fetch.
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayThemes to fetch.
+     */
+    orderBy?: HolidayThemeOrderByWithRelationInput | HolidayThemeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HolidayThemes.
+     */
+    cursor?: HolidayThemeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayThemes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayThemes.
+     */
+    skip?: number
+    distinct?: HolidayThemeScalarFieldEnum | HolidayThemeScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayTheme create
+   */
+  export type HolidayThemeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HolidayTheme.
+     */
+    data: XOR<HolidayThemeCreateInput, HolidayThemeUncheckedCreateInput>
+  }
+
+  /**
+   * HolidayTheme createMany
+   */
+  export type HolidayThemeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HolidayThemes.
+     */
+    data: HolidayThemeCreateManyInput | HolidayThemeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HolidayTheme createManyAndReturn
+   */
+  export type HolidayThemeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * The data used to create many HolidayThemes.
+     */
+    data: HolidayThemeCreateManyInput | HolidayThemeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HolidayTheme update
+   */
+  export type HolidayThemeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HolidayTheme.
+     */
+    data: XOR<HolidayThemeUpdateInput, HolidayThemeUncheckedUpdateInput>
+    /**
+     * Choose, which HolidayTheme to update.
+     */
+    where: HolidayThemeWhereUniqueInput
+  }
+
+  /**
+   * HolidayTheme updateMany
+   */
+  export type HolidayThemeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HolidayThemes.
+     */
+    data: XOR<HolidayThemeUpdateManyMutationInput, HolidayThemeUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayThemes to update
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * Limit how many HolidayThemes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayTheme updateManyAndReturn
+   */
+  export type HolidayThemeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * The data used to update HolidayThemes.
+     */
+    data: XOR<HolidayThemeUpdateManyMutationInput, HolidayThemeUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayThemes to update
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * Limit how many HolidayThemes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayTheme upsert
+   */
+  export type HolidayThemeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HolidayTheme to update in case it exists.
+     */
+    where: HolidayThemeWhereUniqueInput
+    /**
+     * In case the HolidayTheme found by the `where` argument doesn't exist, create a new HolidayTheme with this data.
+     */
+    create: XOR<HolidayThemeCreateInput, HolidayThemeUncheckedCreateInput>
+    /**
+     * In case the HolidayTheme was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HolidayThemeUpdateInput, HolidayThemeUncheckedUpdateInput>
+  }
+
+  /**
+   * HolidayTheme delete
+   */
+  export type HolidayThemeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    /**
+     * Filter which HolidayTheme to delete.
+     */
+    where: HolidayThemeWhereUniqueInput
+  }
+
+  /**
+   * HolidayTheme deleteMany
+   */
+  export type HolidayThemeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayThemes to delete
+     */
+    where?: HolidayThemeWhereInput
+    /**
+     * Limit how many HolidayThemes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayTheme.auditLogs
+   */
+  export type HolidayTheme$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    where?: HolidayAuditLogWhereInput
+    orderBy?: HolidayAuditLogOrderByWithRelationInput | HolidayAuditLogOrderByWithRelationInput[]
+    cursor?: HolidayAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HolidayAuditLogScalarFieldEnum | HolidayAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayTheme without action
+   */
+  export type HolidayThemeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HolidayAuditLog
+   */
+
+  export type AggregateHolidayAuditLog = {
+    _count: HolidayAuditLogCountAggregateOutputType | null
+    _min: HolidayAuditLogMinAggregateOutputType | null
+    _max: HolidayAuditLogMaxAggregateOutputType | null
+  }
+
+  export type HolidayAuditLogMinAggregateOutputType = {
+    id: string | null
+    themeId: string | null
+    adminUserId: string | null
+    action: string | null
+    summary: string | null
+    createdAt: Date | null
+  }
+
+  export type HolidayAuditLogMaxAggregateOutputType = {
+    id: string | null
+    themeId: string | null
+    adminUserId: string | null
+    action: string | null
+    summary: string | null
+    createdAt: Date | null
+  }
+
+  export type HolidayAuditLogCountAggregateOutputType = {
+    id: number
+    themeId: number
+    adminUserId: number
+    action: number
+    summary: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type HolidayAuditLogMinAggregateInputType = {
+    id?: true
+    themeId?: true
+    adminUserId?: true
+    action?: true
+    summary?: true
+    createdAt?: true
+  }
+
+  export type HolidayAuditLogMaxAggregateInputType = {
+    id?: true
+    themeId?: true
+    adminUserId?: true
+    action?: true
+    summary?: true
+    createdAt?: true
+  }
+
+  export type HolidayAuditLogCountAggregateInputType = {
+    id?: true
+    themeId?: true
+    adminUserId?: true
+    action?: true
+    summary?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type HolidayAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayAuditLog to aggregate.
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayAuditLogs to fetch.
+     */
+    orderBy?: HolidayAuditLogOrderByWithRelationInput | HolidayAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HolidayAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HolidayAuditLogs
+    **/
+    _count?: true | HolidayAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HolidayAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HolidayAuditLogMaxAggregateInputType
+  }
+
+  export type GetHolidayAuditLogAggregateType<T extends HolidayAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateHolidayAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHolidayAuditLog[P]>
+      : GetScalarType<T[P], AggregateHolidayAuditLog[P]>
+  }
+
+
+
+
+  export type HolidayAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HolidayAuditLogWhereInput
+    orderBy?: HolidayAuditLogOrderByWithAggregationInput | HolidayAuditLogOrderByWithAggregationInput[]
+    by: HolidayAuditLogScalarFieldEnum[] | HolidayAuditLogScalarFieldEnum
+    having?: HolidayAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HolidayAuditLogCountAggregateInputType | true
+    _min?: HolidayAuditLogMinAggregateInputType
+    _max?: HolidayAuditLogMaxAggregateInputType
+  }
+
+  export type HolidayAuditLogGroupByOutputType = {
+    id: string
+    themeId: string | null
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt: Date
+    _count: HolidayAuditLogCountAggregateOutputType | null
+    _min: HolidayAuditLogMinAggregateOutputType | null
+    _max: HolidayAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetHolidayAuditLogGroupByPayload<T extends HolidayAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HolidayAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HolidayAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HolidayAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], HolidayAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HolidayAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    themeId?: boolean
+    adminUserId?: boolean
+    action?: boolean
+    summary?: boolean
+    createdAt?: boolean
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }, ExtArgs["result"]["holidayAuditLog"]>
+
+  export type HolidayAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    themeId?: boolean
+    adminUserId?: boolean
+    action?: boolean
+    summary?: boolean
+    createdAt?: boolean
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }, ExtArgs["result"]["holidayAuditLog"]>
+
+  export type HolidayAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    themeId?: boolean
+    adminUserId?: boolean
+    action?: boolean
+    summary?: boolean
+    createdAt?: boolean
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }, ExtArgs["result"]["holidayAuditLog"]>
+
+  export type HolidayAuditLogSelectScalar = {
+    id?: boolean
+    themeId?: boolean
+    adminUserId?: boolean
+    action?: boolean
+    summary?: boolean
+    createdAt?: boolean
+  }
+
+  export type HolidayAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "themeId" | "adminUserId" | "action" | "summary" | "createdAt", ExtArgs["result"]["holidayAuditLog"]>
+  export type HolidayAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }
+  export type HolidayAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }
+  export type HolidayAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    theme?: boolean | HolidayAuditLog$themeArgs<ExtArgs>
+  }
+
+  export type $HolidayAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HolidayAuditLog"
+    objects: {
+      theme: Prisma.$HolidayThemePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      themeId: string | null
+      adminUserId: string
+      action: string
+      summary: string
+      createdAt: Date
+    }, ExtArgs["result"]["holidayAuditLog"]>
+    composites: {}
+  }
+
+  type HolidayAuditLogGetPayload<S extends boolean | null | undefined | HolidayAuditLogDefaultArgs> = $Result.GetResult<Prisma.$HolidayAuditLogPayload, S>
+
+  type HolidayAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HolidayAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HolidayAuditLogCountAggregateInputType | true
+    }
+
+  export interface HolidayAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HolidayAuditLog'], meta: { name: 'HolidayAuditLog' } }
+    /**
+     * Find zero or one HolidayAuditLog that matches the filter.
+     * @param {HolidayAuditLogFindUniqueArgs} args - Arguments to find a HolidayAuditLog
+     * @example
+     * // Get one HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HolidayAuditLogFindUniqueArgs>(args: SelectSubset<T, HolidayAuditLogFindUniqueArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HolidayAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HolidayAuditLogFindUniqueOrThrowArgs} args - Arguments to find a HolidayAuditLog
+     * @example
+     * // Get one HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HolidayAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, HolidayAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogFindFirstArgs} args - Arguments to find a HolidayAuditLog
+     * @example
+     * // Get one HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HolidayAuditLogFindFirstArgs>(args?: SelectSubset<T, HolidayAuditLogFindFirstArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HolidayAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogFindFirstOrThrowArgs} args - Arguments to find a HolidayAuditLog
+     * @example
+     * // Get one HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HolidayAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, HolidayAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HolidayAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HolidayAuditLogs
+     * const holidayAuditLogs = await prisma.holidayAuditLog.findMany()
+     * 
+     * // Get first 10 HolidayAuditLogs
+     * const holidayAuditLogs = await prisma.holidayAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const holidayAuditLogWithIdOnly = await prisma.holidayAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HolidayAuditLogFindManyArgs>(args?: SelectSubset<T, HolidayAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HolidayAuditLog.
+     * @param {HolidayAuditLogCreateArgs} args - Arguments to create a HolidayAuditLog.
+     * @example
+     * // Create one HolidayAuditLog
+     * const HolidayAuditLog = await prisma.holidayAuditLog.create({
+     *   data: {
+     *     // ... data to create a HolidayAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends HolidayAuditLogCreateArgs>(args: SelectSubset<T, HolidayAuditLogCreateArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HolidayAuditLogs.
+     * @param {HolidayAuditLogCreateManyArgs} args - Arguments to create many HolidayAuditLogs.
+     * @example
+     * // Create many HolidayAuditLogs
+     * const holidayAuditLog = await prisma.holidayAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HolidayAuditLogCreateManyArgs>(args?: SelectSubset<T, HolidayAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HolidayAuditLogs and returns the data saved in the database.
+     * @param {HolidayAuditLogCreateManyAndReturnArgs} args - Arguments to create many HolidayAuditLogs.
+     * @example
+     * // Create many HolidayAuditLogs
+     * const holidayAuditLog = await prisma.holidayAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HolidayAuditLogs and only return the `id`
+     * const holidayAuditLogWithIdOnly = await prisma.holidayAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HolidayAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, HolidayAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HolidayAuditLog.
+     * @param {HolidayAuditLogDeleteArgs} args - Arguments to delete one HolidayAuditLog.
+     * @example
+     * // Delete one HolidayAuditLog
+     * const HolidayAuditLog = await prisma.holidayAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one HolidayAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HolidayAuditLogDeleteArgs>(args: SelectSubset<T, HolidayAuditLogDeleteArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HolidayAuditLog.
+     * @param {HolidayAuditLogUpdateArgs} args - Arguments to update one HolidayAuditLog.
+     * @example
+     * // Update one HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HolidayAuditLogUpdateArgs>(args: SelectSubset<T, HolidayAuditLogUpdateArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HolidayAuditLogs.
+     * @param {HolidayAuditLogDeleteManyArgs} args - Arguments to filter HolidayAuditLogs to delete.
+     * @example
+     * // Delete a few HolidayAuditLogs
+     * const { count } = await prisma.holidayAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HolidayAuditLogDeleteManyArgs>(args?: SelectSubset<T, HolidayAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HolidayAuditLogs
+     * const holidayAuditLog = await prisma.holidayAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HolidayAuditLogUpdateManyArgs>(args: SelectSubset<T, HolidayAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HolidayAuditLogs and returns the data updated in the database.
+     * @param {HolidayAuditLogUpdateManyAndReturnArgs} args - Arguments to update many HolidayAuditLogs.
+     * @example
+     * // Update many HolidayAuditLogs
+     * const holidayAuditLog = await prisma.holidayAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HolidayAuditLogs and only return the `id`
+     * const holidayAuditLogWithIdOnly = await prisma.holidayAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HolidayAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, HolidayAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HolidayAuditLog.
+     * @param {HolidayAuditLogUpsertArgs} args - Arguments to update or create a HolidayAuditLog.
+     * @example
+     * // Update or create a HolidayAuditLog
+     * const holidayAuditLog = await prisma.holidayAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a HolidayAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HolidayAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HolidayAuditLogUpsertArgs>(args: SelectSubset<T, HolidayAuditLogUpsertArgs<ExtArgs>>): Prisma__HolidayAuditLogClient<$Result.GetResult<Prisma.$HolidayAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HolidayAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogCountArgs} args - Arguments to filter HolidayAuditLogs to count.
+     * @example
+     * // Count the number of HolidayAuditLogs
+     * const count = await prisma.holidayAuditLog.count({
+     *   where: {
+     *     // ... the filter for the HolidayAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends HolidayAuditLogCountArgs>(
+      args?: Subset<T, HolidayAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HolidayAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HolidayAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HolidayAuditLogAggregateArgs>(args: Subset<T, HolidayAuditLogAggregateArgs>): Prisma.PrismaPromise<GetHolidayAuditLogAggregateType<T>>
+
+    /**
+     * Group by HolidayAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HolidayAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HolidayAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: HolidayAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HolidayAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHolidayAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HolidayAuditLog model
+   */
+  readonly fields: HolidayAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HolidayAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HolidayAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    theme<T extends HolidayAuditLog$themeArgs<ExtArgs> = {}>(args?: Subset<T, HolidayAuditLog$themeArgs<ExtArgs>>): Prisma__HolidayThemeClient<$Result.GetResult<Prisma.$HolidayThemePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HolidayAuditLog model
+   */
+  interface HolidayAuditLogFieldRefs {
+    readonly id: FieldRef<"HolidayAuditLog", 'String'>
+    readonly themeId: FieldRef<"HolidayAuditLog", 'String'>
+    readonly adminUserId: FieldRef<"HolidayAuditLog", 'String'>
+    readonly action: FieldRef<"HolidayAuditLog", 'String'>
+    readonly summary: FieldRef<"HolidayAuditLog", 'String'>
+    readonly createdAt: FieldRef<"HolidayAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HolidayAuditLog findUnique
+   */
+  export type HolidayAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayAuditLog to fetch.
+     */
+    where: HolidayAuditLogWhereUniqueInput
+  }
+
+  /**
+   * HolidayAuditLog findUniqueOrThrow
+   */
+  export type HolidayAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayAuditLog to fetch.
+     */
+    where: HolidayAuditLogWhereUniqueInput
+  }
+
+  /**
+   * HolidayAuditLog findFirst
+   */
+  export type HolidayAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayAuditLog to fetch.
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayAuditLogs to fetch.
+     */
+    orderBy?: HolidayAuditLogOrderByWithRelationInput | HolidayAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayAuditLogs.
+     */
+    cursor?: HolidayAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayAuditLogs.
+     */
+    distinct?: HolidayAuditLogScalarFieldEnum | HolidayAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayAuditLog findFirstOrThrow
+   */
+  export type HolidayAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayAuditLog to fetch.
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayAuditLogs to fetch.
+     */
+    orderBy?: HolidayAuditLogOrderByWithRelationInput | HolidayAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HolidayAuditLogs.
+     */
+    cursor?: HolidayAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HolidayAuditLogs.
+     */
+    distinct?: HolidayAuditLogScalarFieldEnum | HolidayAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayAuditLog findMany
+   */
+  export type HolidayAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which HolidayAuditLogs to fetch.
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HolidayAuditLogs to fetch.
+     */
+    orderBy?: HolidayAuditLogOrderByWithRelationInput | HolidayAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HolidayAuditLogs.
+     */
+    cursor?: HolidayAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HolidayAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HolidayAuditLogs.
+     */
+    skip?: number
+    distinct?: HolidayAuditLogScalarFieldEnum | HolidayAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * HolidayAuditLog create
+   */
+  export type HolidayAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HolidayAuditLog.
+     */
+    data: XOR<HolidayAuditLogCreateInput, HolidayAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * HolidayAuditLog createMany
+   */
+  export type HolidayAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HolidayAuditLogs.
+     */
+    data: HolidayAuditLogCreateManyInput | HolidayAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HolidayAuditLog createManyAndReturn
+   */
+  export type HolidayAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many HolidayAuditLogs.
+     */
+    data: HolidayAuditLogCreateManyInput | HolidayAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HolidayAuditLog update
+   */
+  export type HolidayAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HolidayAuditLog.
+     */
+    data: XOR<HolidayAuditLogUpdateInput, HolidayAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which HolidayAuditLog to update.
+     */
+    where: HolidayAuditLogWhereUniqueInput
+  }
+
+  /**
+   * HolidayAuditLog updateMany
+   */
+  export type HolidayAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HolidayAuditLogs.
+     */
+    data: XOR<HolidayAuditLogUpdateManyMutationInput, HolidayAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayAuditLogs to update
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * Limit how many HolidayAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayAuditLog updateManyAndReturn
+   */
+  export type HolidayAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update HolidayAuditLogs.
+     */
+    data: XOR<HolidayAuditLogUpdateManyMutationInput, HolidayAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which HolidayAuditLogs to update
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * Limit how many HolidayAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HolidayAuditLog upsert
+   */
+  export type HolidayAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HolidayAuditLog to update in case it exists.
+     */
+    where: HolidayAuditLogWhereUniqueInput
+    /**
+     * In case the HolidayAuditLog found by the `where` argument doesn't exist, create a new HolidayAuditLog with this data.
+     */
+    create: XOR<HolidayAuditLogCreateInput, HolidayAuditLogUncheckedCreateInput>
+    /**
+     * In case the HolidayAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HolidayAuditLogUpdateInput, HolidayAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * HolidayAuditLog delete
+   */
+  export type HolidayAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which HolidayAuditLog to delete.
+     */
+    where: HolidayAuditLogWhereUniqueInput
+  }
+
+  /**
+   * HolidayAuditLog deleteMany
+   */
+  export type HolidayAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HolidayAuditLogs to delete
+     */
+    where?: HolidayAuditLogWhereInput
+    /**
+     * Limit how many HolidayAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HolidayAuditLog.theme
+   */
+  export type HolidayAuditLog$themeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayTheme
+     */
+    select?: HolidayThemeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayTheme
+     */
+    omit?: HolidayThemeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayThemeInclude<ExtArgs> | null
+    where?: HolidayThemeWhereInput
+  }
+
+  /**
+   * HolidayAuditLog without action
+   */
+  export type HolidayAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HolidayAuditLog
+     */
+    select?: HolidayAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HolidayAuditLog
+     */
+    omit?: HolidayAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HolidayAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -73371,6 +77104,61 @@ export namespace Prisma {
   export type TeachYifSmsConfigScalarFieldEnum = (typeof TeachYifSmsConfigScalarFieldEnum)[keyof typeof TeachYifSmsConfigScalarFieldEnum]
 
 
+  export const HolidayGlobalConfigScalarFieldEnum: {
+    id: 'id',
+    isEnabled: 'isEnabled',
+    activeThemeId: 'activeThemeId',
+    defaultTimezone: 'defaultTimezone',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HolidayGlobalConfigScalarFieldEnum = (typeof HolidayGlobalConfigScalarFieldEnum)[keyof typeof HolidayGlobalConfigScalarFieldEnum]
+
+
+  export const HolidayThemeScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    holidayKey: 'holidayKey',
+    presetKey: 'presetKey',
+    status: 'status',
+    title: 'title',
+    greetingMessage: 'greetingMessage',
+    decorationStyle: 'decorationStyle',
+    colorScheme: 'colorScheme',
+    decorations: 'decorations',
+    placement: 'placement',
+    desktopBannerUrl: 'desktopBannerUrl',
+    mobileBannerUrl: 'mobileBannerUrl',
+    bannerAltText: 'bannerAltText',
+    usePresetBanner: 'usePresetBanner',
+    autoActivate: 'autoActivate',
+    startAt: 'startAt',
+    endAt: 'endAt',
+    timezone: 'timezone',
+    createdBy: 'createdBy',
+    updatedBy: 'updatedBy',
+    publishedAt: 'publishedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HolidayThemeScalarFieldEnum = (typeof HolidayThemeScalarFieldEnum)[keyof typeof HolidayThemeScalarFieldEnum]
+
+
+  export const HolidayAuditLogScalarFieldEnum: {
+    id: 'id',
+    themeId: 'themeId',
+    adminUserId: 'adminUserId',
+    action: 'action',
+    summary: 'summary',
+    createdAt: 'createdAt'
+  };
+
+  export type HolidayAuditLogScalarFieldEnum = (typeof HolidayAuditLogScalarFieldEnum)[keyof typeof HolidayAuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -73736,6 +77524,20 @@ export namespace Prisma {
    * Reference to a field of type 'SmsNotificationStatus[]'
    */
   export type ListEnumSmsNotificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SmsNotificationStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'HolidayThemeStatus'
+   */
+  export type EnumHolidayThemeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HolidayThemeStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'HolidayThemeStatus[]'
+   */
+  export type ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HolidayThemeStatus[]'>
     
   /**
    * Deep Input Types
@@ -79013,6 +82815,278 @@ export namespace Prisma {
     designatedAdminUserIds?: StringNullableListFilter<"TeachYifSmsConfig">
     updatedBy?: StringNullableWithAggregatesFilter<"TeachYifSmsConfig"> | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"TeachYifSmsConfig"> | Date | string
+  }
+
+  export type HolidayGlobalConfigWhereInput = {
+    AND?: HolidayGlobalConfigWhereInput | HolidayGlobalConfigWhereInput[]
+    OR?: HolidayGlobalConfigWhereInput[]
+    NOT?: HolidayGlobalConfigWhereInput | HolidayGlobalConfigWhereInput[]
+    id?: StringFilter<"HolidayGlobalConfig"> | string
+    isEnabled?: BoolFilter<"HolidayGlobalConfig"> | boolean
+    activeThemeId?: StringNullableFilter<"HolidayGlobalConfig"> | string | null
+    defaultTimezone?: StringFilter<"HolidayGlobalConfig"> | string
+    updatedBy?: StringNullableFilter<"HolidayGlobalConfig"> | string | null
+    createdAt?: DateTimeFilter<"HolidayGlobalConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"HolidayGlobalConfig"> | Date | string
+  }
+
+  export type HolidayGlobalConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    isEnabled?: SortOrder
+    activeThemeId?: SortOrderInput | SortOrder
+    defaultTimezone?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HolidayGlobalConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HolidayGlobalConfigWhereInput | HolidayGlobalConfigWhereInput[]
+    OR?: HolidayGlobalConfigWhereInput[]
+    NOT?: HolidayGlobalConfigWhereInput | HolidayGlobalConfigWhereInput[]
+    isEnabled?: BoolFilter<"HolidayGlobalConfig"> | boolean
+    activeThemeId?: StringNullableFilter<"HolidayGlobalConfig"> | string | null
+    defaultTimezone?: StringFilter<"HolidayGlobalConfig"> | string
+    updatedBy?: StringNullableFilter<"HolidayGlobalConfig"> | string | null
+    createdAt?: DateTimeFilter<"HolidayGlobalConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"HolidayGlobalConfig"> | Date | string
+  }, "id">
+
+  export type HolidayGlobalConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    isEnabled?: SortOrder
+    activeThemeId?: SortOrderInput | SortOrder
+    defaultTimezone?: SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HolidayGlobalConfigCountOrderByAggregateInput
+    _max?: HolidayGlobalConfigMaxOrderByAggregateInput
+    _min?: HolidayGlobalConfigMinOrderByAggregateInput
+  }
+
+  export type HolidayGlobalConfigScalarWhereWithAggregatesInput = {
+    AND?: HolidayGlobalConfigScalarWhereWithAggregatesInput | HolidayGlobalConfigScalarWhereWithAggregatesInput[]
+    OR?: HolidayGlobalConfigScalarWhereWithAggregatesInput[]
+    NOT?: HolidayGlobalConfigScalarWhereWithAggregatesInput | HolidayGlobalConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HolidayGlobalConfig"> | string
+    isEnabled?: BoolWithAggregatesFilter<"HolidayGlobalConfig"> | boolean
+    activeThemeId?: StringNullableWithAggregatesFilter<"HolidayGlobalConfig"> | string | null
+    defaultTimezone?: StringWithAggregatesFilter<"HolidayGlobalConfig"> | string
+    updatedBy?: StringNullableWithAggregatesFilter<"HolidayGlobalConfig"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"HolidayGlobalConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HolidayGlobalConfig"> | Date | string
+  }
+
+  export type HolidayThemeWhereInput = {
+    AND?: HolidayThemeWhereInput | HolidayThemeWhereInput[]
+    OR?: HolidayThemeWhereInput[]
+    NOT?: HolidayThemeWhereInput | HolidayThemeWhereInput[]
+    id?: StringFilter<"HolidayTheme"> | string
+    name?: StringFilter<"HolidayTheme"> | string
+    holidayKey?: StringFilter<"HolidayTheme"> | string
+    presetKey?: StringNullableFilter<"HolidayTheme"> | string | null
+    status?: EnumHolidayThemeStatusFilter<"HolidayTheme"> | $Enums.HolidayThemeStatus
+    title?: StringFilter<"HolidayTheme"> | string
+    greetingMessage?: StringFilter<"HolidayTheme"> | string
+    decorationStyle?: StringFilter<"HolidayTheme"> | string
+    colorScheme?: JsonFilter<"HolidayTheme">
+    decorations?: JsonFilter<"HolidayTheme">
+    placement?: JsonFilter<"HolidayTheme">
+    desktopBannerUrl?: StringNullableFilter<"HolidayTheme"> | string | null
+    mobileBannerUrl?: StringNullableFilter<"HolidayTheme"> | string | null
+    bannerAltText?: StringNullableFilter<"HolidayTheme"> | string | null
+    usePresetBanner?: BoolFilter<"HolidayTheme"> | boolean
+    autoActivate?: BoolFilter<"HolidayTheme"> | boolean
+    startAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    endAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    timezone?: StringFilter<"HolidayTheme"> | string
+    createdBy?: StringNullableFilter<"HolidayTheme"> | string | null
+    updatedBy?: StringNullableFilter<"HolidayTheme"> | string | null
+    publishedAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    createdAt?: DateTimeFilter<"HolidayTheme"> | Date | string
+    updatedAt?: DateTimeFilter<"HolidayTheme"> | Date | string
+    auditLogs?: HolidayAuditLogListRelationFilter
+  }
+
+  export type HolidayThemeOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    holidayKey?: SortOrder
+    presetKey?: SortOrderInput | SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    greetingMessage?: SortOrder
+    decorationStyle?: SortOrder
+    colorScheme?: SortOrder
+    decorations?: SortOrder
+    placement?: SortOrder
+    desktopBannerUrl?: SortOrderInput | SortOrder
+    mobileBannerUrl?: SortOrderInput | SortOrder
+    bannerAltText?: SortOrderInput | SortOrder
+    usePresetBanner?: SortOrder
+    autoActivate?: SortOrder
+    startAt?: SortOrderInput | SortOrder
+    endAt?: SortOrderInput | SortOrder
+    timezone?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    auditLogs?: HolidayAuditLogOrderByRelationAggregateInput
+  }
+
+  export type HolidayThemeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HolidayThemeWhereInput | HolidayThemeWhereInput[]
+    OR?: HolidayThemeWhereInput[]
+    NOT?: HolidayThemeWhereInput | HolidayThemeWhereInput[]
+    name?: StringFilter<"HolidayTheme"> | string
+    holidayKey?: StringFilter<"HolidayTheme"> | string
+    presetKey?: StringNullableFilter<"HolidayTheme"> | string | null
+    status?: EnumHolidayThemeStatusFilter<"HolidayTheme"> | $Enums.HolidayThemeStatus
+    title?: StringFilter<"HolidayTheme"> | string
+    greetingMessage?: StringFilter<"HolidayTheme"> | string
+    decorationStyle?: StringFilter<"HolidayTheme"> | string
+    colorScheme?: JsonFilter<"HolidayTheme">
+    decorations?: JsonFilter<"HolidayTheme">
+    placement?: JsonFilter<"HolidayTheme">
+    desktopBannerUrl?: StringNullableFilter<"HolidayTheme"> | string | null
+    mobileBannerUrl?: StringNullableFilter<"HolidayTheme"> | string | null
+    bannerAltText?: StringNullableFilter<"HolidayTheme"> | string | null
+    usePresetBanner?: BoolFilter<"HolidayTheme"> | boolean
+    autoActivate?: BoolFilter<"HolidayTheme"> | boolean
+    startAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    endAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    timezone?: StringFilter<"HolidayTheme"> | string
+    createdBy?: StringNullableFilter<"HolidayTheme"> | string | null
+    updatedBy?: StringNullableFilter<"HolidayTheme"> | string | null
+    publishedAt?: DateTimeNullableFilter<"HolidayTheme"> | Date | string | null
+    createdAt?: DateTimeFilter<"HolidayTheme"> | Date | string
+    updatedAt?: DateTimeFilter<"HolidayTheme"> | Date | string
+    auditLogs?: HolidayAuditLogListRelationFilter
+  }, "id">
+
+  export type HolidayThemeOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    holidayKey?: SortOrder
+    presetKey?: SortOrderInput | SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    greetingMessage?: SortOrder
+    decorationStyle?: SortOrder
+    colorScheme?: SortOrder
+    decorations?: SortOrder
+    placement?: SortOrder
+    desktopBannerUrl?: SortOrderInput | SortOrder
+    mobileBannerUrl?: SortOrderInput | SortOrder
+    bannerAltText?: SortOrderInput | SortOrder
+    usePresetBanner?: SortOrder
+    autoActivate?: SortOrder
+    startAt?: SortOrderInput | SortOrder
+    endAt?: SortOrderInput | SortOrder
+    timezone?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HolidayThemeCountOrderByAggregateInput
+    _max?: HolidayThemeMaxOrderByAggregateInput
+    _min?: HolidayThemeMinOrderByAggregateInput
+  }
+
+  export type HolidayThemeScalarWhereWithAggregatesInput = {
+    AND?: HolidayThemeScalarWhereWithAggregatesInput | HolidayThemeScalarWhereWithAggregatesInput[]
+    OR?: HolidayThemeScalarWhereWithAggregatesInput[]
+    NOT?: HolidayThemeScalarWhereWithAggregatesInput | HolidayThemeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    name?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    holidayKey?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    presetKey?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    status?: EnumHolidayThemeStatusWithAggregatesFilter<"HolidayTheme"> | $Enums.HolidayThemeStatus
+    title?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    greetingMessage?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    decorationStyle?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    colorScheme?: JsonWithAggregatesFilter<"HolidayTheme">
+    decorations?: JsonWithAggregatesFilter<"HolidayTheme">
+    placement?: JsonWithAggregatesFilter<"HolidayTheme">
+    desktopBannerUrl?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    mobileBannerUrl?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    bannerAltText?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    usePresetBanner?: BoolWithAggregatesFilter<"HolidayTheme"> | boolean
+    autoActivate?: BoolWithAggregatesFilter<"HolidayTheme"> | boolean
+    startAt?: DateTimeNullableWithAggregatesFilter<"HolidayTheme"> | Date | string | null
+    endAt?: DateTimeNullableWithAggregatesFilter<"HolidayTheme"> | Date | string | null
+    timezone?: StringWithAggregatesFilter<"HolidayTheme"> | string
+    createdBy?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    updatedBy?: StringNullableWithAggregatesFilter<"HolidayTheme"> | string | null
+    publishedAt?: DateTimeNullableWithAggregatesFilter<"HolidayTheme"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"HolidayTheme"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HolidayTheme"> | Date | string
+  }
+
+  export type HolidayAuditLogWhereInput = {
+    AND?: HolidayAuditLogWhereInput | HolidayAuditLogWhereInput[]
+    OR?: HolidayAuditLogWhereInput[]
+    NOT?: HolidayAuditLogWhereInput | HolidayAuditLogWhereInput[]
+    id?: StringFilter<"HolidayAuditLog"> | string
+    themeId?: StringNullableFilter<"HolidayAuditLog"> | string | null
+    adminUserId?: StringFilter<"HolidayAuditLog"> | string
+    action?: StringFilter<"HolidayAuditLog"> | string
+    summary?: StringFilter<"HolidayAuditLog"> | string
+    createdAt?: DateTimeFilter<"HolidayAuditLog"> | Date | string
+    theme?: XOR<HolidayThemeNullableScalarRelationFilter, HolidayThemeWhereInput> | null
+  }
+
+  export type HolidayAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    themeId?: SortOrderInput | SortOrder
+    adminUserId?: SortOrder
+    action?: SortOrder
+    summary?: SortOrder
+    createdAt?: SortOrder
+    theme?: HolidayThemeOrderByWithRelationInput
+  }
+
+  export type HolidayAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HolidayAuditLogWhereInput | HolidayAuditLogWhereInput[]
+    OR?: HolidayAuditLogWhereInput[]
+    NOT?: HolidayAuditLogWhereInput | HolidayAuditLogWhereInput[]
+    themeId?: StringNullableFilter<"HolidayAuditLog"> | string | null
+    adminUserId?: StringFilter<"HolidayAuditLog"> | string
+    action?: StringFilter<"HolidayAuditLog"> | string
+    summary?: StringFilter<"HolidayAuditLog"> | string
+    createdAt?: DateTimeFilter<"HolidayAuditLog"> | Date | string
+    theme?: XOR<HolidayThemeNullableScalarRelationFilter, HolidayThemeWhereInput> | null
+  }, "id">
+
+  export type HolidayAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    themeId?: SortOrderInput | SortOrder
+    adminUserId?: SortOrder
+    action?: SortOrder
+    summary?: SortOrder
+    createdAt?: SortOrder
+    _count?: HolidayAuditLogCountOrderByAggregateInput
+    _max?: HolidayAuditLogMaxOrderByAggregateInput
+    _min?: HolidayAuditLogMinOrderByAggregateInput
+  }
+
+  export type HolidayAuditLogScalarWhereWithAggregatesInput = {
+    AND?: HolidayAuditLogScalarWhereWithAggregatesInput | HolidayAuditLogScalarWhereWithAggregatesInput[]
+    OR?: HolidayAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: HolidayAuditLogScalarWhereWithAggregatesInput | HolidayAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
+    themeId?: StringNullableWithAggregatesFilter<"HolidayAuditLog"> | string | null
+    adminUserId?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
+    action?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
+    summary?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"HolidayAuditLog"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -85048,6 +89122,331 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HolidayGlobalConfigCreateInput = {
+    id?: string
+    isEnabled?: boolean
+    activeThemeId?: string | null
+    defaultTimezone?: string
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayGlobalConfigUncheckedCreateInput = {
+    id?: string
+    isEnabled?: boolean
+    activeThemeId?: string | null
+    defaultTimezone?: string
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayGlobalConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    activeThemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultTimezone?: StringFieldUpdateOperationsInput | string
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayGlobalConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    activeThemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultTimezone?: StringFieldUpdateOperationsInput | string
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayGlobalConfigCreateManyInput = {
+    id?: string
+    isEnabled?: boolean
+    activeThemeId?: string | null
+    defaultTimezone?: string
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayGlobalConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    activeThemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultTimezone?: StringFieldUpdateOperationsInput | string
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayGlobalConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    activeThemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultTimezone?: StringFieldUpdateOperationsInput | string
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayThemeCreateInput = {
+    id?: string
+    name: string
+    holidayKey: string
+    presetKey?: string | null
+    status?: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle?: string
+    colorScheme: JsonNullValueInput | InputJsonValue
+    decorations: JsonNullValueInput | InputJsonValue
+    placement: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: string | null
+    mobileBannerUrl?: string | null
+    bannerAltText?: string | null
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    timezone?: string
+    createdBy?: string | null
+    updatedBy?: string | null
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: HolidayAuditLogCreateNestedManyWithoutThemeInput
+  }
+
+  export type HolidayThemeUncheckedCreateInput = {
+    id?: string
+    name: string
+    holidayKey: string
+    presetKey?: string | null
+    status?: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle?: string
+    colorScheme: JsonNullValueInput | InputJsonValue
+    decorations: JsonNullValueInput | InputJsonValue
+    placement: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: string | null
+    mobileBannerUrl?: string | null
+    bannerAltText?: string | null
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    timezone?: string
+    createdBy?: string | null
+    updatedBy?: string | null
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: HolidayAuditLogUncheckedCreateNestedManyWithoutThemeInput
+  }
+
+  export type HolidayThemeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: HolidayAuditLogUpdateManyWithoutThemeNestedInput
+  }
+
+  export type HolidayThemeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: HolidayAuditLogUncheckedUpdateManyWithoutThemeNestedInput
+  }
+
+  export type HolidayThemeCreateManyInput = {
+    id?: string
+    name: string
+    holidayKey: string
+    presetKey?: string | null
+    status?: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle?: string
+    colorScheme: JsonNullValueInput | InputJsonValue
+    decorations: JsonNullValueInput | InputJsonValue
+    placement: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: string | null
+    mobileBannerUrl?: string | null
+    bannerAltText?: string | null
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    timezone?: string
+    createdBy?: string | null
+    updatedBy?: string | null
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayThemeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayThemeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogCreateInput = {
+    id?: string
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+    theme?: HolidayThemeCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type HolidayAuditLogUncheckedCreateInput = {
+    id?: string
+    themeId?: string | null
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+  }
+
+  export type HolidayAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    theme?: HolidayThemeUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type HolidayAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    themeId?: NullableStringFieldUpdateOperationsInput | string | null
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogCreateManyInput = {
+    id?: string
+    themeId?: string | null
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+  }
+
+  export type HolidayAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    themeId?: NullableStringFieldUpdateOperationsInput | string | null
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -89344,6 +93743,170 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type HolidayGlobalConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    isEnabled?: SortOrder
+    activeThemeId?: SortOrder
+    defaultTimezone?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HolidayGlobalConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    isEnabled?: SortOrder
+    activeThemeId?: SortOrder
+    defaultTimezone?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HolidayGlobalConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    isEnabled?: SortOrder
+    activeThemeId?: SortOrder
+    defaultTimezone?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumHolidayThemeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HolidayThemeStatus | EnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHolidayThemeStatusFilter<$PrismaModel> | $Enums.HolidayThemeStatus
+  }
+
+  export type HolidayAuditLogListRelationFilter = {
+    every?: HolidayAuditLogWhereInput
+    some?: HolidayAuditLogWhereInput
+    none?: HolidayAuditLogWhereInput
+  }
+
+  export type HolidayAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type HolidayThemeCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    holidayKey?: SortOrder
+    presetKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    greetingMessage?: SortOrder
+    decorationStyle?: SortOrder
+    colorScheme?: SortOrder
+    decorations?: SortOrder
+    placement?: SortOrder
+    desktopBannerUrl?: SortOrder
+    mobileBannerUrl?: SortOrder
+    bannerAltText?: SortOrder
+    usePresetBanner?: SortOrder
+    autoActivate?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+    timezone?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HolidayThemeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    holidayKey?: SortOrder
+    presetKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    greetingMessage?: SortOrder
+    decorationStyle?: SortOrder
+    desktopBannerUrl?: SortOrder
+    mobileBannerUrl?: SortOrder
+    bannerAltText?: SortOrder
+    usePresetBanner?: SortOrder
+    autoActivate?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+    timezone?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HolidayThemeMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    holidayKey?: SortOrder
+    presetKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    greetingMessage?: SortOrder
+    decorationStyle?: SortOrder
+    desktopBannerUrl?: SortOrder
+    mobileBannerUrl?: SortOrder
+    bannerAltText?: SortOrder
+    usePresetBanner?: SortOrder
+    autoActivate?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+    timezone?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    publishedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumHolidayThemeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HolidayThemeStatus | EnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHolidayThemeStatusWithAggregatesFilter<$PrismaModel> | $Enums.HolidayThemeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
+    _max?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
+  }
+
+  export type HolidayThemeNullableScalarRelationFilter = {
+    is?: HolidayThemeWhereInput | null
+    isNot?: HolidayThemeWhereInput | null
+  }
+
+  export type HolidayAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    themeId?: SortOrder
+    adminUserId?: SortOrder
+    action?: SortOrder
+    summary?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HolidayAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    themeId?: SortOrder
+    adminUserId?: SortOrder
+    action?: SortOrder
+    summary?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HolidayAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    themeId?: SortOrder
+    adminUserId?: SortOrder
+    action?: SortOrder
+    summary?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type AccessAttemptLogCreateNestedManyWithoutUserInput = {
     create?: XOR<AccessAttemptLogCreateWithoutUserInput, AccessAttemptLogUncheckedCreateWithoutUserInput> | AccessAttemptLogCreateWithoutUserInput[] | AccessAttemptLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccessAttemptLogCreateOrConnectWithoutUserInput | AccessAttemptLogCreateOrConnectWithoutUserInput[]
@@ -92736,6 +97299,68 @@ export namespace Prisma {
     push?: string | string[]
   }
 
+  export type HolidayAuditLogCreateNestedManyWithoutThemeInput = {
+    create?: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput> | HolidayAuditLogCreateWithoutThemeInput[] | HolidayAuditLogUncheckedCreateWithoutThemeInput[]
+    connectOrCreate?: HolidayAuditLogCreateOrConnectWithoutThemeInput | HolidayAuditLogCreateOrConnectWithoutThemeInput[]
+    createMany?: HolidayAuditLogCreateManyThemeInputEnvelope
+    connect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+  }
+
+  export type HolidayAuditLogUncheckedCreateNestedManyWithoutThemeInput = {
+    create?: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput> | HolidayAuditLogCreateWithoutThemeInput[] | HolidayAuditLogUncheckedCreateWithoutThemeInput[]
+    connectOrCreate?: HolidayAuditLogCreateOrConnectWithoutThemeInput | HolidayAuditLogCreateOrConnectWithoutThemeInput[]
+    createMany?: HolidayAuditLogCreateManyThemeInputEnvelope
+    connect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+  }
+
+  export type EnumHolidayThemeStatusFieldUpdateOperationsInput = {
+    set?: $Enums.HolidayThemeStatus
+  }
+
+  export type HolidayAuditLogUpdateManyWithoutThemeNestedInput = {
+    create?: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput> | HolidayAuditLogCreateWithoutThemeInput[] | HolidayAuditLogUncheckedCreateWithoutThemeInput[]
+    connectOrCreate?: HolidayAuditLogCreateOrConnectWithoutThemeInput | HolidayAuditLogCreateOrConnectWithoutThemeInput[]
+    upsert?: HolidayAuditLogUpsertWithWhereUniqueWithoutThemeInput | HolidayAuditLogUpsertWithWhereUniqueWithoutThemeInput[]
+    createMany?: HolidayAuditLogCreateManyThemeInputEnvelope
+    set?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    disconnect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    delete?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    connect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    update?: HolidayAuditLogUpdateWithWhereUniqueWithoutThemeInput | HolidayAuditLogUpdateWithWhereUniqueWithoutThemeInput[]
+    updateMany?: HolidayAuditLogUpdateManyWithWhereWithoutThemeInput | HolidayAuditLogUpdateManyWithWhereWithoutThemeInput[]
+    deleteMany?: HolidayAuditLogScalarWhereInput | HolidayAuditLogScalarWhereInput[]
+  }
+
+  export type HolidayAuditLogUncheckedUpdateManyWithoutThemeNestedInput = {
+    create?: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput> | HolidayAuditLogCreateWithoutThemeInput[] | HolidayAuditLogUncheckedCreateWithoutThemeInput[]
+    connectOrCreate?: HolidayAuditLogCreateOrConnectWithoutThemeInput | HolidayAuditLogCreateOrConnectWithoutThemeInput[]
+    upsert?: HolidayAuditLogUpsertWithWhereUniqueWithoutThemeInput | HolidayAuditLogUpsertWithWhereUniqueWithoutThemeInput[]
+    createMany?: HolidayAuditLogCreateManyThemeInputEnvelope
+    set?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    disconnect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    delete?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    connect?: HolidayAuditLogWhereUniqueInput | HolidayAuditLogWhereUniqueInput[]
+    update?: HolidayAuditLogUpdateWithWhereUniqueWithoutThemeInput | HolidayAuditLogUpdateWithWhereUniqueWithoutThemeInput[]
+    updateMany?: HolidayAuditLogUpdateManyWithWhereWithoutThemeInput | HolidayAuditLogUpdateManyWithWhereWithoutThemeInput[]
+    deleteMany?: HolidayAuditLogScalarWhereInput | HolidayAuditLogScalarWhereInput[]
+  }
+
+  export type HolidayThemeCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<HolidayThemeCreateWithoutAuditLogsInput, HolidayThemeUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: HolidayThemeCreateOrConnectWithoutAuditLogsInput
+    connect?: HolidayThemeWhereUniqueInput
+  }
+
+  export type HolidayThemeUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<HolidayThemeCreateWithoutAuditLogsInput, HolidayThemeUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: HolidayThemeCreateOrConnectWithoutAuditLogsInput
+    upsert?: HolidayThemeUpsertWithoutAuditLogsInput
+    disconnect?: HolidayThemeWhereInput | boolean
+    delete?: HolidayThemeWhereInput | boolean
+    connect?: HolidayThemeWhereUniqueInput
+    update?: XOR<XOR<HolidayThemeUpdateToOneWithWhereWithoutAuditLogsInput, HolidayThemeUpdateWithoutAuditLogsInput>, HolidayThemeUncheckedUpdateWithoutAuditLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -93302,6 +97927,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
     _max?: NestedEnumSmsNotificationStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumHolidayThemeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HolidayThemeStatus | EnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHolidayThemeStatusFilter<$PrismaModel> | $Enums.HolidayThemeStatus
+  }
+
+  export type NestedEnumHolidayThemeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HolidayThemeStatus | EnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HolidayThemeStatus[] | ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHolidayThemeStatusWithAggregatesFilter<$PrismaModel> | $Enums.HolidayThemeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
+    _max?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
   }
 
   export type AccessAttemptLogCreateWithoutUserInput = {
@@ -104136,6 +108778,184 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HolidayAuditLogCreateWithoutThemeInput = {
+    id?: string
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+  }
+
+  export type HolidayAuditLogUncheckedCreateWithoutThemeInput = {
+    id?: string
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+  }
+
+  export type HolidayAuditLogCreateOrConnectWithoutThemeInput = {
+    where: HolidayAuditLogWhereUniqueInput
+    create: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput>
+  }
+
+  export type HolidayAuditLogCreateManyThemeInputEnvelope = {
+    data: HolidayAuditLogCreateManyThemeInput | HolidayAuditLogCreateManyThemeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HolidayAuditLogUpsertWithWhereUniqueWithoutThemeInput = {
+    where: HolidayAuditLogWhereUniqueInput
+    update: XOR<HolidayAuditLogUpdateWithoutThemeInput, HolidayAuditLogUncheckedUpdateWithoutThemeInput>
+    create: XOR<HolidayAuditLogCreateWithoutThemeInput, HolidayAuditLogUncheckedCreateWithoutThemeInput>
+  }
+
+  export type HolidayAuditLogUpdateWithWhereUniqueWithoutThemeInput = {
+    where: HolidayAuditLogWhereUniqueInput
+    data: XOR<HolidayAuditLogUpdateWithoutThemeInput, HolidayAuditLogUncheckedUpdateWithoutThemeInput>
+  }
+
+  export type HolidayAuditLogUpdateManyWithWhereWithoutThemeInput = {
+    where: HolidayAuditLogScalarWhereInput
+    data: XOR<HolidayAuditLogUpdateManyMutationInput, HolidayAuditLogUncheckedUpdateManyWithoutThemeInput>
+  }
+
+  export type HolidayAuditLogScalarWhereInput = {
+    AND?: HolidayAuditLogScalarWhereInput | HolidayAuditLogScalarWhereInput[]
+    OR?: HolidayAuditLogScalarWhereInput[]
+    NOT?: HolidayAuditLogScalarWhereInput | HolidayAuditLogScalarWhereInput[]
+    id?: StringFilter<"HolidayAuditLog"> | string
+    themeId?: StringNullableFilter<"HolidayAuditLog"> | string | null
+    adminUserId?: StringFilter<"HolidayAuditLog"> | string
+    action?: StringFilter<"HolidayAuditLog"> | string
+    summary?: StringFilter<"HolidayAuditLog"> | string
+    createdAt?: DateTimeFilter<"HolidayAuditLog"> | Date | string
+  }
+
+  export type HolidayThemeCreateWithoutAuditLogsInput = {
+    id?: string
+    name: string
+    holidayKey: string
+    presetKey?: string | null
+    status?: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle?: string
+    colorScheme: JsonNullValueInput | InputJsonValue
+    decorations: JsonNullValueInput | InputJsonValue
+    placement: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: string | null
+    mobileBannerUrl?: string | null
+    bannerAltText?: string | null
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    timezone?: string
+    createdBy?: string | null
+    updatedBy?: string | null
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayThemeUncheckedCreateWithoutAuditLogsInput = {
+    id?: string
+    name: string
+    holidayKey: string
+    presetKey?: string | null
+    status?: $Enums.HolidayThemeStatus
+    title: string
+    greetingMessage: string
+    decorationStyle?: string
+    colorScheme: JsonNullValueInput | InputJsonValue
+    decorations: JsonNullValueInput | InputJsonValue
+    placement: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: string | null
+    mobileBannerUrl?: string | null
+    bannerAltText?: string | null
+    usePresetBanner?: boolean
+    autoActivate?: boolean
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    timezone?: string
+    createdBy?: string | null
+    updatedBy?: string | null
+    publishedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HolidayThemeCreateOrConnectWithoutAuditLogsInput = {
+    where: HolidayThemeWhereUniqueInput
+    create: XOR<HolidayThemeCreateWithoutAuditLogsInput, HolidayThemeUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type HolidayThemeUpsertWithoutAuditLogsInput = {
+    update: XOR<HolidayThemeUpdateWithoutAuditLogsInput, HolidayThemeUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<HolidayThemeCreateWithoutAuditLogsInput, HolidayThemeUncheckedCreateWithoutAuditLogsInput>
+    where?: HolidayThemeWhereInput
+  }
+
+  export type HolidayThemeUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: HolidayThemeWhereInput
+    data: XOR<HolidayThemeUpdateWithoutAuditLogsInput, HolidayThemeUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type HolidayThemeUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayThemeUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    holidayKey?: StringFieldUpdateOperationsInput | string
+    presetKey?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumHolidayThemeStatusFieldUpdateOperationsInput | $Enums.HolidayThemeStatus
+    title?: StringFieldUpdateOperationsInput | string
+    greetingMessage?: StringFieldUpdateOperationsInput | string
+    decorationStyle?: StringFieldUpdateOperationsInput | string
+    colorScheme?: JsonNullValueInput | InputJsonValue
+    decorations?: JsonNullValueInput | InputJsonValue
+    placement?: JsonNullValueInput | InputJsonValue
+    desktopBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileBannerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    usePresetBanner?: BoolFieldUpdateOperationsInput | boolean
+    autoActivate?: BoolFieldUpdateOperationsInput | boolean
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AccessAttemptLogCreateManyUserInput = {
     id?: string
     sessionId?: string | null
@@ -107350,6 +112170,38 @@ export namespace Prisma {
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogCreateManyThemeInput = {
+    id?: string
+    adminUserId: string
+    action: string
+    summary: string
+    createdAt?: Date | string
+  }
+
+  export type HolidayAuditLogUpdateWithoutThemeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogUncheckedUpdateWithoutThemeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayAuditLogUncheckedUpdateManyWithoutThemeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminUserId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
