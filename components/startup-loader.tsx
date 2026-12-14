@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 
-const STARTUP_VIDEO_SRC = "/85566dac-8531-4649-a349-f99cafa83650.mp4"
+const DESKTOP_MEDIA_SRC = "/VIDEO/Santa_sliding_across_ice_landscape_3d6f5c05.gif"
+const MOBILE_VIDEO_SRC = "/VIDEO/Father_Christmas_sliding_on_ice_1e5bd23e.mp4"
 const STARTUP_DURATION_MS = 10_000
 
 export function StartupLoader() {
@@ -13,6 +14,7 @@ export function StartupLoader() {
 
   const [loading, setLoading] = useState(!isAdminRoute)
   const [shouldRender, setShouldRender] = useState(!isAdminRoute)
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => {
@@ -22,23 +24,32 @@ export function StartupLoader() {
       return
     }
 
-    const videoEl = videoRef.current
-    if (videoEl) {
-      videoEl.muted = true
-      const playPromise = videoEl.play()
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Autoplay blocked by browser policy; timer still completes cleanly
-        })
-      }
-    }
+    const mq = window.matchMedia("(min-width: 768px)")
+    const updateViewport = () => setIsDesktop(mq.matches)
+    updateViewport()
+    mq.addEventListener("change", updateViewport)
 
     const timer = setTimeout(() => {
       setLoading(false)
     }, STARTUP_DURATION_MS)
 
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      mq.removeEventListener("change", updateViewport)
+    }
   }, [isAdminRoute])
+
+  useEffect(() => {
+    if (isDesktop === false && videoRef.current) {
+      videoRef.current.muted = true
+      const playPromise = videoRef.current.play()
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Autoplay blocked by browser policy; 10s timer still completes cleanly
+        })
+      }
+    }
+  }, [isDesktop])
 
   useEffect(() => {
     if (!loading) {
@@ -60,17 +71,28 @@ export function StartupLoader() {
         !loading ? "opacity-0 pointer-events-none" : "opacity-100"
       )}
     >
-      <video
-        ref={videoRef}
-        src={STARTUP_VIDEO_SRC}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        onError={() => setLoading(false)}
-        className="h-full w-full object-contain"
-      />
+      {isDesktop === true && (
+        <img
+          src={DESKTOP_MEDIA_SRC}
+          alt="YIF Capital Merry Christmas"
+          onError={() => setLoading(false)}
+          className="h-full w-full object-contain"
+        />
+      )}
+
+      {isDesktop === false && (
+        <video
+          ref={videoRef}
+          src={MOBILE_VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onError={() => setLoading(false)}
+          className="h-full w-full object-contain"
+        />
+      )}
 
       {/* Subtle bottom progress bar (10s) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-white/10">
