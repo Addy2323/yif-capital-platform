@@ -13,6 +13,7 @@ import { PortfolioInsightPopup } from '@/components/insights/PortfolioInsightPop
 import { ThemeProvider } from '@/components/theme-provider'
 import { AppUpdateProvider } from '@/components/AppUpdateBanner'
 import { NavigationProgress } from '@/components/NavigationProgress'
+import { StartupLoader } from '@/components/startup-loader'
 import { HolidayDecorations } from '@/components/holiday/HolidayDecorations'
 import './globals.css'
 
@@ -129,6 +130,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+        <Suspense fallback={null}><StartupLoader /></Suspense>
         <Suspense fallback={null}><NavigationProgress /></Suspense>
         <AuthProvider>
           <PwaInstallProvider>

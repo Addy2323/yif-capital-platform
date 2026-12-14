@@ -12,22 +12,22 @@ const SS_HOLIDAY_POPUP_DISMISSED = "yif_holiday_popup_dismissed_v1"
 const CACHE_TTL_MS = 15_000
 
 const SNOWFLAKE_PARTICLES = [
-  { left: "4%", size: 13, duration: "9.5s", delay: "0s", opacity: 0.75 },
-  { left: "10%", size: 9, duration: "12s", delay: "1.4s", opacity: 0.55 },
-  { left: "16%", size: 15, duration: "10.5s", delay: "2.8s", opacity: 0.8 },
-  { left: "22%", size: 10, duration: "13.5s", delay: "0.7s", opacity: 0.5 },
-  { left: "28%", size: 12, duration: "9s", delay: "3.6s", opacity: 0.7 },
-  { left: "34%", size: 14, duration: "11.5s", delay: "1.9s", opacity: 0.65 },
-  { left: "41%", size: 9, duration: "14s", delay: "4.2s", opacity: 0.5 },
-  { left: "47%", size: 16, duration: "10s", delay: "0.4s", opacity: 0.85 },
-  { left: "53%", size: 11, duration: "12.5s", delay: "2.5s", opacity: 0.6 },
-  { left: "59%", size: 13, duration: "9.8s", delay: "3.9s", opacity: 0.75 },
-  { left: "65%", size: 10, duration: "13s", delay: "1.1s", opacity: 0.55 },
-  { left: "71%", size: 15, duration: "10.2s", delay: "4.6s", opacity: 0.8 },
-  { left: "77%", size: 11, duration: "11.8s", delay: "2.1s", opacity: 0.65 },
-  { left: "83%", size: 14, duration: "9.2s", delay: "0.9s", opacity: 0.75 },
-  { left: "89%", size: 10, duration: "12.8s", delay: "3.2s", opacity: 0.55 },
-  { left: "95%", size: 13, duration: "10.8s", delay: "1.7s", opacity: 0.7 },
+  { left: "4%", size: 15, duration: "9.5s", delay: "0s", opacity: 0.85 },
+  { left: "10%", size: 12, duration: "12s", delay: "1.4s", opacity: 0.65 },
+  { left: "16%", size: 18, duration: "10.5s", delay: "2.8s", opacity: 0.9 },
+  { left: "22%", size: 13, duration: "13.5s", delay: "0.7s", opacity: 0.6 },
+  { left: "28%", size: 15, duration: "9s", delay: "3.6s", opacity: 0.8 },
+  { left: "34%", size: 17, duration: "11.5s", delay: "1.9s", opacity: 0.75 },
+  { left: "41%", size: 12, duration: "14s", delay: "4.2s", opacity: 0.65 },
+  { left: "47%", size: 20, duration: "10s", delay: "0.4s", opacity: 0.9 },
+  { left: "53%", size: 14, duration: "12.5s", delay: "2.5s", opacity: 0.7 },
+  { left: "59%", size: 16, duration: "9.8s", delay: "3.9s", opacity: 0.85 },
+  { left: "65%", size: 13, duration: "13s", delay: "1.1s", opacity: 0.65 },
+  { left: "71%", size: 18, duration: "10.2s", delay: "4.6s", opacity: 0.9 },
+  { left: "77%", size: 14, duration: "11.8s", delay: "2.1s", opacity: 0.75 },
+  { left: "83%", size: 17, duration: "9.2s", delay: "0.9s", opacity: 0.85 },
+  { left: "89%", size: 13, duration: "12.8s", delay: "3.2s", opacity: 0.65 },
+  { left: "95%", size: 16, duration: "10.8s", delay: "1.7s", opacity: 0.8 },
 ]
 
 function classifyRoute(pathname: string): "admin" | "homepage" | "auth" | "dashboard" | "other" {
@@ -85,7 +85,7 @@ export function FallingIceOverlay({
       aria-hidden="true"
       className={cn(
         "pointer-events-none overflow-hidden select-none",
-        contained ? "absolute inset-0 z-20" : "fixed inset-0 z-[58]"
+        contained ? "absolute inset-0 z-20" : "fixed inset-0 z-[85]"
       )}
     >
       {SNOWFLAKE_PARTICLES.map((flake, idx) => (
