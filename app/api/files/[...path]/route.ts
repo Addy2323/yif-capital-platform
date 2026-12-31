@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { readFile, stat } from "fs/promises"
-import { join, extname } from "path"
+import path, { join, extname } from "path"
+import { getPersistentUploadRoot } from "@/lib/meetings/storage"
 
 const MIME_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -15,6 +16,29 @@ const MIME_TYPES: Record<string, string> = {
   ".pdf": "application/pdf",
 }
 
+async function resolveExistingFile(relativePath: string): Promise<string | null> {
+  const roots = [
+    getPersistentUploadRoot(),
+    path.resolve(join(process.cwd(), "public", "uploads")),
+  ]
+
+  for (const root of roots) {
+    const candidate = path.resolve(join(root, relativePath))
+    const normalizedRoot = root.endsWith(path.sep) ? root : `${root}${path.sep}`
+    if (candidate !== root && !candidate.startsWith(normalizedRoot)) {
+      continue
+    }
+    try {
+      const s = await stat(candidate)
+      if (s.isFile()) return candidate
+    } catch {
+      // Try next root
+    }
+  }
+
+  return null
+}
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
@@ -23,25 +47,18 @@ export async function GET(
     const { path: segments } = await params
 
     // Prevent path-traversal attacks
-    if (segments.some((s) => s === ".." || s.includes("\\"))) {
+    if (
+      !segments?.length ||
+      segments.some((s) => s === ".." || s === "." || s.includes("\\") || s.includes("\0"))
+    ) {
       return NextResponse.json({ error: "Invalid path" }, { status: 400 })
     }
 
     const relativePath = segments.join("/")
-    const filePath = join(process.cwd(), "public", "uploads", relativePath)
+    const filePath = await resolveExistingFile(relativePath)
 
-    // Verify the file exists and is inside uploads
-    const resolvedPath = require("path").resolve(filePath)
-    const uploadsRoot = require("path").resolve(
-      join(process.cwd(), "public", "uploads")
-    )
-    if (!resolvedPath.startsWith(uploadsRoot)) {
-      return NextResponse.json({ error: "Access denied" }, { status: 403 })
-    }
-
-    const fileStat = await stat(filePath)
-    if (!fileStat.isFile()) {
-      return NextResponse.json({ error: "Not found" }, { status: 404 })
+    if (!filePath) {
+      return NextResponse.json({ error: "File not found" }, { status: 404 })
     }
 
     const ext = extname(filePath).toLowerCase()
@@ -54,10 +71,11 @@ export async function GET(
         "Content-Type": contentType,
         "Content-Length": String(buffer.length),
         "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
       },
     })
   } catch (error: any) {
-    if (error.code === "ENOENT") {
+    if (error?.code === "ENOENT") {
       return NextResponse.json({ error: "File not found" }, { status: 404 })
     }
     console.error("File serve error:", error)

@@ -298,6 +298,21 @@ export type HolidayTheme = $Result.DefaultSelection<Prisma.$HolidayThemePayload>
  * 
  */
 export type HolidayAuditLog = $Result.DefaultSelection<Prisma.$HolidayAuditLogPayload>
+/**
+ * Model Meeting
+ * 
+ */
+export type Meeting = $Result.DefaultSelection<Prisma.$MeetingPayload>
+/**
+ * Model Speaker
+ * 
+ */
+export type Speaker = $Result.DefaultSelection<Prisma.$SpeakerPayload>
+/**
+ * Model MeetingRegistration
+ * 
+ */
+export type MeetingRegistration = $Result.DefaultSelection<Prisma.$MeetingRegistrationPayload>
 
 /**
  * Enums
@@ -492,6 +507,23 @@ export const HolidayThemeStatus: {
 
 export type HolidayThemeStatus = (typeof HolidayThemeStatus)[keyof typeof HolidayThemeStatus]
 
+
+export const MeetingStatus: {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  CLOSED: 'CLOSED'
+};
+
+export type MeetingStatus = (typeof MeetingStatus)[keyof typeof MeetingStatus]
+
+
+export const MeetingPosterMode: {
+  GENERATED: 'GENERATED',
+  UPLOADED: 'UPLOADED'
+};
+
+export type MeetingPosterMode = (typeof MeetingPosterMode)[keyof typeof MeetingPosterMode]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -565,6 +597,14 @@ export const SmsNotificationType: typeof $Enums.SmsNotificationType
 export type HolidayThemeStatus = $Enums.HolidayThemeStatus
 
 export const HolidayThemeStatus: typeof $Enums.HolidayThemeStatus
+
+export type MeetingStatus = $Enums.MeetingStatus
+
+export const MeetingStatus: typeof $Enums.MeetingStatus
+
+export type MeetingPosterMode = $Enums.MeetingPosterMode
+
+export const MeetingPosterMode: typeof $Enums.MeetingPosterMode
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1253,6 +1293,36 @@ export class PrismaClient<
     * ```
     */
   get holidayAuditLog(): Prisma.HolidayAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.meeting`: Exposes CRUD operations for the **Meeting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Meetings
+    * const meetings = await prisma.meeting.findMany()
+    * ```
+    */
+  get meeting(): Prisma.MeetingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.speaker`: Exposes CRUD operations for the **Speaker** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Speakers
+    * const speakers = await prisma.speaker.findMany()
+    * ```
+    */
+  get speaker(): Prisma.SpeakerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.meetingRegistration`: Exposes CRUD operations for the **MeetingRegistration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MeetingRegistrations
+    * const meetingRegistrations = await prisma.meetingRegistration.findMany()
+    * ```
+    */
+  get meetingRegistration(): Prisma.MeetingRegistrationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1750,7 +1820,10 @@ export namespace Prisma {
     TeachYifSmsConfig: 'TeachYifSmsConfig',
     HolidayGlobalConfig: 'HolidayGlobalConfig',
     HolidayTheme: 'HolidayTheme',
-    HolidayAuditLog: 'HolidayAuditLog'
+    HolidayAuditLog: 'HolidayAuditLog',
+    Meeting: 'Meeting',
+    Speaker: 'Speaker',
+    MeetingRegistration: 'MeetingRegistration'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1769,7 +1842,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication" | "smsNotificationLog" | "smsTemplate" | "teachYifSmsConfig" | "holidayGlobalConfig" | "holidayTheme" | "holidayAuditLog"
+      modelProps: "user" | "userSession" | "enrollment" | "liveSession" | "accessToken" | "accessAttemptLog" | "payment" | "pricingPlan" | "passwordReset" | "otp" | "bulkSmsCampaign" | "manager" | "fund" | "fundDailySummary" | "fundNavHistory" | "fundPerformance" | "fundPortfolio" | "fundHolding" | "fundRisk" | "fundIncome" | "fundFinancials" | "fundBenchmarking" | "fundCompliance" | "fundAttribution" | "stock" | "stockPriceHistory" | "economicIndicator" | "dseMarketSummary" | "dseStock" | "portfolio" | "portfolioStock" | "portfolioFund" | "expertProfile" | "lmsCourse" | "courseModule" | "lesson" | "lmsCourseEnrollment" | "lessonProgress" | "quiz" | "quizQuestion" | "quizAttempt" | "expertAvailability" | "expertBooking" | "certificate" | "notification" | "lmsPayment" | "payoutRequest" | "readinessQuiz" | "readinessQuestion" | "readinessResult" | "instructorApplication" | "smsNotificationLog" | "smsTemplate" | "teachYifSmsConfig" | "holidayGlobalConfig" | "holidayTheme" | "holidayAuditLog" | "meeting" | "speaker" | "meetingRegistration"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5991,6 +6064,228 @@ export namespace Prisma {
           }
         }
       }
+      Meeting: {
+        payload: Prisma.$MeetingPayload<ExtArgs>
+        fields: Prisma.MeetingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MeetingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MeetingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          findFirst: {
+            args: Prisma.MeetingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MeetingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          findMany: {
+            args: Prisma.MeetingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>[]
+          }
+          create: {
+            args: Prisma.MeetingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          createMany: {
+            args: Prisma.MeetingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MeetingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>[]
+          }
+          delete: {
+            args: Prisma.MeetingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          update: {
+            args: Prisma.MeetingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          deleteMany: {
+            args: Prisma.MeetingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MeetingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MeetingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>[]
+          }
+          upsert: {
+            args: Prisma.MeetingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingPayload>
+          }
+          aggregate: {
+            args: Prisma.MeetingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMeeting>
+          }
+          groupBy: {
+            args: Prisma.MeetingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MeetingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MeetingCountArgs<ExtArgs>
+            result: $Utils.Optional<MeetingCountAggregateOutputType> | number
+          }
+        }
+      }
+      Speaker: {
+        payload: Prisma.$SpeakerPayload<ExtArgs>
+        fields: Prisma.SpeakerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SpeakerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SpeakerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          findFirst: {
+            args: Prisma.SpeakerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SpeakerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          findMany: {
+            args: Prisma.SpeakerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>[]
+          }
+          create: {
+            args: Prisma.SpeakerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          createMany: {
+            args: Prisma.SpeakerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SpeakerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>[]
+          }
+          delete: {
+            args: Prisma.SpeakerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          update: {
+            args: Prisma.SpeakerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          deleteMany: {
+            args: Prisma.SpeakerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SpeakerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SpeakerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>[]
+          }
+          upsert: {
+            args: Prisma.SpeakerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpeakerPayload>
+          }
+          aggregate: {
+            args: Prisma.SpeakerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSpeaker>
+          }
+          groupBy: {
+            args: Prisma.SpeakerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SpeakerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SpeakerCountArgs<ExtArgs>
+            result: $Utils.Optional<SpeakerCountAggregateOutputType> | number
+          }
+        }
+      }
+      MeetingRegistration: {
+        payload: Prisma.$MeetingRegistrationPayload<ExtArgs>
+        fields: Prisma.MeetingRegistrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MeetingRegistrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MeetingRegistrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          findFirst: {
+            args: Prisma.MeetingRegistrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MeetingRegistrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          findMany: {
+            args: Prisma.MeetingRegistrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>[]
+          }
+          create: {
+            args: Prisma.MeetingRegistrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          createMany: {
+            args: Prisma.MeetingRegistrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MeetingRegistrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>[]
+          }
+          delete: {
+            args: Prisma.MeetingRegistrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          update: {
+            args: Prisma.MeetingRegistrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.MeetingRegistrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MeetingRegistrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MeetingRegistrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>[]
+          }
+          upsert: {
+            args: Prisma.MeetingRegistrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MeetingRegistrationPayload>
+          }
+          aggregate: {
+            args: Prisma.MeetingRegistrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMeetingRegistration>
+          }
+          groupBy: {
+            args: Prisma.MeetingRegistrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MeetingRegistrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MeetingRegistrationCountArgs<ExtArgs>
+            result: $Utils.Optional<MeetingRegistrationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -6144,6 +6439,9 @@ export namespace Prisma {
     holidayGlobalConfig?: HolidayGlobalConfigOmit
     holidayTheme?: HolidayThemeOmit
     holidayAuditLog?: HolidayAuditLogOmit
+    meeting?: MeetingOmit
+    speaker?: SpeakerOmit
+    meetingRegistration?: MeetingRegistrationOmit
   }
 
   /* Types for Logging */
@@ -7063,6 +7361,46 @@ export namespace Prisma {
    */
   export type HolidayThemeCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: HolidayAuditLogWhereInput
+  }
+
+
+  /**
+   * Count Type MeetingCountOutputType
+   */
+
+  export type MeetingCountOutputType = {
+    speakers: number
+    registrations: number
+  }
+
+  export type MeetingCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    speakers?: boolean | MeetingCountOutputTypeCountSpeakersArgs
+    registrations?: boolean | MeetingCountOutputTypeCountRegistrationsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MeetingCountOutputType without action
+   */
+  export type MeetingCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingCountOutputType
+     */
+    select?: MeetingCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MeetingCountOutputType without action
+   */
+  export type MeetingCountOutputTypeCountSpeakersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SpeakerWhereInput
+  }
+
+  /**
+   * MeetingCountOutputType without action
+   */
+  export type MeetingCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingRegistrationWhereInput
   }
 
 
@@ -76092,6 +76430,3462 @@ export namespace Prisma {
 
 
   /**
+   * Model Meeting
+   */
+
+  export type AggregateMeeting = {
+    _count: MeetingCountAggregateOutputType | null
+    _min: MeetingMinAggregateOutputType | null
+    _max: MeetingMaxAggregateOutputType | null
+  }
+
+  export type MeetingMinAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    theme: string | null
+    seriesName: string | null
+    startsAt: Date | null
+    platform: string | null
+    meetingUrl: string | null
+    posterMode: $Enums.MeetingPosterMode | null
+    posterUrl: string | null
+    footerSocial: string | null
+    footerPhone: string | null
+    footerEmail: string | null
+    status: $Enums.MeetingStatus | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MeetingMaxAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    theme: string | null
+    seriesName: string | null
+    startsAt: Date | null
+    platform: string | null
+    meetingUrl: string | null
+    posterMode: $Enums.MeetingPosterMode | null
+    posterUrl: string | null
+    footerSocial: string | null
+    footerPhone: string | null
+    footerEmail: string | null
+    status: $Enums.MeetingStatus | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MeetingCountAggregateOutputType = {
+    id: number
+    slug: number
+    theme: number
+    seriesName: number
+    startsAt: number
+    platform: number
+    meetingUrl: number
+    posterMode: number
+    posterUrl: number
+    footerSocial: number
+    footerPhone: number
+    footerEmail: number
+    status: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MeetingMinAggregateInputType = {
+    id?: true
+    slug?: true
+    theme?: true
+    seriesName?: true
+    startsAt?: true
+    platform?: true
+    meetingUrl?: true
+    posterMode?: true
+    posterUrl?: true
+    footerSocial?: true
+    footerPhone?: true
+    footerEmail?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MeetingMaxAggregateInputType = {
+    id?: true
+    slug?: true
+    theme?: true
+    seriesName?: true
+    startsAt?: true
+    platform?: true
+    meetingUrl?: true
+    posterMode?: true
+    posterUrl?: true
+    footerSocial?: true
+    footerPhone?: true
+    footerEmail?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MeetingCountAggregateInputType = {
+    id?: true
+    slug?: true
+    theme?: true
+    seriesName?: true
+    startsAt?: true
+    platform?: true
+    meetingUrl?: true
+    posterMode?: true
+    posterUrl?: true
+    footerSocial?: true
+    footerPhone?: true
+    footerEmail?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MeetingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Meeting to aggregate.
+     */
+    where?: MeetingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Meetings to fetch.
+     */
+    orderBy?: MeetingOrderByWithRelationInput | MeetingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MeetingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Meetings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Meetings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Meetings
+    **/
+    _count?: true | MeetingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MeetingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MeetingMaxAggregateInputType
+  }
+
+  export type GetMeetingAggregateType<T extends MeetingAggregateArgs> = {
+        [P in keyof T & keyof AggregateMeeting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMeeting[P]>
+      : GetScalarType<T[P], AggregateMeeting[P]>
+  }
+
+
+
+
+  export type MeetingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingWhereInput
+    orderBy?: MeetingOrderByWithAggregationInput | MeetingOrderByWithAggregationInput[]
+    by: MeetingScalarFieldEnum[] | MeetingScalarFieldEnum
+    having?: MeetingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MeetingCountAggregateInputType | true
+    _min?: MeetingMinAggregateInputType
+    _max?: MeetingMaxAggregateInputType
+  }
+
+  export type MeetingGroupByOutputType = {
+    id: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date
+    platform: string
+    meetingUrl: string
+    posterMode: $Enums.MeetingPosterMode
+    posterUrl: string | null
+    footerSocial: string | null
+    footerPhone: string | null
+    footerEmail: string | null
+    status: $Enums.MeetingStatus
+    createdBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MeetingCountAggregateOutputType | null
+    _min: MeetingMinAggregateOutputType | null
+    _max: MeetingMaxAggregateOutputType | null
+  }
+
+  type GetMeetingGroupByPayload<T extends MeetingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MeetingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MeetingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MeetingGroupByOutputType[P]>
+            : GetScalarType<T[P], MeetingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MeetingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    theme?: boolean
+    seriesName?: boolean
+    startsAt?: boolean
+    platform?: boolean
+    meetingUrl?: boolean
+    posterMode?: boolean
+    posterUrl?: boolean
+    footerSocial?: boolean
+    footerPhone?: boolean
+    footerEmail?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    speakers?: boolean | Meeting$speakersArgs<ExtArgs>
+    registrations?: boolean | Meeting$registrationsArgs<ExtArgs>
+    _count?: boolean | MeetingCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["meeting"]>
+
+  export type MeetingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    theme?: boolean
+    seriesName?: boolean
+    startsAt?: boolean
+    platform?: boolean
+    meetingUrl?: boolean
+    posterMode?: boolean
+    posterUrl?: boolean
+    footerSocial?: boolean
+    footerPhone?: boolean
+    footerEmail?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["meeting"]>
+
+  export type MeetingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    theme?: boolean
+    seriesName?: boolean
+    startsAt?: boolean
+    platform?: boolean
+    meetingUrl?: boolean
+    posterMode?: boolean
+    posterUrl?: boolean
+    footerSocial?: boolean
+    footerPhone?: boolean
+    footerEmail?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["meeting"]>
+
+  export type MeetingSelectScalar = {
+    id?: boolean
+    slug?: boolean
+    theme?: boolean
+    seriesName?: boolean
+    startsAt?: boolean
+    platform?: boolean
+    meetingUrl?: boolean
+    posterMode?: boolean
+    posterUrl?: boolean
+    footerSocial?: boolean
+    footerPhone?: boolean
+    footerEmail?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MeetingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "theme" | "seriesName" | "startsAt" | "platform" | "meetingUrl" | "posterMode" | "posterUrl" | "footerSocial" | "footerPhone" | "footerEmail" | "status" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["meeting"]>
+  export type MeetingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    speakers?: boolean | Meeting$speakersArgs<ExtArgs>
+    registrations?: boolean | Meeting$registrationsArgs<ExtArgs>
+    _count?: boolean | MeetingCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type MeetingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type MeetingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $MeetingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Meeting"
+    objects: {
+      speakers: Prisma.$SpeakerPayload<ExtArgs>[]
+      registrations: Prisma.$MeetingRegistrationPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      slug: string
+      theme: string
+      seriesName: string
+      startsAt: Date
+      platform: string
+      meetingUrl: string
+      posterMode: $Enums.MeetingPosterMode
+      posterUrl: string | null
+      footerSocial: string | null
+      footerPhone: string | null
+      footerEmail: string | null
+      status: $Enums.MeetingStatus
+      createdBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["meeting"]>
+    composites: {}
+  }
+
+  type MeetingGetPayload<S extends boolean | null | undefined | MeetingDefaultArgs> = $Result.GetResult<Prisma.$MeetingPayload, S>
+
+  type MeetingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MeetingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MeetingCountAggregateInputType | true
+    }
+
+  export interface MeetingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Meeting'], meta: { name: 'Meeting' } }
+    /**
+     * Find zero or one Meeting that matches the filter.
+     * @param {MeetingFindUniqueArgs} args - Arguments to find a Meeting
+     * @example
+     * // Get one Meeting
+     * const meeting = await prisma.meeting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MeetingFindUniqueArgs>(args: SelectSubset<T, MeetingFindUniqueArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Meeting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MeetingFindUniqueOrThrowArgs} args - Arguments to find a Meeting
+     * @example
+     * // Get one Meeting
+     * const meeting = await prisma.meeting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MeetingFindUniqueOrThrowArgs>(args: SelectSubset<T, MeetingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Meeting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingFindFirstArgs} args - Arguments to find a Meeting
+     * @example
+     * // Get one Meeting
+     * const meeting = await prisma.meeting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MeetingFindFirstArgs>(args?: SelectSubset<T, MeetingFindFirstArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Meeting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingFindFirstOrThrowArgs} args - Arguments to find a Meeting
+     * @example
+     * // Get one Meeting
+     * const meeting = await prisma.meeting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MeetingFindFirstOrThrowArgs>(args?: SelectSubset<T, MeetingFindFirstOrThrowArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Meetings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Meetings
+     * const meetings = await prisma.meeting.findMany()
+     * 
+     * // Get first 10 Meetings
+     * const meetings = await prisma.meeting.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const meetingWithIdOnly = await prisma.meeting.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MeetingFindManyArgs>(args?: SelectSubset<T, MeetingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Meeting.
+     * @param {MeetingCreateArgs} args - Arguments to create a Meeting.
+     * @example
+     * // Create one Meeting
+     * const Meeting = await prisma.meeting.create({
+     *   data: {
+     *     // ... data to create a Meeting
+     *   }
+     * })
+     * 
+     */
+    create<T extends MeetingCreateArgs>(args: SelectSubset<T, MeetingCreateArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Meetings.
+     * @param {MeetingCreateManyArgs} args - Arguments to create many Meetings.
+     * @example
+     * // Create many Meetings
+     * const meeting = await prisma.meeting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MeetingCreateManyArgs>(args?: SelectSubset<T, MeetingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Meetings and returns the data saved in the database.
+     * @param {MeetingCreateManyAndReturnArgs} args - Arguments to create many Meetings.
+     * @example
+     * // Create many Meetings
+     * const meeting = await prisma.meeting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Meetings and only return the `id`
+     * const meetingWithIdOnly = await prisma.meeting.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MeetingCreateManyAndReturnArgs>(args?: SelectSubset<T, MeetingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Meeting.
+     * @param {MeetingDeleteArgs} args - Arguments to delete one Meeting.
+     * @example
+     * // Delete one Meeting
+     * const Meeting = await prisma.meeting.delete({
+     *   where: {
+     *     // ... filter to delete one Meeting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MeetingDeleteArgs>(args: SelectSubset<T, MeetingDeleteArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Meeting.
+     * @param {MeetingUpdateArgs} args - Arguments to update one Meeting.
+     * @example
+     * // Update one Meeting
+     * const meeting = await prisma.meeting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MeetingUpdateArgs>(args: SelectSubset<T, MeetingUpdateArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Meetings.
+     * @param {MeetingDeleteManyArgs} args - Arguments to filter Meetings to delete.
+     * @example
+     * // Delete a few Meetings
+     * const { count } = await prisma.meeting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MeetingDeleteManyArgs>(args?: SelectSubset<T, MeetingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Meetings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Meetings
+     * const meeting = await prisma.meeting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MeetingUpdateManyArgs>(args: SelectSubset<T, MeetingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Meetings and returns the data updated in the database.
+     * @param {MeetingUpdateManyAndReturnArgs} args - Arguments to update many Meetings.
+     * @example
+     * // Update many Meetings
+     * const meeting = await prisma.meeting.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Meetings and only return the `id`
+     * const meetingWithIdOnly = await prisma.meeting.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MeetingUpdateManyAndReturnArgs>(args: SelectSubset<T, MeetingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Meeting.
+     * @param {MeetingUpsertArgs} args - Arguments to update or create a Meeting.
+     * @example
+     * // Update or create a Meeting
+     * const meeting = await prisma.meeting.upsert({
+     *   create: {
+     *     // ... data to create a Meeting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Meeting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MeetingUpsertArgs>(args: SelectSubset<T, MeetingUpsertArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Meetings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingCountArgs} args - Arguments to filter Meetings to count.
+     * @example
+     * // Count the number of Meetings
+     * const count = await prisma.meeting.count({
+     *   where: {
+     *     // ... the filter for the Meetings we want to count
+     *   }
+     * })
+    **/
+    count<T extends MeetingCountArgs>(
+      args?: Subset<T, MeetingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MeetingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Meeting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MeetingAggregateArgs>(args: Subset<T, MeetingAggregateArgs>): Prisma.PrismaPromise<GetMeetingAggregateType<T>>
+
+    /**
+     * Group by Meeting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MeetingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MeetingGroupByArgs['orderBy'] }
+        : { orderBy?: MeetingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MeetingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMeetingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Meeting model
+   */
+  readonly fields: MeetingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Meeting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MeetingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    speakers<T extends Meeting$speakersArgs<ExtArgs> = {}>(args?: Subset<T, Meeting$speakersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    registrations<T extends Meeting$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, Meeting$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Meeting model
+   */
+  interface MeetingFieldRefs {
+    readonly id: FieldRef<"Meeting", 'String'>
+    readonly slug: FieldRef<"Meeting", 'String'>
+    readonly theme: FieldRef<"Meeting", 'String'>
+    readonly seriesName: FieldRef<"Meeting", 'String'>
+    readonly startsAt: FieldRef<"Meeting", 'DateTime'>
+    readonly platform: FieldRef<"Meeting", 'String'>
+    readonly meetingUrl: FieldRef<"Meeting", 'String'>
+    readonly posterMode: FieldRef<"Meeting", 'MeetingPosterMode'>
+    readonly posterUrl: FieldRef<"Meeting", 'String'>
+    readonly footerSocial: FieldRef<"Meeting", 'String'>
+    readonly footerPhone: FieldRef<"Meeting", 'String'>
+    readonly footerEmail: FieldRef<"Meeting", 'String'>
+    readonly status: FieldRef<"Meeting", 'MeetingStatus'>
+    readonly createdBy: FieldRef<"Meeting", 'String'>
+    readonly createdAt: FieldRef<"Meeting", 'DateTime'>
+    readonly updatedAt: FieldRef<"Meeting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Meeting findUnique
+   */
+  export type MeetingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter, which Meeting to fetch.
+     */
+    where: MeetingWhereUniqueInput
+  }
+
+  /**
+   * Meeting findUniqueOrThrow
+   */
+  export type MeetingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter, which Meeting to fetch.
+     */
+    where: MeetingWhereUniqueInput
+  }
+
+  /**
+   * Meeting findFirst
+   */
+  export type MeetingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter, which Meeting to fetch.
+     */
+    where?: MeetingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Meetings to fetch.
+     */
+    orderBy?: MeetingOrderByWithRelationInput | MeetingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Meetings.
+     */
+    cursor?: MeetingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Meetings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Meetings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Meetings.
+     */
+    distinct?: MeetingScalarFieldEnum | MeetingScalarFieldEnum[]
+  }
+
+  /**
+   * Meeting findFirstOrThrow
+   */
+  export type MeetingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter, which Meeting to fetch.
+     */
+    where?: MeetingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Meetings to fetch.
+     */
+    orderBy?: MeetingOrderByWithRelationInput | MeetingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Meetings.
+     */
+    cursor?: MeetingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Meetings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Meetings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Meetings.
+     */
+    distinct?: MeetingScalarFieldEnum | MeetingScalarFieldEnum[]
+  }
+
+  /**
+   * Meeting findMany
+   */
+  export type MeetingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter, which Meetings to fetch.
+     */
+    where?: MeetingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Meetings to fetch.
+     */
+    orderBy?: MeetingOrderByWithRelationInput | MeetingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Meetings.
+     */
+    cursor?: MeetingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Meetings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Meetings.
+     */
+    skip?: number
+    distinct?: MeetingScalarFieldEnum | MeetingScalarFieldEnum[]
+  }
+
+  /**
+   * Meeting create
+   */
+  export type MeetingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Meeting.
+     */
+    data: XOR<MeetingCreateInput, MeetingUncheckedCreateInput>
+  }
+
+  /**
+   * Meeting createMany
+   */
+  export type MeetingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Meetings.
+     */
+    data: MeetingCreateManyInput | MeetingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Meeting createManyAndReturn
+   */
+  export type MeetingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * The data used to create many Meetings.
+     */
+    data: MeetingCreateManyInput | MeetingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Meeting update
+   */
+  export type MeetingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Meeting.
+     */
+    data: XOR<MeetingUpdateInput, MeetingUncheckedUpdateInput>
+    /**
+     * Choose, which Meeting to update.
+     */
+    where: MeetingWhereUniqueInput
+  }
+
+  /**
+   * Meeting updateMany
+   */
+  export type MeetingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Meetings.
+     */
+    data: XOR<MeetingUpdateManyMutationInput, MeetingUncheckedUpdateManyInput>
+    /**
+     * Filter which Meetings to update
+     */
+    where?: MeetingWhereInput
+    /**
+     * Limit how many Meetings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Meeting updateManyAndReturn
+   */
+  export type MeetingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * The data used to update Meetings.
+     */
+    data: XOR<MeetingUpdateManyMutationInput, MeetingUncheckedUpdateManyInput>
+    /**
+     * Filter which Meetings to update
+     */
+    where?: MeetingWhereInput
+    /**
+     * Limit how many Meetings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Meeting upsert
+   */
+  export type MeetingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Meeting to update in case it exists.
+     */
+    where: MeetingWhereUniqueInput
+    /**
+     * In case the Meeting found by the `where` argument doesn't exist, create a new Meeting with this data.
+     */
+    create: XOR<MeetingCreateInput, MeetingUncheckedCreateInput>
+    /**
+     * In case the Meeting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MeetingUpdateInput, MeetingUncheckedUpdateInput>
+  }
+
+  /**
+   * Meeting delete
+   */
+  export type MeetingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+    /**
+     * Filter which Meeting to delete.
+     */
+    where: MeetingWhereUniqueInput
+  }
+
+  /**
+   * Meeting deleteMany
+   */
+  export type MeetingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Meetings to delete
+     */
+    where?: MeetingWhereInput
+    /**
+     * Limit how many Meetings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Meeting.speakers
+   */
+  export type Meeting$speakersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    where?: SpeakerWhereInput
+    orderBy?: SpeakerOrderByWithRelationInput | SpeakerOrderByWithRelationInput[]
+    cursor?: SpeakerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SpeakerScalarFieldEnum | SpeakerScalarFieldEnum[]
+  }
+
+  /**
+   * Meeting.registrations
+   */
+  export type Meeting$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    where?: MeetingRegistrationWhereInput
+    orderBy?: MeetingRegistrationOrderByWithRelationInput | MeetingRegistrationOrderByWithRelationInput[]
+    cursor?: MeetingRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MeetingRegistrationScalarFieldEnum | MeetingRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * Meeting without action
+   */
+  export type MeetingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Meeting
+     */
+    select?: MeetingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Meeting
+     */
+    omit?: MeetingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Speaker
+   */
+
+  export type AggregateSpeaker = {
+    _count: SpeakerCountAggregateOutputType | null
+    _avg: SpeakerAvgAggregateOutputType | null
+    _sum: SpeakerSumAggregateOutputType | null
+    _min: SpeakerMinAggregateOutputType | null
+    _max: SpeakerMaxAggregateOutputType | null
+  }
+
+  export type SpeakerAvgAggregateOutputType = {
+    order: number | null
+  }
+
+  export type SpeakerSumAggregateOutputType = {
+    order: number | null
+  }
+
+  export type SpeakerMinAggregateOutputType = {
+    id: string | null
+    meetingId: string | null
+    name: string | null
+    credentials: string | null
+    role: string | null
+    photoUrl: string | null
+    order: number | null
+  }
+
+  export type SpeakerMaxAggregateOutputType = {
+    id: string | null
+    meetingId: string | null
+    name: string | null
+    credentials: string | null
+    role: string | null
+    photoUrl: string | null
+    order: number | null
+  }
+
+  export type SpeakerCountAggregateOutputType = {
+    id: number
+    meetingId: number
+    name: number
+    credentials: number
+    role: number
+    photoUrl: number
+    order: number
+    _all: number
+  }
+
+
+  export type SpeakerAvgAggregateInputType = {
+    order?: true
+  }
+
+  export type SpeakerSumAggregateInputType = {
+    order?: true
+  }
+
+  export type SpeakerMinAggregateInputType = {
+    id?: true
+    meetingId?: true
+    name?: true
+    credentials?: true
+    role?: true
+    photoUrl?: true
+    order?: true
+  }
+
+  export type SpeakerMaxAggregateInputType = {
+    id?: true
+    meetingId?: true
+    name?: true
+    credentials?: true
+    role?: true
+    photoUrl?: true
+    order?: true
+  }
+
+  export type SpeakerCountAggregateInputType = {
+    id?: true
+    meetingId?: true
+    name?: true
+    credentials?: true
+    role?: true
+    photoUrl?: true
+    order?: true
+    _all?: true
+  }
+
+  export type SpeakerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Speaker to aggregate.
+     */
+    where?: SpeakerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Speakers to fetch.
+     */
+    orderBy?: SpeakerOrderByWithRelationInput | SpeakerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SpeakerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Speakers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Speakers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Speakers
+    **/
+    _count?: true | SpeakerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SpeakerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SpeakerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SpeakerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SpeakerMaxAggregateInputType
+  }
+
+  export type GetSpeakerAggregateType<T extends SpeakerAggregateArgs> = {
+        [P in keyof T & keyof AggregateSpeaker]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSpeaker[P]>
+      : GetScalarType<T[P], AggregateSpeaker[P]>
+  }
+
+
+
+
+  export type SpeakerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SpeakerWhereInput
+    orderBy?: SpeakerOrderByWithAggregationInput | SpeakerOrderByWithAggregationInput[]
+    by: SpeakerScalarFieldEnum[] | SpeakerScalarFieldEnum
+    having?: SpeakerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SpeakerCountAggregateInputType | true
+    _avg?: SpeakerAvgAggregateInputType
+    _sum?: SpeakerSumAggregateInputType
+    _min?: SpeakerMinAggregateInputType
+    _max?: SpeakerMaxAggregateInputType
+  }
+
+  export type SpeakerGroupByOutputType = {
+    id: string
+    meetingId: string
+    name: string
+    credentials: string | null
+    role: string
+    photoUrl: string | null
+    order: number
+    _count: SpeakerCountAggregateOutputType | null
+    _avg: SpeakerAvgAggregateOutputType | null
+    _sum: SpeakerSumAggregateOutputType | null
+    _min: SpeakerMinAggregateOutputType | null
+    _max: SpeakerMaxAggregateOutputType | null
+  }
+
+  type GetSpeakerGroupByPayload<T extends SpeakerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SpeakerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SpeakerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SpeakerGroupByOutputType[P]>
+            : GetScalarType<T[P], SpeakerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SpeakerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    name?: boolean
+    credentials?: boolean
+    role?: boolean
+    photoUrl?: boolean
+    order?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["speaker"]>
+
+  export type SpeakerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    name?: boolean
+    credentials?: boolean
+    role?: boolean
+    photoUrl?: boolean
+    order?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["speaker"]>
+
+  export type SpeakerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    name?: boolean
+    credentials?: boolean
+    role?: boolean
+    photoUrl?: boolean
+    order?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["speaker"]>
+
+  export type SpeakerSelectScalar = {
+    id?: boolean
+    meetingId?: boolean
+    name?: boolean
+    credentials?: boolean
+    role?: boolean
+    photoUrl?: boolean
+    order?: boolean
+  }
+
+  export type SpeakerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "meetingId" | "name" | "credentials" | "role" | "photoUrl" | "order", ExtArgs["result"]["speaker"]>
+  export type SpeakerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+  export type SpeakerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+  export type SpeakerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+
+  export type $SpeakerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Speaker"
+    objects: {
+      meeting: Prisma.$MeetingPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      meetingId: string
+      name: string
+      credentials: string | null
+      role: string
+      photoUrl: string | null
+      order: number
+    }, ExtArgs["result"]["speaker"]>
+    composites: {}
+  }
+
+  type SpeakerGetPayload<S extends boolean | null | undefined | SpeakerDefaultArgs> = $Result.GetResult<Prisma.$SpeakerPayload, S>
+
+  type SpeakerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SpeakerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SpeakerCountAggregateInputType | true
+    }
+
+  export interface SpeakerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Speaker'], meta: { name: 'Speaker' } }
+    /**
+     * Find zero or one Speaker that matches the filter.
+     * @param {SpeakerFindUniqueArgs} args - Arguments to find a Speaker
+     * @example
+     * // Get one Speaker
+     * const speaker = await prisma.speaker.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SpeakerFindUniqueArgs>(args: SelectSubset<T, SpeakerFindUniqueArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Speaker that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SpeakerFindUniqueOrThrowArgs} args - Arguments to find a Speaker
+     * @example
+     * // Get one Speaker
+     * const speaker = await prisma.speaker.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SpeakerFindUniqueOrThrowArgs>(args: SelectSubset<T, SpeakerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Speaker that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerFindFirstArgs} args - Arguments to find a Speaker
+     * @example
+     * // Get one Speaker
+     * const speaker = await prisma.speaker.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SpeakerFindFirstArgs>(args?: SelectSubset<T, SpeakerFindFirstArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Speaker that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerFindFirstOrThrowArgs} args - Arguments to find a Speaker
+     * @example
+     * // Get one Speaker
+     * const speaker = await prisma.speaker.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SpeakerFindFirstOrThrowArgs>(args?: SelectSubset<T, SpeakerFindFirstOrThrowArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Speakers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Speakers
+     * const speakers = await prisma.speaker.findMany()
+     * 
+     * // Get first 10 Speakers
+     * const speakers = await prisma.speaker.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const speakerWithIdOnly = await prisma.speaker.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SpeakerFindManyArgs>(args?: SelectSubset<T, SpeakerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Speaker.
+     * @param {SpeakerCreateArgs} args - Arguments to create a Speaker.
+     * @example
+     * // Create one Speaker
+     * const Speaker = await prisma.speaker.create({
+     *   data: {
+     *     // ... data to create a Speaker
+     *   }
+     * })
+     * 
+     */
+    create<T extends SpeakerCreateArgs>(args: SelectSubset<T, SpeakerCreateArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Speakers.
+     * @param {SpeakerCreateManyArgs} args - Arguments to create many Speakers.
+     * @example
+     * // Create many Speakers
+     * const speaker = await prisma.speaker.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SpeakerCreateManyArgs>(args?: SelectSubset<T, SpeakerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Speakers and returns the data saved in the database.
+     * @param {SpeakerCreateManyAndReturnArgs} args - Arguments to create many Speakers.
+     * @example
+     * // Create many Speakers
+     * const speaker = await prisma.speaker.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Speakers and only return the `id`
+     * const speakerWithIdOnly = await prisma.speaker.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SpeakerCreateManyAndReturnArgs>(args?: SelectSubset<T, SpeakerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Speaker.
+     * @param {SpeakerDeleteArgs} args - Arguments to delete one Speaker.
+     * @example
+     * // Delete one Speaker
+     * const Speaker = await prisma.speaker.delete({
+     *   where: {
+     *     // ... filter to delete one Speaker
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SpeakerDeleteArgs>(args: SelectSubset<T, SpeakerDeleteArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Speaker.
+     * @param {SpeakerUpdateArgs} args - Arguments to update one Speaker.
+     * @example
+     * // Update one Speaker
+     * const speaker = await prisma.speaker.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SpeakerUpdateArgs>(args: SelectSubset<T, SpeakerUpdateArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Speakers.
+     * @param {SpeakerDeleteManyArgs} args - Arguments to filter Speakers to delete.
+     * @example
+     * // Delete a few Speakers
+     * const { count } = await prisma.speaker.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SpeakerDeleteManyArgs>(args?: SelectSubset<T, SpeakerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Speakers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Speakers
+     * const speaker = await prisma.speaker.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SpeakerUpdateManyArgs>(args: SelectSubset<T, SpeakerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Speakers and returns the data updated in the database.
+     * @param {SpeakerUpdateManyAndReturnArgs} args - Arguments to update many Speakers.
+     * @example
+     * // Update many Speakers
+     * const speaker = await prisma.speaker.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Speakers and only return the `id`
+     * const speakerWithIdOnly = await prisma.speaker.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SpeakerUpdateManyAndReturnArgs>(args: SelectSubset<T, SpeakerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Speaker.
+     * @param {SpeakerUpsertArgs} args - Arguments to update or create a Speaker.
+     * @example
+     * // Update or create a Speaker
+     * const speaker = await prisma.speaker.upsert({
+     *   create: {
+     *     // ... data to create a Speaker
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Speaker we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SpeakerUpsertArgs>(args: SelectSubset<T, SpeakerUpsertArgs<ExtArgs>>): Prisma__SpeakerClient<$Result.GetResult<Prisma.$SpeakerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Speakers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerCountArgs} args - Arguments to filter Speakers to count.
+     * @example
+     * // Count the number of Speakers
+     * const count = await prisma.speaker.count({
+     *   where: {
+     *     // ... the filter for the Speakers we want to count
+     *   }
+     * })
+    **/
+    count<T extends SpeakerCountArgs>(
+      args?: Subset<T, SpeakerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SpeakerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Speaker.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SpeakerAggregateArgs>(args: Subset<T, SpeakerAggregateArgs>): Prisma.PrismaPromise<GetSpeakerAggregateType<T>>
+
+    /**
+     * Group by Speaker.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpeakerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SpeakerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SpeakerGroupByArgs['orderBy'] }
+        : { orderBy?: SpeakerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SpeakerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSpeakerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Speaker model
+   */
+  readonly fields: SpeakerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Speaker.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SpeakerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    meeting<T extends MeetingDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MeetingDefaultArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Speaker model
+   */
+  interface SpeakerFieldRefs {
+    readonly id: FieldRef<"Speaker", 'String'>
+    readonly meetingId: FieldRef<"Speaker", 'String'>
+    readonly name: FieldRef<"Speaker", 'String'>
+    readonly credentials: FieldRef<"Speaker", 'String'>
+    readonly role: FieldRef<"Speaker", 'String'>
+    readonly photoUrl: FieldRef<"Speaker", 'String'>
+    readonly order: FieldRef<"Speaker", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Speaker findUnique
+   */
+  export type SpeakerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter, which Speaker to fetch.
+     */
+    where: SpeakerWhereUniqueInput
+  }
+
+  /**
+   * Speaker findUniqueOrThrow
+   */
+  export type SpeakerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter, which Speaker to fetch.
+     */
+    where: SpeakerWhereUniqueInput
+  }
+
+  /**
+   * Speaker findFirst
+   */
+  export type SpeakerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter, which Speaker to fetch.
+     */
+    where?: SpeakerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Speakers to fetch.
+     */
+    orderBy?: SpeakerOrderByWithRelationInput | SpeakerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Speakers.
+     */
+    cursor?: SpeakerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Speakers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Speakers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Speakers.
+     */
+    distinct?: SpeakerScalarFieldEnum | SpeakerScalarFieldEnum[]
+  }
+
+  /**
+   * Speaker findFirstOrThrow
+   */
+  export type SpeakerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter, which Speaker to fetch.
+     */
+    where?: SpeakerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Speakers to fetch.
+     */
+    orderBy?: SpeakerOrderByWithRelationInput | SpeakerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Speakers.
+     */
+    cursor?: SpeakerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Speakers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Speakers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Speakers.
+     */
+    distinct?: SpeakerScalarFieldEnum | SpeakerScalarFieldEnum[]
+  }
+
+  /**
+   * Speaker findMany
+   */
+  export type SpeakerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter, which Speakers to fetch.
+     */
+    where?: SpeakerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Speakers to fetch.
+     */
+    orderBy?: SpeakerOrderByWithRelationInput | SpeakerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Speakers.
+     */
+    cursor?: SpeakerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Speakers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Speakers.
+     */
+    skip?: number
+    distinct?: SpeakerScalarFieldEnum | SpeakerScalarFieldEnum[]
+  }
+
+  /**
+   * Speaker create
+   */
+  export type SpeakerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Speaker.
+     */
+    data: XOR<SpeakerCreateInput, SpeakerUncheckedCreateInput>
+  }
+
+  /**
+   * Speaker createMany
+   */
+  export type SpeakerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Speakers.
+     */
+    data: SpeakerCreateManyInput | SpeakerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Speaker createManyAndReturn
+   */
+  export type SpeakerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * The data used to create many Speakers.
+     */
+    data: SpeakerCreateManyInput | SpeakerCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Speaker update
+   */
+  export type SpeakerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Speaker.
+     */
+    data: XOR<SpeakerUpdateInput, SpeakerUncheckedUpdateInput>
+    /**
+     * Choose, which Speaker to update.
+     */
+    where: SpeakerWhereUniqueInput
+  }
+
+  /**
+   * Speaker updateMany
+   */
+  export type SpeakerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Speakers.
+     */
+    data: XOR<SpeakerUpdateManyMutationInput, SpeakerUncheckedUpdateManyInput>
+    /**
+     * Filter which Speakers to update
+     */
+    where?: SpeakerWhereInput
+    /**
+     * Limit how many Speakers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Speaker updateManyAndReturn
+   */
+  export type SpeakerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * The data used to update Speakers.
+     */
+    data: XOR<SpeakerUpdateManyMutationInput, SpeakerUncheckedUpdateManyInput>
+    /**
+     * Filter which Speakers to update
+     */
+    where?: SpeakerWhereInput
+    /**
+     * Limit how many Speakers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Speaker upsert
+   */
+  export type SpeakerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Speaker to update in case it exists.
+     */
+    where: SpeakerWhereUniqueInput
+    /**
+     * In case the Speaker found by the `where` argument doesn't exist, create a new Speaker with this data.
+     */
+    create: XOR<SpeakerCreateInput, SpeakerUncheckedCreateInput>
+    /**
+     * In case the Speaker was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SpeakerUpdateInput, SpeakerUncheckedUpdateInput>
+  }
+
+  /**
+   * Speaker delete
+   */
+  export type SpeakerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+    /**
+     * Filter which Speaker to delete.
+     */
+    where: SpeakerWhereUniqueInput
+  }
+
+  /**
+   * Speaker deleteMany
+   */
+  export type SpeakerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Speakers to delete
+     */
+    where?: SpeakerWhereInput
+    /**
+     * Limit how many Speakers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Speaker without action
+   */
+  export type SpeakerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Speaker
+     */
+    select?: SpeakerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Speaker
+     */
+    omit?: SpeakerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpeakerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MeetingRegistration
+   */
+
+  export type AggregateMeetingRegistration = {
+    _count: MeetingRegistrationCountAggregateOutputType | null
+    _min: MeetingRegistrationMinAggregateOutputType | null
+    _max: MeetingRegistrationMaxAggregateOutputType | null
+  }
+
+  export type MeetingRegistrationMinAggregateOutputType = {
+    id: string | null
+    meetingId: string | null
+    fullName: string | null
+    address: string | null
+    phone: string | null
+    email: string | null
+    joinIntent: string | null
+    createdAt: Date | null
+  }
+
+  export type MeetingRegistrationMaxAggregateOutputType = {
+    id: string | null
+    meetingId: string | null
+    fullName: string | null
+    address: string | null
+    phone: string | null
+    email: string | null
+    joinIntent: string | null
+    createdAt: Date | null
+  }
+
+  export type MeetingRegistrationCountAggregateOutputType = {
+    id: number
+    meetingId: number
+    fullName: number
+    address: number
+    phone: number
+    email: number
+    joinIntent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MeetingRegistrationMinAggregateInputType = {
+    id?: true
+    meetingId?: true
+    fullName?: true
+    address?: true
+    phone?: true
+    email?: true
+    joinIntent?: true
+    createdAt?: true
+  }
+
+  export type MeetingRegistrationMaxAggregateInputType = {
+    id?: true
+    meetingId?: true
+    fullName?: true
+    address?: true
+    phone?: true
+    email?: true
+    joinIntent?: true
+    createdAt?: true
+  }
+
+  export type MeetingRegistrationCountAggregateInputType = {
+    id?: true
+    meetingId?: true
+    fullName?: true
+    address?: true
+    phone?: true
+    email?: true
+    joinIntent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MeetingRegistrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MeetingRegistration to aggregate.
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingRegistrations to fetch.
+     */
+    orderBy?: MeetingRegistrationOrderByWithRelationInput | MeetingRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MeetingRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MeetingRegistrations
+    **/
+    _count?: true | MeetingRegistrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MeetingRegistrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MeetingRegistrationMaxAggregateInputType
+  }
+
+  export type GetMeetingRegistrationAggregateType<T extends MeetingRegistrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateMeetingRegistration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMeetingRegistration[P]>
+      : GetScalarType<T[P], AggregateMeetingRegistration[P]>
+  }
+
+
+
+
+  export type MeetingRegistrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MeetingRegistrationWhereInput
+    orderBy?: MeetingRegistrationOrderByWithAggregationInput | MeetingRegistrationOrderByWithAggregationInput[]
+    by: MeetingRegistrationScalarFieldEnum[] | MeetingRegistrationScalarFieldEnum
+    having?: MeetingRegistrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MeetingRegistrationCountAggregateInputType | true
+    _min?: MeetingRegistrationMinAggregateInputType
+    _max?: MeetingRegistrationMaxAggregateInputType
+  }
+
+  export type MeetingRegistrationGroupByOutputType = {
+    id: string
+    meetingId: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent: string
+    createdAt: Date
+    _count: MeetingRegistrationCountAggregateOutputType | null
+    _min: MeetingRegistrationMinAggregateOutputType | null
+    _max: MeetingRegistrationMaxAggregateOutputType | null
+  }
+
+  type GetMeetingRegistrationGroupByPayload<T extends MeetingRegistrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MeetingRegistrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MeetingRegistrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MeetingRegistrationGroupByOutputType[P]>
+            : GetScalarType<T[P], MeetingRegistrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MeetingRegistrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    fullName?: boolean
+    address?: boolean
+    phone?: boolean
+    email?: boolean
+    joinIntent?: boolean
+    createdAt?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingRegistration"]>
+
+  export type MeetingRegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    fullName?: boolean
+    address?: boolean
+    phone?: boolean
+    email?: boolean
+    joinIntent?: boolean
+    createdAt?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingRegistration"]>
+
+  export type MeetingRegistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    meetingId?: boolean
+    fullName?: boolean
+    address?: boolean
+    phone?: boolean
+    email?: boolean
+    joinIntent?: boolean
+    createdAt?: boolean
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["meetingRegistration"]>
+
+  export type MeetingRegistrationSelectScalar = {
+    id?: boolean
+    meetingId?: boolean
+    fullName?: boolean
+    address?: boolean
+    phone?: boolean
+    email?: boolean
+    joinIntent?: boolean
+    createdAt?: boolean
+  }
+
+  export type MeetingRegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "meetingId" | "fullName" | "address" | "phone" | "email" | "joinIntent" | "createdAt", ExtArgs["result"]["meetingRegistration"]>
+  export type MeetingRegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+  export type MeetingRegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+  export type MeetingRegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    meeting?: boolean | MeetingDefaultArgs<ExtArgs>
+  }
+
+  export type $MeetingRegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MeetingRegistration"
+    objects: {
+      meeting: Prisma.$MeetingPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      meetingId: string
+      fullName: string
+      address: string
+      phone: string
+      email: string
+      joinIntent: string
+      createdAt: Date
+    }, ExtArgs["result"]["meetingRegistration"]>
+    composites: {}
+  }
+
+  type MeetingRegistrationGetPayload<S extends boolean | null | undefined | MeetingRegistrationDefaultArgs> = $Result.GetResult<Prisma.$MeetingRegistrationPayload, S>
+
+  type MeetingRegistrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MeetingRegistrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MeetingRegistrationCountAggregateInputType | true
+    }
+
+  export interface MeetingRegistrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MeetingRegistration'], meta: { name: 'MeetingRegistration' } }
+    /**
+     * Find zero or one MeetingRegistration that matches the filter.
+     * @param {MeetingRegistrationFindUniqueArgs} args - Arguments to find a MeetingRegistration
+     * @example
+     * // Get one MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MeetingRegistrationFindUniqueArgs>(args: SelectSubset<T, MeetingRegistrationFindUniqueArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MeetingRegistration that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MeetingRegistrationFindUniqueOrThrowArgs} args - Arguments to find a MeetingRegistration
+     * @example
+     * // Get one MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MeetingRegistrationFindUniqueOrThrowArgs>(args: SelectSubset<T, MeetingRegistrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MeetingRegistration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationFindFirstArgs} args - Arguments to find a MeetingRegistration
+     * @example
+     * // Get one MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MeetingRegistrationFindFirstArgs>(args?: SelectSubset<T, MeetingRegistrationFindFirstArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MeetingRegistration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationFindFirstOrThrowArgs} args - Arguments to find a MeetingRegistration
+     * @example
+     * // Get one MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MeetingRegistrationFindFirstOrThrowArgs>(args?: SelectSubset<T, MeetingRegistrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MeetingRegistrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MeetingRegistrations
+     * const meetingRegistrations = await prisma.meetingRegistration.findMany()
+     * 
+     * // Get first 10 MeetingRegistrations
+     * const meetingRegistrations = await prisma.meetingRegistration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const meetingRegistrationWithIdOnly = await prisma.meetingRegistration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MeetingRegistrationFindManyArgs>(args?: SelectSubset<T, MeetingRegistrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MeetingRegistration.
+     * @param {MeetingRegistrationCreateArgs} args - Arguments to create a MeetingRegistration.
+     * @example
+     * // Create one MeetingRegistration
+     * const MeetingRegistration = await prisma.meetingRegistration.create({
+     *   data: {
+     *     // ... data to create a MeetingRegistration
+     *   }
+     * })
+     * 
+     */
+    create<T extends MeetingRegistrationCreateArgs>(args: SelectSubset<T, MeetingRegistrationCreateArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MeetingRegistrations.
+     * @param {MeetingRegistrationCreateManyArgs} args - Arguments to create many MeetingRegistrations.
+     * @example
+     * // Create many MeetingRegistrations
+     * const meetingRegistration = await prisma.meetingRegistration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MeetingRegistrationCreateManyArgs>(args?: SelectSubset<T, MeetingRegistrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MeetingRegistrations and returns the data saved in the database.
+     * @param {MeetingRegistrationCreateManyAndReturnArgs} args - Arguments to create many MeetingRegistrations.
+     * @example
+     * // Create many MeetingRegistrations
+     * const meetingRegistration = await prisma.meetingRegistration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MeetingRegistrations and only return the `id`
+     * const meetingRegistrationWithIdOnly = await prisma.meetingRegistration.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MeetingRegistrationCreateManyAndReturnArgs>(args?: SelectSubset<T, MeetingRegistrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MeetingRegistration.
+     * @param {MeetingRegistrationDeleteArgs} args - Arguments to delete one MeetingRegistration.
+     * @example
+     * // Delete one MeetingRegistration
+     * const MeetingRegistration = await prisma.meetingRegistration.delete({
+     *   where: {
+     *     // ... filter to delete one MeetingRegistration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MeetingRegistrationDeleteArgs>(args: SelectSubset<T, MeetingRegistrationDeleteArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MeetingRegistration.
+     * @param {MeetingRegistrationUpdateArgs} args - Arguments to update one MeetingRegistration.
+     * @example
+     * // Update one MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MeetingRegistrationUpdateArgs>(args: SelectSubset<T, MeetingRegistrationUpdateArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MeetingRegistrations.
+     * @param {MeetingRegistrationDeleteManyArgs} args - Arguments to filter MeetingRegistrations to delete.
+     * @example
+     * // Delete a few MeetingRegistrations
+     * const { count } = await prisma.meetingRegistration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MeetingRegistrationDeleteManyArgs>(args?: SelectSubset<T, MeetingRegistrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MeetingRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MeetingRegistrations
+     * const meetingRegistration = await prisma.meetingRegistration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MeetingRegistrationUpdateManyArgs>(args: SelectSubset<T, MeetingRegistrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MeetingRegistrations and returns the data updated in the database.
+     * @param {MeetingRegistrationUpdateManyAndReturnArgs} args - Arguments to update many MeetingRegistrations.
+     * @example
+     * // Update many MeetingRegistrations
+     * const meetingRegistration = await prisma.meetingRegistration.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MeetingRegistrations and only return the `id`
+     * const meetingRegistrationWithIdOnly = await prisma.meetingRegistration.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MeetingRegistrationUpdateManyAndReturnArgs>(args: SelectSubset<T, MeetingRegistrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MeetingRegistration.
+     * @param {MeetingRegistrationUpsertArgs} args - Arguments to update or create a MeetingRegistration.
+     * @example
+     * // Update or create a MeetingRegistration
+     * const meetingRegistration = await prisma.meetingRegistration.upsert({
+     *   create: {
+     *     // ... data to create a MeetingRegistration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MeetingRegistration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MeetingRegistrationUpsertArgs>(args: SelectSubset<T, MeetingRegistrationUpsertArgs<ExtArgs>>): Prisma__MeetingRegistrationClient<$Result.GetResult<Prisma.$MeetingRegistrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MeetingRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationCountArgs} args - Arguments to filter MeetingRegistrations to count.
+     * @example
+     * // Count the number of MeetingRegistrations
+     * const count = await prisma.meetingRegistration.count({
+     *   where: {
+     *     // ... the filter for the MeetingRegistrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends MeetingRegistrationCountArgs>(
+      args?: Subset<T, MeetingRegistrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MeetingRegistrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MeetingRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MeetingRegistrationAggregateArgs>(args: Subset<T, MeetingRegistrationAggregateArgs>): Prisma.PrismaPromise<GetMeetingRegistrationAggregateType<T>>
+
+    /**
+     * Group by MeetingRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MeetingRegistrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MeetingRegistrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MeetingRegistrationGroupByArgs['orderBy'] }
+        : { orderBy?: MeetingRegistrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MeetingRegistrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMeetingRegistrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MeetingRegistration model
+   */
+  readonly fields: MeetingRegistrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MeetingRegistration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MeetingRegistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    meeting<T extends MeetingDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MeetingDefaultArgs<ExtArgs>>): Prisma__MeetingClient<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MeetingRegistration model
+   */
+  interface MeetingRegistrationFieldRefs {
+    readonly id: FieldRef<"MeetingRegistration", 'String'>
+    readonly meetingId: FieldRef<"MeetingRegistration", 'String'>
+    readonly fullName: FieldRef<"MeetingRegistration", 'String'>
+    readonly address: FieldRef<"MeetingRegistration", 'String'>
+    readonly phone: FieldRef<"MeetingRegistration", 'String'>
+    readonly email: FieldRef<"MeetingRegistration", 'String'>
+    readonly joinIntent: FieldRef<"MeetingRegistration", 'String'>
+    readonly createdAt: FieldRef<"MeetingRegistration", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MeetingRegistration findUnique
+   */
+  export type MeetingRegistrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingRegistration to fetch.
+     */
+    where: MeetingRegistrationWhereUniqueInput
+  }
+
+  /**
+   * MeetingRegistration findUniqueOrThrow
+   */
+  export type MeetingRegistrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingRegistration to fetch.
+     */
+    where: MeetingRegistrationWhereUniqueInput
+  }
+
+  /**
+   * MeetingRegistration findFirst
+   */
+  export type MeetingRegistrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingRegistration to fetch.
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingRegistrations to fetch.
+     */
+    orderBy?: MeetingRegistrationOrderByWithRelationInput | MeetingRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MeetingRegistrations.
+     */
+    cursor?: MeetingRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MeetingRegistrations.
+     */
+    distinct?: MeetingRegistrationScalarFieldEnum | MeetingRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingRegistration findFirstOrThrow
+   */
+  export type MeetingRegistrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingRegistration to fetch.
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingRegistrations to fetch.
+     */
+    orderBy?: MeetingRegistrationOrderByWithRelationInput | MeetingRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MeetingRegistrations.
+     */
+    cursor?: MeetingRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MeetingRegistrations.
+     */
+    distinct?: MeetingRegistrationScalarFieldEnum | MeetingRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingRegistration findMany
+   */
+  export type MeetingRegistrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which MeetingRegistrations to fetch.
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MeetingRegistrations to fetch.
+     */
+    orderBy?: MeetingRegistrationOrderByWithRelationInput | MeetingRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MeetingRegistrations.
+     */
+    cursor?: MeetingRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MeetingRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MeetingRegistrations.
+     */
+    skip?: number
+    distinct?: MeetingRegistrationScalarFieldEnum | MeetingRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * MeetingRegistration create
+   */
+  export type MeetingRegistrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MeetingRegistration.
+     */
+    data: XOR<MeetingRegistrationCreateInput, MeetingRegistrationUncheckedCreateInput>
+  }
+
+  /**
+   * MeetingRegistration createMany
+   */
+  export type MeetingRegistrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MeetingRegistrations.
+     */
+    data: MeetingRegistrationCreateManyInput | MeetingRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MeetingRegistration createManyAndReturn
+   */
+  export type MeetingRegistrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to create many MeetingRegistrations.
+     */
+    data: MeetingRegistrationCreateManyInput | MeetingRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MeetingRegistration update
+   */
+  export type MeetingRegistrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MeetingRegistration.
+     */
+    data: XOR<MeetingRegistrationUpdateInput, MeetingRegistrationUncheckedUpdateInput>
+    /**
+     * Choose, which MeetingRegistration to update.
+     */
+    where: MeetingRegistrationWhereUniqueInput
+  }
+
+  /**
+   * MeetingRegistration updateMany
+   */
+  export type MeetingRegistrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MeetingRegistrations.
+     */
+    data: XOR<MeetingRegistrationUpdateManyMutationInput, MeetingRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which MeetingRegistrations to update
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * Limit how many MeetingRegistrations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MeetingRegistration updateManyAndReturn
+   */
+  export type MeetingRegistrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to update MeetingRegistrations.
+     */
+    data: XOR<MeetingRegistrationUpdateManyMutationInput, MeetingRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which MeetingRegistrations to update
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * Limit how many MeetingRegistrations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MeetingRegistration upsert
+   */
+  export type MeetingRegistrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MeetingRegistration to update in case it exists.
+     */
+    where: MeetingRegistrationWhereUniqueInput
+    /**
+     * In case the MeetingRegistration found by the `where` argument doesn't exist, create a new MeetingRegistration with this data.
+     */
+    create: XOR<MeetingRegistrationCreateInput, MeetingRegistrationUncheckedCreateInput>
+    /**
+     * In case the MeetingRegistration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MeetingRegistrationUpdateInput, MeetingRegistrationUncheckedUpdateInput>
+  }
+
+  /**
+   * MeetingRegistration delete
+   */
+  export type MeetingRegistrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter which MeetingRegistration to delete.
+     */
+    where: MeetingRegistrationWhereUniqueInput
+  }
+
+  /**
+   * MeetingRegistration deleteMany
+   */
+  export type MeetingRegistrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MeetingRegistrations to delete
+     */
+    where?: MeetingRegistrationWhereInput
+    /**
+     * Limit how many MeetingRegistrations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MeetingRegistration without action
+   */
+  export type MeetingRegistrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MeetingRegistration
+     */
+    select?: MeetingRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MeetingRegistration
+     */
+    omit?: MeetingRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MeetingRegistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -77159,6 +80953,55 @@ export namespace Prisma {
   export type HolidayAuditLogScalarFieldEnum = (typeof HolidayAuditLogScalarFieldEnum)[keyof typeof HolidayAuditLogScalarFieldEnum]
 
 
+  export const MeetingScalarFieldEnum: {
+    id: 'id',
+    slug: 'slug',
+    theme: 'theme',
+    seriesName: 'seriesName',
+    startsAt: 'startsAt',
+    platform: 'platform',
+    meetingUrl: 'meetingUrl',
+    posterMode: 'posterMode',
+    posterUrl: 'posterUrl',
+    footerSocial: 'footerSocial',
+    footerPhone: 'footerPhone',
+    footerEmail: 'footerEmail',
+    status: 'status',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum]
+
+
+  export const SpeakerScalarFieldEnum: {
+    id: 'id',
+    meetingId: 'meetingId',
+    name: 'name',
+    credentials: 'credentials',
+    role: 'role',
+    photoUrl: 'photoUrl',
+    order: 'order'
+  };
+
+  export type SpeakerScalarFieldEnum = (typeof SpeakerScalarFieldEnum)[keyof typeof SpeakerScalarFieldEnum]
+
+
+  export const MeetingRegistrationScalarFieldEnum: {
+    id: 'id',
+    meetingId: 'meetingId',
+    fullName: 'fullName',
+    address: 'address',
+    phone: 'phone',
+    email: 'email',
+    joinIntent: 'joinIntent',
+    createdAt: 'createdAt'
+  };
+
+  export type MeetingRegistrationScalarFieldEnum = (typeof MeetingRegistrationScalarFieldEnum)[keyof typeof MeetingRegistrationScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -77538,6 +81381,34 @@ export namespace Prisma {
    * Reference to a field of type 'HolidayThemeStatus[]'
    */
   export type ListEnumHolidayThemeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HolidayThemeStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MeetingPosterMode'
+   */
+  export type EnumMeetingPosterModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MeetingPosterMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'MeetingPosterMode[]'
+   */
+  export type ListEnumMeetingPosterModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MeetingPosterMode[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MeetingStatus'
+   */
+  export type EnumMeetingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MeetingStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'MeetingStatus[]'
+   */
+  export type ListEnumMeetingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MeetingStatus[]'>
     
   /**
    * Deep Input Types
@@ -83087,6 +86958,257 @@ export namespace Prisma {
     action?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
     summary?: StringWithAggregatesFilter<"HolidayAuditLog"> | string
     createdAt?: DateTimeWithAggregatesFilter<"HolidayAuditLog"> | Date | string
+  }
+
+  export type MeetingWhereInput = {
+    AND?: MeetingWhereInput | MeetingWhereInput[]
+    OR?: MeetingWhereInput[]
+    NOT?: MeetingWhereInput | MeetingWhereInput[]
+    id?: StringFilter<"Meeting"> | string
+    slug?: StringFilter<"Meeting"> | string
+    theme?: StringFilter<"Meeting"> | string
+    seriesName?: StringFilter<"Meeting"> | string
+    startsAt?: DateTimeFilter<"Meeting"> | Date | string
+    platform?: StringFilter<"Meeting"> | string
+    meetingUrl?: StringFilter<"Meeting"> | string
+    posterMode?: EnumMeetingPosterModeFilter<"Meeting"> | $Enums.MeetingPosterMode
+    posterUrl?: StringNullableFilter<"Meeting"> | string | null
+    footerSocial?: StringNullableFilter<"Meeting"> | string | null
+    footerPhone?: StringNullableFilter<"Meeting"> | string | null
+    footerEmail?: StringNullableFilter<"Meeting"> | string | null
+    status?: EnumMeetingStatusFilter<"Meeting"> | $Enums.MeetingStatus
+    createdBy?: StringNullableFilter<"Meeting"> | string | null
+    createdAt?: DateTimeFilter<"Meeting"> | Date | string
+    updatedAt?: DateTimeFilter<"Meeting"> | Date | string
+    speakers?: SpeakerListRelationFilter
+    registrations?: MeetingRegistrationListRelationFilter
+  }
+
+  export type MeetingOrderByWithRelationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    theme?: SortOrder
+    seriesName?: SortOrder
+    startsAt?: SortOrder
+    platform?: SortOrder
+    meetingUrl?: SortOrder
+    posterMode?: SortOrder
+    posterUrl?: SortOrderInput | SortOrder
+    footerSocial?: SortOrderInput | SortOrder
+    footerPhone?: SortOrderInput | SortOrder
+    footerEmail?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    speakers?: SpeakerOrderByRelationAggregateInput
+    registrations?: MeetingRegistrationOrderByRelationAggregateInput
+  }
+
+  export type MeetingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slug?: string
+    AND?: MeetingWhereInput | MeetingWhereInput[]
+    OR?: MeetingWhereInput[]
+    NOT?: MeetingWhereInput | MeetingWhereInput[]
+    theme?: StringFilter<"Meeting"> | string
+    seriesName?: StringFilter<"Meeting"> | string
+    startsAt?: DateTimeFilter<"Meeting"> | Date | string
+    platform?: StringFilter<"Meeting"> | string
+    meetingUrl?: StringFilter<"Meeting"> | string
+    posterMode?: EnumMeetingPosterModeFilter<"Meeting"> | $Enums.MeetingPosterMode
+    posterUrl?: StringNullableFilter<"Meeting"> | string | null
+    footerSocial?: StringNullableFilter<"Meeting"> | string | null
+    footerPhone?: StringNullableFilter<"Meeting"> | string | null
+    footerEmail?: StringNullableFilter<"Meeting"> | string | null
+    status?: EnumMeetingStatusFilter<"Meeting"> | $Enums.MeetingStatus
+    createdBy?: StringNullableFilter<"Meeting"> | string | null
+    createdAt?: DateTimeFilter<"Meeting"> | Date | string
+    updatedAt?: DateTimeFilter<"Meeting"> | Date | string
+    speakers?: SpeakerListRelationFilter
+    registrations?: MeetingRegistrationListRelationFilter
+  }, "id" | "slug">
+
+  export type MeetingOrderByWithAggregationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    theme?: SortOrder
+    seriesName?: SortOrder
+    startsAt?: SortOrder
+    platform?: SortOrder
+    meetingUrl?: SortOrder
+    posterMode?: SortOrder
+    posterUrl?: SortOrderInput | SortOrder
+    footerSocial?: SortOrderInput | SortOrder
+    footerPhone?: SortOrderInput | SortOrder
+    footerEmail?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MeetingCountOrderByAggregateInput
+    _max?: MeetingMaxOrderByAggregateInput
+    _min?: MeetingMinOrderByAggregateInput
+  }
+
+  export type MeetingScalarWhereWithAggregatesInput = {
+    AND?: MeetingScalarWhereWithAggregatesInput | MeetingScalarWhereWithAggregatesInput[]
+    OR?: MeetingScalarWhereWithAggregatesInput[]
+    NOT?: MeetingScalarWhereWithAggregatesInput | MeetingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Meeting"> | string
+    slug?: StringWithAggregatesFilter<"Meeting"> | string
+    theme?: StringWithAggregatesFilter<"Meeting"> | string
+    seriesName?: StringWithAggregatesFilter<"Meeting"> | string
+    startsAt?: DateTimeWithAggregatesFilter<"Meeting"> | Date | string
+    platform?: StringWithAggregatesFilter<"Meeting"> | string
+    meetingUrl?: StringWithAggregatesFilter<"Meeting"> | string
+    posterMode?: EnumMeetingPosterModeWithAggregatesFilter<"Meeting"> | $Enums.MeetingPosterMode
+    posterUrl?: StringNullableWithAggregatesFilter<"Meeting"> | string | null
+    footerSocial?: StringNullableWithAggregatesFilter<"Meeting"> | string | null
+    footerPhone?: StringNullableWithAggregatesFilter<"Meeting"> | string | null
+    footerEmail?: StringNullableWithAggregatesFilter<"Meeting"> | string | null
+    status?: EnumMeetingStatusWithAggregatesFilter<"Meeting"> | $Enums.MeetingStatus
+    createdBy?: StringNullableWithAggregatesFilter<"Meeting"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Meeting"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Meeting"> | Date | string
+  }
+
+  export type SpeakerWhereInput = {
+    AND?: SpeakerWhereInput | SpeakerWhereInput[]
+    OR?: SpeakerWhereInput[]
+    NOT?: SpeakerWhereInput | SpeakerWhereInput[]
+    id?: StringFilter<"Speaker"> | string
+    meetingId?: StringFilter<"Speaker"> | string
+    name?: StringFilter<"Speaker"> | string
+    credentials?: StringNullableFilter<"Speaker"> | string | null
+    role?: StringFilter<"Speaker"> | string
+    photoUrl?: StringNullableFilter<"Speaker"> | string | null
+    order?: IntFilter<"Speaker"> | number
+    meeting?: XOR<MeetingScalarRelationFilter, MeetingWhereInput>
+  }
+
+  export type SpeakerOrderByWithRelationInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    name?: SortOrder
+    credentials?: SortOrderInput | SortOrder
+    role?: SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    order?: SortOrder
+    meeting?: MeetingOrderByWithRelationInput
+  }
+
+  export type SpeakerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SpeakerWhereInput | SpeakerWhereInput[]
+    OR?: SpeakerWhereInput[]
+    NOT?: SpeakerWhereInput | SpeakerWhereInput[]
+    meetingId?: StringFilter<"Speaker"> | string
+    name?: StringFilter<"Speaker"> | string
+    credentials?: StringNullableFilter<"Speaker"> | string | null
+    role?: StringFilter<"Speaker"> | string
+    photoUrl?: StringNullableFilter<"Speaker"> | string | null
+    order?: IntFilter<"Speaker"> | number
+    meeting?: XOR<MeetingScalarRelationFilter, MeetingWhereInput>
+  }, "id">
+
+  export type SpeakerOrderByWithAggregationInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    name?: SortOrder
+    credentials?: SortOrderInput | SortOrder
+    role?: SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    order?: SortOrder
+    _count?: SpeakerCountOrderByAggregateInput
+    _avg?: SpeakerAvgOrderByAggregateInput
+    _max?: SpeakerMaxOrderByAggregateInput
+    _min?: SpeakerMinOrderByAggregateInput
+    _sum?: SpeakerSumOrderByAggregateInput
+  }
+
+  export type SpeakerScalarWhereWithAggregatesInput = {
+    AND?: SpeakerScalarWhereWithAggregatesInput | SpeakerScalarWhereWithAggregatesInput[]
+    OR?: SpeakerScalarWhereWithAggregatesInput[]
+    NOT?: SpeakerScalarWhereWithAggregatesInput | SpeakerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Speaker"> | string
+    meetingId?: StringWithAggregatesFilter<"Speaker"> | string
+    name?: StringWithAggregatesFilter<"Speaker"> | string
+    credentials?: StringNullableWithAggregatesFilter<"Speaker"> | string | null
+    role?: StringWithAggregatesFilter<"Speaker"> | string
+    photoUrl?: StringNullableWithAggregatesFilter<"Speaker"> | string | null
+    order?: IntWithAggregatesFilter<"Speaker"> | number
+  }
+
+  export type MeetingRegistrationWhereInput = {
+    AND?: MeetingRegistrationWhereInput | MeetingRegistrationWhereInput[]
+    OR?: MeetingRegistrationWhereInput[]
+    NOT?: MeetingRegistrationWhereInput | MeetingRegistrationWhereInput[]
+    id?: StringFilter<"MeetingRegistration"> | string
+    meetingId?: StringFilter<"MeetingRegistration"> | string
+    fullName?: StringFilter<"MeetingRegistration"> | string
+    address?: StringFilter<"MeetingRegistration"> | string
+    phone?: StringFilter<"MeetingRegistration"> | string
+    email?: StringFilter<"MeetingRegistration"> | string
+    joinIntent?: StringFilter<"MeetingRegistration"> | string
+    createdAt?: DateTimeFilter<"MeetingRegistration"> | Date | string
+    meeting?: XOR<MeetingScalarRelationFilter, MeetingWhereInput>
+  }
+
+  export type MeetingRegistrationOrderByWithRelationInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    fullName?: SortOrder
+    address?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    joinIntent?: SortOrder
+    createdAt?: SortOrder
+    meeting?: MeetingOrderByWithRelationInput
+  }
+
+  export type MeetingRegistrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    meetingId_email?: MeetingRegistrationMeetingIdEmailCompoundUniqueInput
+    AND?: MeetingRegistrationWhereInput | MeetingRegistrationWhereInput[]
+    OR?: MeetingRegistrationWhereInput[]
+    NOT?: MeetingRegistrationWhereInput | MeetingRegistrationWhereInput[]
+    meetingId?: StringFilter<"MeetingRegistration"> | string
+    fullName?: StringFilter<"MeetingRegistration"> | string
+    address?: StringFilter<"MeetingRegistration"> | string
+    phone?: StringFilter<"MeetingRegistration"> | string
+    email?: StringFilter<"MeetingRegistration"> | string
+    joinIntent?: StringFilter<"MeetingRegistration"> | string
+    createdAt?: DateTimeFilter<"MeetingRegistration"> | Date | string
+    meeting?: XOR<MeetingScalarRelationFilter, MeetingWhereInput>
+  }, "id" | "meetingId_email">
+
+  export type MeetingRegistrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    fullName?: SortOrder
+    address?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    joinIntent?: SortOrder
+    createdAt?: SortOrder
+    _count?: MeetingRegistrationCountOrderByAggregateInput
+    _max?: MeetingRegistrationMaxOrderByAggregateInput
+    _min?: MeetingRegistrationMinOrderByAggregateInput
+  }
+
+  export type MeetingRegistrationScalarWhereWithAggregatesInput = {
+    AND?: MeetingRegistrationScalarWhereWithAggregatesInput | MeetingRegistrationScalarWhereWithAggregatesInput[]
+    OR?: MeetingRegistrationScalarWhereWithAggregatesInput[]
+    NOT?: MeetingRegistrationScalarWhereWithAggregatesInput | MeetingRegistrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    meetingId?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    fullName?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    address?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    phone?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    email?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    joinIntent?: StringWithAggregatesFilter<"MeetingRegistration"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MeetingRegistration"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -89447,6 +93569,292 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MeetingCreateInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    speakers?: SpeakerCreateNestedManyWithoutMeetingInput
+    registrations?: MeetingRegistrationCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingUncheckedCreateInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    speakers?: SpeakerUncheckedCreateNestedManyWithoutMeetingInput
+    registrations?: MeetingRegistrationUncheckedCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    speakers?: SpeakerUpdateManyWithoutMeetingNestedInput
+    registrations?: MeetingRegistrationUpdateManyWithoutMeetingNestedInput
+  }
+
+  export type MeetingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    speakers?: SpeakerUncheckedUpdateManyWithoutMeetingNestedInput
+    registrations?: MeetingRegistrationUncheckedUpdateManyWithoutMeetingNestedInput
+  }
+
+  export type MeetingCreateManyInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MeetingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SpeakerCreateInput = {
+    id?: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+    meeting: MeetingCreateNestedOneWithoutSpeakersInput
+  }
+
+  export type SpeakerUncheckedCreateInput = {
+    id?: string
+    meetingId: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+  }
+
+  export type SpeakerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+    meeting?: MeetingUpdateOneRequiredWithoutSpeakersNestedInput
+  }
+
+  export type SpeakerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetingId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SpeakerCreateManyInput = {
+    id?: string
+    meetingId: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+  }
+
+  export type SpeakerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SpeakerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetingId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type MeetingRegistrationCreateInput = {
+    id?: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+    meeting: MeetingCreateNestedOneWithoutRegistrationsInput
+  }
+
+  export type MeetingRegistrationUncheckedCreateInput = {
+    id?: string
+    meetingId: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+  }
+
+  export type MeetingRegistrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    meeting?: MeetingUpdateOneRequiredWithoutRegistrationsNestedInput
+  }
+
+  export type MeetingRegistrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetingId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingRegistrationCreateManyInput = {
+    id?: string
+    meetingId: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+  }
+
+  export type MeetingRegistrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingRegistrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    meetingId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -93907,6 +98315,198 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumMeetingPosterModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingPosterMode | EnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingPosterModeFilter<$PrismaModel> | $Enums.MeetingPosterMode
+  }
+
+  export type EnumMeetingStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingStatus | EnumMeetingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingStatusFilter<$PrismaModel> | $Enums.MeetingStatus
+  }
+
+  export type SpeakerListRelationFilter = {
+    every?: SpeakerWhereInput
+    some?: SpeakerWhereInput
+    none?: SpeakerWhereInput
+  }
+
+  export type MeetingRegistrationListRelationFilter = {
+    every?: MeetingRegistrationWhereInput
+    some?: MeetingRegistrationWhereInput
+    none?: MeetingRegistrationWhereInput
+  }
+
+  export type SpeakerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MeetingRegistrationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MeetingCountOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    theme?: SortOrder
+    seriesName?: SortOrder
+    startsAt?: SortOrder
+    platform?: SortOrder
+    meetingUrl?: SortOrder
+    posterMode?: SortOrder
+    posterUrl?: SortOrder
+    footerSocial?: SortOrder
+    footerPhone?: SortOrder
+    footerEmail?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MeetingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    theme?: SortOrder
+    seriesName?: SortOrder
+    startsAt?: SortOrder
+    platform?: SortOrder
+    meetingUrl?: SortOrder
+    posterMode?: SortOrder
+    posterUrl?: SortOrder
+    footerSocial?: SortOrder
+    footerPhone?: SortOrder
+    footerEmail?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MeetingMinOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    theme?: SortOrder
+    seriesName?: SortOrder
+    startsAt?: SortOrder
+    platform?: SortOrder
+    meetingUrl?: SortOrder
+    posterMode?: SortOrder
+    posterUrl?: SortOrder
+    footerSocial?: SortOrder
+    footerPhone?: SortOrder
+    footerEmail?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumMeetingPosterModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingPosterMode | EnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingPosterModeWithAggregatesFilter<$PrismaModel> | $Enums.MeetingPosterMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMeetingPosterModeFilter<$PrismaModel>
+    _max?: NestedEnumMeetingPosterModeFilter<$PrismaModel>
+  }
+
+  export type EnumMeetingStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingStatus | EnumMeetingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingStatusWithAggregatesFilter<$PrismaModel> | $Enums.MeetingStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMeetingStatusFilter<$PrismaModel>
+    _max?: NestedEnumMeetingStatusFilter<$PrismaModel>
+  }
+
+  export type MeetingScalarRelationFilter = {
+    is?: MeetingWhereInput
+    isNot?: MeetingWhereInput
+  }
+
+  export type SpeakerCountOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    name?: SortOrder
+    credentials?: SortOrder
+    role?: SortOrder
+    photoUrl?: SortOrder
+    order?: SortOrder
+  }
+
+  export type SpeakerAvgOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type SpeakerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    name?: SortOrder
+    credentials?: SortOrder
+    role?: SortOrder
+    photoUrl?: SortOrder
+    order?: SortOrder
+  }
+
+  export type SpeakerMinOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    name?: SortOrder
+    credentials?: SortOrder
+    role?: SortOrder
+    photoUrl?: SortOrder
+    order?: SortOrder
+  }
+
+  export type SpeakerSumOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type MeetingRegistrationMeetingIdEmailCompoundUniqueInput = {
+    meetingId: string
+    email: string
+  }
+
+  export type MeetingRegistrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    fullName?: SortOrder
+    address?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    joinIntent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MeetingRegistrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    fullName?: SortOrder
+    address?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    joinIntent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MeetingRegistrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    meetingId?: SortOrder
+    fullName?: SortOrder
+    address?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    joinIntent?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type AccessAttemptLogCreateNestedManyWithoutUserInput = {
     create?: XOR<AccessAttemptLogCreateWithoutUserInput, AccessAttemptLogUncheckedCreateWithoutUserInput> | AccessAttemptLogCreateWithoutUserInput[] | AccessAttemptLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccessAttemptLogCreateOrConnectWithoutUserInput | AccessAttemptLogCreateOrConnectWithoutUserInput[]
@@ -97361,6 +101961,126 @@ export namespace Prisma {
     update?: XOR<XOR<HolidayThemeUpdateToOneWithWhereWithoutAuditLogsInput, HolidayThemeUpdateWithoutAuditLogsInput>, HolidayThemeUncheckedUpdateWithoutAuditLogsInput>
   }
 
+  export type SpeakerCreateNestedManyWithoutMeetingInput = {
+    create?: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput> | SpeakerCreateWithoutMeetingInput[] | SpeakerUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: SpeakerCreateOrConnectWithoutMeetingInput | SpeakerCreateOrConnectWithoutMeetingInput[]
+    createMany?: SpeakerCreateManyMeetingInputEnvelope
+    connect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+  }
+
+  export type MeetingRegistrationCreateNestedManyWithoutMeetingInput = {
+    create?: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput> | MeetingRegistrationCreateWithoutMeetingInput[] | MeetingRegistrationUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: MeetingRegistrationCreateOrConnectWithoutMeetingInput | MeetingRegistrationCreateOrConnectWithoutMeetingInput[]
+    createMany?: MeetingRegistrationCreateManyMeetingInputEnvelope
+    connect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+  }
+
+  export type SpeakerUncheckedCreateNestedManyWithoutMeetingInput = {
+    create?: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput> | SpeakerCreateWithoutMeetingInput[] | SpeakerUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: SpeakerCreateOrConnectWithoutMeetingInput | SpeakerCreateOrConnectWithoutMeetingInput[]
+    createMany?: SpeakerCreateManyMeetingInputEnvelope
+    connect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+  }
+
+  export type MeetingRegistrationUncheckedCreateNestedManyWithoutMeetingInput = {
+    create?: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput> | MeetingRegistrationCreateWithoutMeetingInput[] | MeetingRegistrationUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: MeetingRegistrationCreateOrConnectWithoutMeetingInput | MeetingRegistrationCreateOrConnectWithoutMeetingInput[]
+    createMany?: MeetingRegistrationCreateManyMeetingInputEnvelope
+    connect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+  }
+
+  export type EnumMeetingPosterModeFieldUpdateOperationsInput = {
+    set?: $Enums.MeetingPosterMode
+  }
+
+  export type EnumMeetingStatusFieldUpdateOperationsInput = {
+    set?: $Enums.MeetingStatus
+  }
+
+  export type SpeakerUpdateManyWithoutMeetingNestedInput = {
+    create?: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput> | SpeakerCreateWithoutMeetingInput[] | SpeakerUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: SpeakerCreateOrConnectWithoutMeetingInput | SpeakerCreateOrConnectWithoutMeetingInput[]
+    upsert?: SpeakerUpsertWithWhereUniqueWithoutMeetingInput | SpeakerUpsertWithWhereUniqueWithoutMeetingInput[]
+    createMany?: SpeakerCreateManyMeetingInputEnvelope
+    set?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    disconnect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    delete?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    connect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    update?: SpeakerUpdateWithWhereUniqueWithoutMeetingInput | SpeakerUpdateWithWhereUniqueWithoutMeetingInput[]
+    updateMany?: SpeakerUpdateManyWithWhereWithoutMeetingInput | SpeakerUpdateManyWithWhereWithoutMeetingInput[]
+    deleteMany?: SpeakerScalarWhereInput | SpeakerScalarWhereInput[]
+  }
+
+  export type MeetingRegistrationUpdateManyWithoutMeetingNestedInput = {
+    create?: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput> | MeetingRegistrationCreateWithoutMeetingInput[] | MeetingRegistrationUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: MeetingRegistrationCreateOrConnectWithoutMeetingInput | MeetingRegistrationCreateOrConnectWithoutMeetingInput[]
+    upsert?: MeetingRegistrationUpsertWithWhereUniqueWithoutMeetingInput | MeetingRegistrationUpsertWithWhereUniqueWithoutMeetingInput[]
+    createMany?: MeetingRegistrationCreateManyMeetingInputEnvelope
+    set?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    disconnect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    delete?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    connect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    update?: MeetingRegistrationUpdateWithWhereUniqueWithoutMeetingInput | MeetingRegistrationUpdateWithWhereUniqueWithoutMeetingInput[]
+    updateMany?: MeetingRegistrationUpdateManyWithWhereWithoutMeetingInput | MeetingRegistrationUpdateManyWithWhereWithoutMeetingInput[]
+    deleteMany?: MeetingRegistrationScalarWhereInput | MeetingRegistrationScalarWhereInput[]
+  }
+
+  export type SpeakerUncheckedUpdateManyWithoutMeetingNestedInput = {
+    create?: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput> | SpeakerCreateWithoutMeetingInput[] | SpeakerUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: SpeakerCreateOrConnectWithoutMeetingInput | SpeakerCreateOrConnectWithoutMeetingInput[]
+    upsert?: SpeakerUpsertWithWhereUniqueWithoutMeetingInput | SpeakerUpsertWithWhereUniqueWithoutMeetingInput[]
+    createMany?: SpeakerCreateManyMeetingInputEnvelope
+    set?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    disconnect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    delete?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    connect?: SpeakerWhereUniqueInput | SpeakerWhereUniqueInput[]
+    update?: SpeakerUpdateWithWhereUniqueWithoutMeetingInput | SpeakerUpdateWithWhereUniqueWithoutMeetingInput[]
+    updateMany?: SpeakerUpdateManyWithWhereWithoutMeetingInput | SpeakerUpdateManyWithWhereWithoutMeetingInput[]
+    deleteMany?: SpeakerScalarWhereInput | SpeakerScalarWhereInput[]
+  }
+
+  export type MeetingRegistrationUncheckedUpdateManyWithoutMeetingNestedInput = {
+    create?: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput> | MeetingRegistrationCreateWithoutMeetingInput[] | MeetingRegistrationUncheckedCreateWithoutMeetingInput[]
+    connectOrCreate?: MeetingRegistrationCreateOrConnectWithoutMeetingInput | MeetingRegistrationCreateOrConnectWithoutMeetingInput[]
+    upsert?: MeetingRegistrationUpsertWithWhereUniqueWithoutMeetingInput | MeetingRegistrationUpsertWithWhereUniqueWithoutMeetingInput[]
+    createMany?: MeetingRegistrationCreateManyMeetingInputEnvelope
+    set?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    disconnect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    delete?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    connect?: MeetingRegistrationWhereUniqueInput | MeetingRegistrationWhereUniqueInput[]
+    update?: MeetingRegistrationUpdateWithWhereUniqueWithoutMeetingInput | MeetingRegistrationUpdateWithWhereUniqueWithoutMeetingInput[]
+    updateMany?: MeetingRegistrationUpdateManyWithWhereWithoutMeetingInput | MeetingRegistrationUpdateManyWithWhereWithoutMeetingInput[]
+    deleteMany?: MeetingRegistrationScalarWhereInput | MeetingRegistrationScalarWhereInput[]
+  }
+
+  export type MeetingCreateNestedOneWithoutSpeakersInput = {
+    create?: XOR<MeetingCreateWithoutSpeakersInput, MeetingUncheckedCreateWithoutSpeakersInput>
+    connectOrCreate?: MeetingCreateOrConnectWithoutSpeakersInput
+    connect?: MeetingWhereUniqueInput
+  }
+
+  export type MeetingUpdateOneRequiredWithoutSpeakersNestedInput = {
+    create?: XOR<MeetingCreateWithoutSpeakersInput, MeetingUncheckedCreateWithoutSpeakersInput>
+    connectOrCreate?: MeetingCreateOrConnectWithoutSpeakersInput
+    upsert?: MeetingUpsertWithoutSpeakersInput
+    connect?: MeetingWhereUniqueInput
+    update?: XOR<XOR<MeetingUpdateToOneWithWhereWithoutSpeakersInput, MeetingUpdateWithoutSpeakersInput>, MeetingUncheckedUpdateWithoutSpeakersInput>
+  }
+
+  export type MeetingCreateNestedOneWithoutRegistrationsInput = {
+    create?: XOR<MeetingCreateWithoutRegistrationsInput, MeetingUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: MeetingCreateOrConnectWithoutRegistrationsInput
+    connect?: MeetingWhereUniqueInput
+  }
+
+  export type MeetingUpdateOneRequiredWithoutRegistrationsNestedInput = {
+    create?: XOR<MeetingCreateWithoutRegistrationsInput, MeetingUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: MeetingCreateOrConnectWithoutRegistrationsInput
+    upsert?: MeetingUpsertWithoutRegistrationsInput
+    connect?: MeetingWhereUniqueInput
+    update?: XOR<XOR<MeetingUpdateToOneWithWhereWithoutRegistrationsInput, MeetingUpdateWithoutRegistrationsInput>, MeetingUncheckedUpdateWithoutRegistrationsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -97944,6 +102664,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
     _max?: NestedEnumHolidayThemeStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMeetingPosterModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingPosterMode | EnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingPosterModeFilter<$PrismaModel> | $Enums.MeetingPosterMode
+  }
+
+  export type NestedEnumMeetingStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingStatus | EnumMeetingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingStatusFilter<$PrismaModel> | $Enums.MeetingStatus
+  }
+
+  export type NestedEnumMeetingPosterModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingPosterMode | EnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingPosterMode[] | ListEnumMeetingPosterModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingPosterModeWithAggregatesFilter<$PrismaModel> | $Enums.MeetingPosterMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMeetingPosterModeFilter<$PrismaModel>
+    _max?: NestedEnumMeetingPosterModeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMeetingStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MeetingStatus | EnumMeetingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MeetingStatus[] | ListEnumMeetingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMeetingStatusWithAggregatesFilter<$PrismaModel> | $Enums.MeetingStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMeetingStatusFilter<$PrismaModel>
+    _max?: NestedEnumMeetingStatusFilter<$PrismaModel>
   }
 
   export type AccessAttemptLogCreateWithoutUserInput = {
@@ -108956,6 +113710,315 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SpeakerCreateWithoutMeetingInput = {
+    id?: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+  }
+
+  export type SpeakerUncheckedCreateWithoutMeetingInput = {
+    id?: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+  }
+
+  export type SpeakerCreateOrConnectWithoutMeetingInput = {
+    where: SpeakerWhereUniqueInput
+    create: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput>
+  }
+
+  export type SpeakerCreateManyMeetingInputEnvelope = {
+    data: SpeakerCreateManyMeetingInput | SpeakerCreateManyMeetingInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MeetingRegistrationCreateWithoutMeetingInput = {
+    id?: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+  }
+
+  export type MeetingRegistrationUncheckedCreateWithoutMeetingInput = {
+    id?: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+  }
+
+  export type MeetingRegistrationCreateOrConnectWithoutMeetingInput = {
+    where: MeetingRegistrationWhereUniqueInput
+    create: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput>
+  }
+
+  export type MeetingRegistrationCreateManyMeetingInputEnvelope = {
+    data: MeetingRegistrationCreateManyMeetingInput | MeetingRegistrationCreateManyMeetingInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SpeakerUpsertWithWhereUniqueWithoutMeetingInput = {
+    where: SpeakerWhereUniqueInput
+    update: XOR<SpeakerUpdateWithoutMeetingInput, SpeakerUncheckedUpdateWithoutMeetingInput>
+    create: XOR<SpeakerCreateWithoutMeetingInput, SpeakerUncheckedCreateWithoutMeetingInput>
+  }
+
+  export type SpeakerUpdateWithWhereUniqueWithoutMeetingInput = {
+    where: SpeakerWhereUniqueInput
+    data: XOR<SpeakerUpdateWithoutMeetingInput, SpeakerUncheckedUpdateWithoutMeetingInput>
+  }
+
+  export type SpeakerUpdateManyWithWhereWithoutMeetingInput = {
+    where: SpeakerScalarWhereInput
+    data: XOR<SpeakerUpdateManyMutationInput, SpeakerUncheckedUpdateManyWithoutMeetingInput>
+  }
+
+  export type SpeakerScalarWhereInput = {
+    AND?: SpeakerScalarWhereInput | SpeakerScalarWhereInput[]
+    OR?: SpeakerScalarWhereInput[]
+    NOT?: SpeakerScalarWhereInput | SpeakerScalarWhereInput[]
+    id?: StringFilter<"Speaker"> | string
+    meetingId?: StringFilter<"Speaker"> | string
+    name?: StringFilter<"Speaker"> | string
+    credentials?: StringNullableFilter<"Speaker"> | string | null
+    role?: StringFilter<"Speaker"> | string
+    photoUrl?: StringNullableFilter<"Speaker"> | string | null
+    order?: IntFilter<"Speaker"> | number
+  }
+
+  export type MeetingRegistrationUpsertWithWhereUniqueWithoutMeetingInput = {
+    where: MeetingRegistrationWhereUniqueInput
+    update: XOR<MeetingRegistrationUpdateWithoutMeetingInput, MeetingRegistrationUncheckedUpdateWithoutMeetingInput>
+    create: XOR<MeetingRegistrationCreateWithoutMeetingInput, MeetingRegistrationUncheckedCreateWithoutMeetingInput>
+  }
+
+  export type MeetingRegistrationUpdateWithWhereUniqueWithoutMeetingInput = {
+    where: MeetingRegistrationWhereUniqueInput
+    data: XOR<MeetingRegistrationUpdateWithoutMeetingInput, MeetingRegistrationUncheckedUpdateWithoutMeetingInput>
+  }
+
+  export type MeetingRegistrationUpdateManyWithWhereWithoutMeetingInput = {
+    where: MeetingRegistrationScalarWhereInput
+    data: XOR<MeetingRegistrationUpdateManyMutationInput, MeetingRegistrationUncheckedUpdateManyWithoutMeetingInput>
+  }
+
+  export type MeetingRegistrationScalarWhereInput = {
+    AND?: MeetingRegistrationScalarWhereInput | MeetingRegistrationScalarWhereInput[]
+    OR?: MeetingRegistrationScalarWhereInput[]
+    NOT?: MeetingRegistrationScalarWhereInput | MeetingRegistrationScalarWhereInput[]
+    id?: StringFilter<"MeetingRegistration"> | string
+    meetingId?: StringFilter<"MeetingRegistration"> | string
+    fullName?: StringFilter<"MeetingRegistration"> | string
+    address?: StringFilter<"MeetingRegistration"> | string
+    phone?: StringFilter<"MeetingRegistration"> | string
+    email?: StringFilter<"MeetingRegistration"> | string
+    joinIntent?: StringFilter<"MeetingRegistration"> | string
+    createdAt?: DateTimeFilter<"MeetingRegistration"> | Date | string
+  }
+
+  export type MeetingCreateWithoutSpeakersInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrations?: MeetingRegistrationCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingUncheckedCreateWithoutSpeakersInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrations?: MeetingRegistrationUncheckedCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingCreateOrConnectWithoutSpeakersInput = {
+    where: MeetingWhereUniqueInput
+    create: XOR<MeetingCreateWithoutSpeakersInput, MeetingUncheckedCreateWithoutSpeakersInput>
+  }
+
+  export type MeetingUpsertWithoutSpeakersInput = {
+    update: XOR<MeetingUpdateWithoutSpeakersInput, MeetingUncheckedUpdateWithoutSpeakersInput>
+    create: XOR<MeetingCreateWithoutSpeakersInput, MeetingUncheckedCreateWithoutSpeakersInput>
+    where?: MeetingWhereInput
+  }
+
+  export type MeetingUpdateToOneWithWhereWithoutSpeakersInput = {
+    where?: MeetingWhereInput
+    data: XOR<MeetingUpdateWithoutSpeakersInput, MeetingUncheckedUpdateWithoutSpeakersInput>
+  }
+
+  export type MeetingUpdateWithoutSpeakersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrations?: MeetingRegistrationUpdateManyWithoutMeetingNestedInput
+  }
+
+  export type MeetingUncheckedUpdateWithoutSpeakersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrations?: MeetingRegistrationUncheckedUpdateManyWithoutMeetingNestedInput
+  }
+
+  export type MeetingCreateWithoutRegistrationsInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    speakers?: SpeakerCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    slug: string
+    theme: string
+    seriesName: string
+    startsAt: Date | string
+    platform: string
+    meetingUrl: string
+    posterMode?: $Enums.MeetingPosterMode
+    posterUrl?: string | null
+    footerSocial?: string | null
+    footerPhone?: string | null
+    footerEmail?: string | null
+    status?: $Enums.MeetingStatus
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    speakers?: SpeakerUncheckedCreateNestedManyWithoutMeetingInput
+  }
+
+  export type MeetingCreateOrConnectWithoutRegistrationsInput = {
+    where: MeetingWhereUniqueInput
+    create: XOR<MeetingCreateWithoutRegistrationsInput, MeetingUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type MeetingUpsertWithoutRegistrationsInput = {
+    update: XOR<MeetingUpdateWithoutRegistrationsInput, MeetingUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<MeetingCreateWithoutRegistrationsInput, MeetingUncheckedCreateWithoutRegistrationsInput>
+    where?: MeetingWhereInput
+  }
+
+  export type MeetingUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: MeetingWhereInput
+    data: XOR<MeetingUpdateWithoutRegistrationsInput, MeetingUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type MeetingUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    speakers?: SpeakerUpdateManyWithoutMeetingNestedInput
+  }
+
+  export type MeetingUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    theme?: StringFieldUpdateOperationsInput | string
+    seriesName?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    platform?: StringFieldUpdateOperationsInput | string
+    meetingUrl?: StringFieldUpdateOperationsInput | string
+    posterMode?: EnumMeetingPosterModeFieldUpdateOperationsInput | $Enums.MeetingPosterMode
+    posterUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    footerSocial?: NullableStringFieldUpdateOperationsInput | string | null
+    footerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    speakers?: SpeakerUncheckedUpdateManyWithoutMeetingNestedInput
+  }
+
   export type AccessAttemptLogCreateManyUserInput = {
     id?: string
     sessionId?: string | null
@@ -112201,6 +117264,82 @@ export namespace Prisma {
     adminUserId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
     summary?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SpeakerCreateManyMeetingInput = {
+    id?: string
+    name: string
+    credentials?: string | null
+    role: string
+    photoUrl?: string | null
+    order?: number
+  }
+
+  export type MeetingRegistrationCreateManyMeetingInput = {
+    id?: string
+    fullName: string
+    address: string
+    phone: string
+    email: string
+    joinIntent?: string
+    createdAt?: Date | string
+  }
+
+  export type SpeakerUpdateWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SpeakerUncheckedUpdateWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SpeakerUncheckedUpdateManyWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    credentials?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type MeetingRegistrationUpdateWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingRegistrationUncheckedUpdateWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MeetingRegistrationUncheckedUpdateManyWithoutMeetingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    joinIntent?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

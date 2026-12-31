@@ -1517,5 +1517,79 @@ model HolidayAuditLog {
   @@map("holiday_audit_logs")
 }
 
+// ============================================
+// MEETING REGISTRATION & POSTER BUILDER
+// ============================================
+
+enum MeetingStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum MeetingPosterMode {
+  GENERATED
+  UPLOADED
+}
+
+model Meeting {
+  id           String            @id @default(uuid())
+  slug         String            @unique
+  theme        String
+  seriesName   String            @map("series_name")
+  startsAt     DateTime          @map("starts_at")
+  platform     String
+  meetingUrl   String            @map("meeting_url")
+  posterMode   MeetingPosterMode @default(GENERATED) @map("poster_mode")
+  posterUrl    String?           @map("poster_url")
+  footerSocial String?           @map("footer_social")
+  footerPhone  String?           @map("footer_phone")
+  footerEmail  String?           @map("footer_email")
+  status       MeetingStatus     @default(DRAFT)
+  createdBy    String?           @map("created_by")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  speakers      Speaker[]
+  registrations MeetingRegistration[]
+
+  @@index([status])
+  @@index([startsAt])
+  @@map("meetings")
+}
+
+model Speaker {
+  id          String  @id @default(uuid())
+  meetingId   String  @map("meeting_id")
+  name        String
+  credentials String?
+  role        String
+  photoUrl    String? @map("photo_url")
+  order       Int     @default(0)
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId, order])
+  @@map("meeting_speakers")
+}
+
+model MeetingRegistration {
+  id         String   @id @default(uuid())
+  meetingId  String   @map("meeting_id")
+  fullName   String   @map("full_name")
+  address    String
+  phone      String
+  email      String
+  joinIntent String   @default("now") @map("join_intent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@unique([meetingId, email])
+  @@index([meetingId, createdAt])
+  @@map("meeting_registrations")
+}
+
+
 
 

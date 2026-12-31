@@ -31,6 +31,7 @@ import {
     Banknote,
     GraduationCap,
     Sparkles,
+    CalendarDays,
 } from "lucide-react"
 
 interface NavItem {
@@ -51,6 +52,7 @@ const navigation: NavItem[] = [
     { name: "Instructor Apps", href: "/admin/instructor-applications", icon: GraduationCap },
     { name: "Payout Requests", href: "/admin/payout-requests", icon: Banknote },
     { name: "Live Sessions", href: "/admin/sessions", icon: Video },
+    { name: "Meetings", href: "/admin/meetings", icon: CalendarDays },
     { name: "Access Logs", href: "/admin/access-logs", icon: ShieldAlert },
     { name: "Subscriptions", href: "/admin/subscriptions", icon: CreditCard },
     { name: "Bulk SMS", href: "/admin/bulk-sms", icon: MessageSquare },
@@ -83,7 +85,10 @@ export function AdminSidebar() {
     }
 
     const isItemActive = (item: NavItem): boolean => {
-        if (item.href && pathname === item.href) return true
+        if (item.href) {
+            if (item.href === "/admin") return pathname === "/admin"
+            if (pathname === item.href || pathname.startsWith(`${item.href}/`)) return true
+        }
         if (item.children) {
             return item.children.some((child) => pathname === child.href)
         }
