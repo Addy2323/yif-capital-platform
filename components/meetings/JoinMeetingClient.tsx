@@ -27,6 +27,7 @@ import {
   downloadMeetingIcsFile,
 } from "@/lib/meetings/ics"
 import { formatEatDateTime } from "@/lib/meetings/timezone"
+import { parseApiJson } from "@/lib/meetings/client-helpers"
 import type { PublicMeetingData } from "@/lib/meetings/types"
 
 interface JoinMeetingClientProps {
@@ -79,13 +80,10 @@ export function JoinMeetingClient({
         }),
       })
 
-      const data = await res.json()
-      if (!res.ok) {
-        const msg = data.error || "Could not complete registration."
-        setErrorMsg(msg)
-        toast.error(msg)
-        return
-      }
+      const data = await parseApiJson<{ meetingUrl: string }>(
+        res,
+        "Could not complete registration."
+      )
 
       const returnedUrl: string = data.meetingUrl
       setConfirmed({
@@ -101,8 +99,11 @@ export function JoinMeetingClient({
       } else {
         toast.success("Registration confirmed! Add this session to your calendar below.")
       }
-    } catch {
-      const msg = "Network error. Please check your connection and try again."
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Network error. Please check your connection and try again."
       setErrorMsg(msg)
       toast.error(msg)
     } finally {

@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Button } from "@/components/ui/button"
 import { Loader2, ZoomIn, ZoomOut, Move } from "lucide-react"
 import { toast } from "sonner"
+import { parseApiJson } from "@/lib/meetings/client-helpers"
 
 interface SpeakerPhotoCropDialogProps {
   open: boolean
@@ -146,10 +147,10 @@ export function SpeakerPhotoCropDialog({
         method: "POST",
         body: formData,
       })
-      const data = await res.json()
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to upload speaker photo")
-      }
+      const data = await parseApiJson<{ url: string }>(
+        res,
+        "Failed to upload speaker photo"
+      )
 
       toast.success("Speaker photo cropped and uploaded")
       onUploaded(data.url)

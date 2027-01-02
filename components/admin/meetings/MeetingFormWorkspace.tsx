@@ -40,6 +40,10 @@ import {
   buildShortJoinLink,
   slugifyMeeting,
 } from "@/lib/meetings/constants"
+import {
+  compressPosterImageIfNeeded,
+  parseApiJson,
+} from "@/lib/meetings/client-helpers"
 import { parseEatDateTime, splitUtcToEatInputs } from "@/lib/meetings/timezone"
 import type {
   AdminMeetingData,
@@ -192,18 +196,16 @@ export function MeetingFormWorkspace({
 
     try {
       setUploadingPoster(true)
+      const optimizedFile = await compressPosterImageIfNeeded(file)
       const formData = new FormData()
-      formData.append("file", file)
+      formData.append("file", optimizedFile)
       formData.append("kind", "posters")
 
       const res = await fetch("/api/admin/meetings/upload", {
         method: "POST",
         body: formData,
       })
-      const data = await res.json()
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to upload poster")
-      }
+      const data = await parseApiJson<{ url: string }>(res, "Failed to upload poster")
       setPosterUrl(data.url)
       setPosterMode("UPLOADED")
       toast.success("Custom poster uploaded")
@@ -279,10 +281,10 @@ export function MeetingFormWorkspace({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       })
-      const data = await res.json()
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to save meeting")
-      }
+      const data = await parseApiJson<{ meeting: AdminMeetingData }>(
+        res,
+        "Failed to save meeting"
+      )
 
       setStatus(data.meeting.status)
       setSlug(data.meeting.slug)
