@@ -137,29 +137,29 @@ export function JoinMeetingClient({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-[#0A1F44]">
+    <div className="join-meeting-root min-h-dvh bg-slate-50 text-[#0A1F44]">
       {/* Top Bar */}
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur-md sticky top-0 z-30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5 min-w-0">
             <img
               src="/logo.png"
               alt="YIF Capital"
-              className="h-9 w-9 rounded-full object-cover border border-[#D4A017]/60"
+              className="h-9 w-9 shrink-0 rounded-full object-cover border border-[#D4A017]/60"
             />
-            <div className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight text-[#0A1F44]">
+            <div className="leading-tight min-w-0">
+              <span className="block truncate text-base font-extrabold tracking-tight text-[#0A1F44]">
                 YIF Capital
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
+              <span className="block truncate text-[11px] font-medium text-slate-500">
                 Investor Sessions & Events
               </span>
             </div>
           </Link>
 
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0A1F44]/5 px-3 py-1 text-xs font-semibold text-[#0A1F44]">
-            <Clock className="h-3.5 w-3.5 text-[#D4A017]" />
-            {formatEatDateTime(meeting.startsAt)}
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0A1F44]/5 px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-[#0A1F44]">
+            <Clock className="h-3.5 w-3.5 shrink-0 text-[#D4A017]" />
+            <span className="whitespace-nowrap">{formatEatDateTime(meeting.startsAt)}</span>
           </span>
         </div>
       </header>
@@ -171,8 +171,8 @@ export function JoinMeetingClient({
       )}
 
       {/* Main Content: Poster Left, Form Right (stacked on mobile) */}
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:py-12">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: Poster */}
           <div className="lg:col-span-6 xl:col-span-6">
             <MeetingPoster
@@ -371,7 +371,7 @@ export function JoinMeetingClient({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Neema Juma"
-                        className="h-11 pl-10 border-slate-300 bg-white text-[#0A1F44]"
+                        className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>
                   </div>
@@ -389,7 +389,7 @@ export function JoinMeetingClient({
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="e.g. Kinondoni, Dar es Salaam"
-                        className="h-11 pl-10 border-slate-300 bg-white text-[#0A1F44]"
+                        className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>
                   </div>
@@ -408,7 +408,7 @@ export function JoinMeetingClient({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g. +255 712 345 678"
-                        className="h-11 pl-10 border-slate-300 bg-white text-[#0A1F44]"
+                        className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>
                   </div>
@@ -427,7 +427,7 @@ export function JoinMeetingClient({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="e.g. neema@example.com"
-                        className="h-11 pl-10 border-slate-300 bg-white text-[#0A1F44]"
+                        className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>
                   </div>

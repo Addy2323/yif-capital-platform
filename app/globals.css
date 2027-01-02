@@ -476,4 +476,11 @@ header.sticky.top-0 {
   }
 }
 
+/* Public /join/[slug] page: restore native 100% mobile scale (overrides global html zoom: 0.8) */
+@media (max-width: 1023px) {
+  html:has(.join-meeting-root) {
+    zoom: 1;
+  }
+}
+
 /* Global 80% zoom scaling configured on html above */

@@ -65,11 +65,11 @@ export function MeetingPoster({
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       {poster.posterMode === "UPLOADED" && poster.posterUrl ? (
-        <div className="relative overflow-hidden rounded-2xl border border-[#D4A017]/30 bg-[#0A1F44] shadow-2xl">
+        <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl">
           <img
             src={poster.posterUrl}
             alt={poster.theme || "Meeting Poster"}
-            className="w-full h-auto max-h-[760px] object-contain bg-[#0A1F44]"
+            className="block w-full h-auto"
           />
         </div>
       ) : (
