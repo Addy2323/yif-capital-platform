@@ -65,28 +65,13 @@ export async function POST(
 
     const data = parsed.data
 
-    // Unique per meeting + email: upsert gracefully so returning registrants can
-    // retrieve their meeting link / calendar invite without duplicate rows.
-    const registration = await prisma.meetingRegistration.upsert({
+    // Check if this email is already registered for this meeting (unique per meeting + email)
+    const existing = await prisma.meetingRegistration.findUnique({
       where: {
         meetingId_email: {
           meetingId: meeting.id,
           email: data.email,
         },
-      },
-      update: {
-        fullName: data.fullName,
-        address: data.address,
-        phone: data.phone,
-        joinIntent: data.joinIntent,
-      },
-      create: {
-        meetingId: meeting.id,
-        fullName: data.fullName,
-        address: data.address,
-        phone: data.phone,
-        email: data.email,
-        joinIntent: data.joinIntent,
       },
       select: {
         id: true,
@@ -97,17 +82,87 @@ export async function POST(
       },
     })
 
-    return NextResponse.json(
-      {
-        ok: true,
-        meetingUrl: meeting.meetingUrl,
-        registration,
-      },
-      {
-        status: 201,
-        headers: { "Cache-Control": "no-store" },
+    if (existing) {
+      return NextResponse.json(
+        {
+          ok: true,
+          alreadyRegistered: true,
+          message: "This email is already registered for this session.",
+          meetingUrl: meeting.meetingUrl,
+          registration: existing,
+        },
+        {
+          status: 200,
+          headers: { "Cache-Control": "no-store" },
+        }
+      )
+    }
+
+    try {
+      const registration = await prisma.meetingRegistration.create({
+        data: {
+          meetingId: meeting.id,
+          fullName: data.fullName,
+          address: data.address,
+          phone: data.phone,
+          email: data.email,
+          joinIntent: data.joinIntent,
+        },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          joinIntent: true,
+          createdAt: true,
+        },
+      })
+
+      return NextResponse.json(
+        {
+          ok: true,
+          alreadyRegistered: false,
+          meetingUrl: meeting.meetingUrl,
+          registration,
+        },
+        {
+          status: 201,
+          headers: { "Cache-Control": "no-store" },
+        }
+      )
+    } catch (createErr: any) {
+      // Handle race condition if two identical submissions arrive simultaneously
+      if (createErr?.code === "P2002") {
+        const raced = await prisma.meetingRegistration.findUnique({
+          where: {
+            meetingId_email: {
+              meetingId: meeting.id,
+              email: data.email,
+            },
+          },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            joinIntent: true,
+            createdAt: true,
+          },
+        })
+        return NextResponse.json(
+          {
+            ok: true,
+            alreadyRegistered: true,
+            message: "This email is already registered for this session.",
+            meetingUrl: meeting.meetingUrl,
+            registration: raced,
+          },
+          {
+            status: 200,
+            headers: { "Cache-Control": "no-store" },
+          }
+        )
       }
-    )
+      throw createErr
+    }
   } catch (error) {
     console.error("[POST /api/meetings/[slug]/register]", error)
     return NextResponse.json(

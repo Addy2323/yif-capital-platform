@@ -51,6 +51,7 @@ export function JoinMeetingClient({
     joinIntent: "now" | "later"
     meetingUrl: string
     fullName: string
+    alreadyRegistered: boolean
   } | null>(null)
 
   const handleSubmit = async (intent: "now" | "later") => {
@@ -80,24 +81,37 @@ export function JoinMeetingClient({
         }),
       })
 
-      const data = await parseApiJson<{ meetingUrl: string }>(
-        res,
-        "Could not complete registration."
-      )
+      const data = await parseApiJson<{
+        meetingUrl: string
+        alreadyRegistered?: boolean
+        registration?: { fullName?: string }
+      }>(res, "Could not complete registration.")
 
       const returnedUrl: string = data.meetingUrl
+      const isDuplicate = Boolean(data.alreadyRegistered)
+      const displayName = data.registration?.fullName || fullName.trim()
+
       setConfirmed({
         joinIntent: intent,
         meetingUrl: returnedUrl,
-        fullName: fullName.trim(),
+        fullName: displayName,
+        alreadyRegistered: isDuplicate,
       })
 
       if (intent === "now") {
-        toast.success("Registered! Redirecting to the meeting...")
+        toast.success(
+          isDuplicate
+            ? "You're already registered! Redirecting to the meeting..."
+            : "Registered! Redirecting to the meeting..."
+        )
         // Redirect immediately; confirmation card also provides a direct fallback button
         window.location.assign(returnedUrl)
       } else {
-        toast.success("Registration confirmed! Add this session to your calendar below.")
+        toast.success(
+          isDuplicate
+            ? "You're already registered! Your calendar options are ready below."
+            : "Registration confirmed! Add this session to your calendar below."
+        )
       }
     } catch (err) {
       const msg =
@@ -217,18 +231,28 @@ export function JoinMeetingClient({
               </div>
             ) : confirmed ? (
               <div className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-lg space-y-6">
+                {confirmed.alreadyRegistered && (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs sm:text-sm font-medium text-amber-900">
+                    This email is already registered for this session — no duplicate entry was created.
+                  </div>
+                )}
+
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <div>
                     <h1 className="text-2xl font-extrabold text-[#0A1F44]">
-                      You&apos;re registered, {confirmed.fullName.split(" ")[0]}!
+                      {confirmed.alreadyRegistered
+                        ? `You're already registered, ${confirmed.fullName.split(" ")[0]}!`
+                        : `You're registered, ${confirmed.fullName.split(" ")[0]}!`}
                     </h1>
                     <p className="mt-1 text-sm text-slate-600">
                       {confirmed.joinIntent === "now"
                         ? "Redirecting you to the meeting room now. If nothing happened, use the button below."
-                        : "Your seat is confirmed. Add this session to your calendar so you don't miss it."}
+                        : confirmed.alreadyRegistered
+                          ? "Here are your calendar options and meeting link so you don't miss the session."
+                          : "Your seat is confirmed. Add this session to your calendar so you don't miss it."}
                     </p>
                   </div>
                 </div>
