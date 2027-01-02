@@ -29,6 +29,68 @@ export interface MeetingIcsParams {
   durationMinutes?: number
 }
 
+function buildMeetingDescription(params: MeetingIcsParams): string {
+  const speakerList = (params.speakers ?? [])
+    .filter((s) => s.name?.trim())
+    .map((s) => `${s.name}${s.role ? ` (${s.role})` : ""}`)
+    .join(", ")
+
+  return [
+    params.seriesName ? `Series: ${params.seriesName}` : null,
+    `Platform: ${params.platform}`,
+    speakerList ? `Speakers: ${speakerList}` : null,
+    `Join Meeting: ${params.meetingUrl}`,
+    "Hosted by YIF Capital (yifcapital.co.tz)",
+  ]
+    .filter(Boolean)
+    .join("\n")
+}
+
+/**
+ * Direct Google Calendar deep-link — opens Google Calendar app/web with all details
+ * pre-filled and zero file download.
+ */
+export function buildGoogleCalendarUrl(params: MeetingIcsParams): string {
+  const start =
+    typeof params.startsAt === "string" ? new Date(params.startsAt) : params.startsAt
+  const durationMs = (params.durationMinutes ?? 60) * 60 * 1000
+  const end = new Date(start.getTime() + durationMs)
+
+  const query = new URLSearchParams({
+    action: "TEMPLATE",
+    text: params.theme,
+    dates: `${formatUtcStamp(start)}/${formatUtcStamp(end)}`,
+    ctz: MEETING_TIMEZONE,
+    details: buildMeetingDescription(params),
+    location: params.meetingUrl || params.platform,
+  })
+
+  return `https://calendar.google.com/calendar/render?${query.toString()}`
+}
+
+/**
+ * Direct Outlook Calendar web deep-link — opens Outlook with all details
+ * pre-filled and zero file download.
+ */
+export function buildOutlookCalendarUrl(params: MeetingIcsParams): string {
+  const start =
+    typeof params.startsAt === "string" ? new Date(params.startsAt) : params.startsAt
+  const durationMs = (params.durationMinutes ?? 60) * 60 * 1000
+  const end = new Date(start.getTime() + durationMs)
+
+  const query = new URLSearchParams({
+    path: "/calendar/action/compose",
+    rru: "addevent",
+    subject: params.theme,
+    startdt: start.toISOString(),
+    enddt: end.toISOString(),
+    body: buildMeetingDescription(params),
+    location: params.meetingUrl || params.platform,
+  })
+
+  return `https://outlook.live.com/calendar/0/deeplink/compose?${query.toString()}`
+}
+
 /**
  * Generates an RFC 5545 .ics calendar file anchored in Africa/Dar_es_Salaam (EAT, UTC+03:00).
  */
@@ -38,18 +100,7 @@ export function buildMeetingIcs(params: MeetingIcsParams): string {
   const durationMs = (params.durationMinutes ?? 60) * 60 * 1000
   const end = new Date(start.getTime() + durationMs)
 
-  const speakerList = (params.speakers ?? [])
-    .filter((s) => s.name?.trim())
-    .map((s) => `${s.name}${s.role ? ` (${s.role})` : ""}`)
-    .join(", ")
-
-  const descriptionLines = [
-    params.seriesName ? `Series: ${params.seriesName}` : null,
-    `Platform: ${params.platform}`,
-    speakerList ? `Speakers: ${speakerList}` : null,
-    `Join Meeting: ${params.meetingUrl}`,
-    "Hosted by YIF Capital (yifcapital.co.tz)",
-  ].filter(Boolean)
+  const description = buildMeetingDescription(params)
 
   const uid = `${params.slug}-${start.getTime()}@yifcapital.co.tz`
   const dtStamp = formatUtcStamp(new Date())
@@ -77,7 +128,7 @@ export function buildMeetingIcs(params: MeetingIcsParams): string {
     `DTSTART;TZID=${MEETING_TIMEZONE}:${dtStart}`,
     `DTEND;TZID=${MEETING_TIMEZONE}:${dtEnd}`,
     `SUMMARY:${escapeIcsText(params.theme)}`,
-    `DESCRIPTION:${escapeIcsText(descriptionLines.join("\n"))}`,
+    `DESCRIPTION:${escapeIcsText(description)}`,
     `LOCATION:${escapeIcsText(params.platform)}`,
     `URL:${params.meetingUrl}`,
     "STATUS:CONFIRMED",

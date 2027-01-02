@@ -21,7 +21,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MeetingPoster } from "@/components/meetings/MeetingPoster"
-import { downloadMeetingIcsFile } from "@/lib/meetings/ics"
+import {
+  buildGoogleCalendarUrl,
+  buildOutlookCalendarUrl,
+  downloadMeetingIcsFile,
+} from "@/lib/meetings/ics"
 import { formatEatDateTime } from "@/lib/meetings/timezone"
 import type { PublicMeetingData } from "@/lib/meetings/types"
 
@@ -95,7 +99,7 @@ export function JoinMeetingClient({
         // Redirect immediately; confirmation card also provides a direct fallback button
         window.location.assign(returnedUrl)
       } else {
-        toast.success("Registration confirmed! Download your calendar invite below.")
+        toast.success("Registration confirmed! Add this session to your calendar below.")
       }
     } catch {
       const msg = "Network error. Please check your connection and try again."
@@ -106,17 +110,28 @@ export function JoinMeetingClient({
     }
   }
 
+  const calendarParams = confirmed
+    ? {
+        slug: meeting.slug,
+        theme: meeting.theme,
+        seriesName: meeting.seriesName,
+        startsAt: meeting.startsAt,
+        platform: meeting.platform,
+        meetingUrl: confirmed.meetingUrl,
+        speakers: meeting.speakers,
+      }
+    : null
+
+  const googleCalendarUrl = calendarParams
+    ? buildGoogleCalendarUrl(calendarParams)
+    : ""
+  const outlookCalendarUrl = calendarParams
+    ? buildOutlookCalendarUrl(calendarParams)
+    : ""
+
   const handleDownloadIcs = () => {
-    if (!confirmed) return
-    downloadMeetingIcsFile({
-      slug: meeting.slug,
-      theme: meeting.theme,
-      seriesName: meeting.seriesName,
-      startsAt: meeting.startsAt,
-      platform: meeting.platform,
-      meetingUrl: confirmed.meetingUrl,
-      speakers: meeting.speakers,
-    })
+    if (!calendarParams) return
+    downloadMeetingIcsFile(calendarParams)
     toast.success("Calendar invite (.ics) downloaded")
   }
 
@@ -227,14 +242,37 @@ export function JoinMeetingClient({
                 <div className="flex flex-col gap-3">
                   {confirmed.joinIntent === "later" ? (
                     <>
-                      <Button
-                        type="button"
-                        onClick={handleDownloadIcs}
-                        className="h-12 w-full bg-[#D4A017] text-[#0A1F44] font-bold text-base hover:bg-[#e5b32a]"
+                      <a
+                        href={googleCalendarUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#D4A017] px-4 text-base font-bold text-[#0A1F44] transition-colors hover:bg-[#e5b32a]"
                       >
-                        <CalendarPlus className="mr-2 h-5 w-5" />
-                        Download Calendar File (.ics)
-                      </Button>
+                        <CalendarPlus className="h-5 w-5" />
+                        Add to Google Calendar
+                        <ExternalLink className="h-4 w-4 opacity-80" />
+                      </a>
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <a
+                          href={outlookCalendarUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs sm:text-sm font-semibold text-[#0A1F44] transition-colors hover:bg-slate-50"
+                        >
+                          <CalendarPlus className="h-4 w-4 text-[#D4A017]" />
+                          Outlook
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={handleDownloadIcs}
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs sm:text-sm font-semibold text-[#0A1F44] transition-colors hover:bg-slate-50"
+                        >
+                          <CalendarPlus className="h-4 w-4 text-[#D4A017]" />
+                          Apple / Other (.ics)
+                        </button>
+                      </div>
 
                       <a
                         href={confirmed.meetingUrl}
@@ -256,15 +294,34 @@ export function JoinMeetingClient({
                         <ExternalLink className="h-4 w-4" />
                       </a>
 
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={handleDownloadIcs}
-                        className="h-11 w-full border-slate-300 text-[#0A1F44]"
-                      >
-                        <CalendarPlus className="mr-2 h-4 w-4 text-[#D4A017]" />
-                        Also Download Calendar File (.ics)
-                      </Button>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        <a
+                          href={googleCalendarUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-[#0A1F44] hover:bg-slate-50"
+                        >
+                          <CalendarPlus className="h-3.5 w-3.5 text-[#D4A017]" />
+                          Google Calendar
+                        </a>
+                        <a
+                          href={outlookCalendarUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-[#0A1F44] hover:bg-slate-50"
+                        >
+                          <CalendarPlus className="h-3.5 w-3.5 text-[#D4A017]" />
+                          Outlook
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleDownloadIcs}
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-[#0A1F44] hover:bg-slate-50"
+                        >
+                          <CalendarPlus className="h-3.5 w-3.5 text-[#D4A017]" />
+                          Apple (.ics)
+                        </button>
+                      </div>
                     </>
                   )}
                 </div>
@@ -407,7 +464,7 @@ export function JoinMeetingClient({
                       ) : (
                         <>
                           <CalendarPlus className="mr-2 h-4 w-4" />
-                          Join Later (.ics)
+                          Join Later
                         </>
                       )}
                     </Button>
