@@ -394,7 +394,7 @@ export function JoinMeetingClient({
                         autoComplete="name"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g. Neema Juma"
+                        placeholder="ADO MYAMBA"
                         className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>
@@ -450,7 +450,7 @@ export function JoinMeetingClient({
                         autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="e.g. neema@example.com"
+                        placeholder="myambaado@gmail.com"
                         className="h-12 pl-10 text-base sm:text-sm border-slate-300 bg-white text-[#0A1F44]"
                       />
                     </div>

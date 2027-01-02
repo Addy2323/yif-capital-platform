@@ -128,7 +128,7 @@ function ContactContent() {
                             <Label htmlFor="name">Full Name</Label>
                             <Input
                               id="name"
-                              placeholder="John Doe"
+                              placeholder="ADO MYAMBA"
                               value={formData.name}
                               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                               required
@@ -139,7 +139,7 @@ function ContactContent() {
                             <Input
                               id="email"
                               type="email"
-                              placeholder="john@example.com"
+                              placeholder="myambaado@gmail.com"
                               value={formData.email}
                               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                               required
